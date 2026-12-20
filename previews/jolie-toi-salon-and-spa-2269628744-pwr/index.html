@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jolie Toi Salon and Spa | Hair salon</title>
+<meta name="description" content="Jolie Toi Salon and Spa is a hair salon and spa. Cuts, color, styling and treatments. Request your booking online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2a1424;--plum2:#3b1d33;--cream:#f7eee7;--blush:#efd3cc;--rose:#d9808a;--gold:#c9a46b;--ease:cubic-bezier(.2,.8,.2,1);--display:'Cormorant Garamond',Georgia,serif;--body:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--cream);color:var(--plum);line-height:1.6;overflow-x:hidden;font-size:17px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--rose);display:inline-flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:42px;height:1px;background:currentColor}
+.display{font-family:var(--display);font-weight:500;line-height:.95;letter-spacing:-.02em}
+/* curtain */
+.curtain{position:fixed;inset:0;z-index:200;background:var(--rose);color:var(--plum);display:none;place-items:center;transition:transform 1.1s var(--ease)}
+.js .curtain{display:grid}
+.curtain.done{transform:translateY(-101%)}
+.curtain span{font-family:var(--display);font-style:italic;font-size:clamp(2.6rem,9vw,6rem);overflow:hidden;padding:0 .1em .15em;animation:curt 1s var(--ease) both}
+.curtain small{display:block;text-align:center;font-family:var(--body);font-style:normal;font-size:.8rem;letter-spacing:.4em;text-transform:uppercase;margin-top:6px}
+@keyframes curt{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:background .5s var(--ease),padding .5s var(--ease),backdrop-filter .5s;color:var(--cream)}
+.nav.scrolled{background:rgba(42,20,36,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--display);font-size:1.7rem;font-style:italic;font-weight:500;line-height:1;position:relative;z-index:120}
+.logo b{font-style:normal;font-weight:400;font-family:var(--body);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;display:block;margin-top:4px;opacity:.7}
+.links{display:flex;gap:34px;align-items:center}
+.ulink{position:relative;font-size:.9rem;letter-spacing:.06em}
+.ulink::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.ulink:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-right{display:flex;align-items:center;gap:14px;position:relative;z-index:120}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(247,238,231,.4);position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:2px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease),opacity .3s}
+.burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:27px}
+.burger[aria-expanded=true] i:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){top:23px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:110;background:var(--plum);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:100px 28px 40px;gap:8px;clip-path:circle(0 at calc(100% - 50px) 40px);transition:clip-path .8s var(--ease);visibility:hidden}
+.menu.open{clip-path:circle(150% at calc(100% - 50px) 40px);visibility:visible}
+.menu a.big{font-family:var(--display);font-size:clamp(2.6rem,12vw,4.5rem);font-style:italic;line-height:1.15}
+.menu .btn{margin-top:24px;align-self:flex-start}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;min-height:52px;border-radius:99px;background:var(--rose);color:var(--plum);font-weight:500;letter-spacing:.04em;transition:background .4s var(--ease),color .4s,transform .3s var(--ease),box-shadow .4s;will-change:transform}
+.btn .arr{display:inline-block;transition:transform .45s var(--ease)}
+.btn:hover .arr{transform:translateX(7px)}
+.btn:hover{background:var(--cream);box-shadow:0 14px 40px -10px rgba(217,128,138,.6)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.btn.ghost:hover{background:var(--cream);color:var(--plum)}
+.btn.sm{padding:10px 22px;min-height:44px;font-size:.92rem}
+.btn.dark{background:var(--plum);color:var(--cream)}
+.btn.dark:hover{background:var(--rose);color:var(--plum)}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;background:radial-gradient(900px 600px at 80% 20%,#5a2650 0,transparent 60%),radial-gradient(700px 600px at 0% 100%,#4a1f3f 0,transparent 60%),var(--plum);color:var(--cream);display:flex;align-items:center;overflow:hidden;padding:130px 0 90px}
+.bigletter{position:absolute;font-family:var(--display);font-style:italic;font-weight:500;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(247,238,231,.16);pointer-events:none;user-select:none;will-change:transform}
+.hero .bigletter{font-size:clamp(26rem,70vw,66rem);right:-4vw;top:2%}
+.strands{position:absolute;left:0;bottom:0;width:100%;height:38%;opacity:.5;pointer-events:none}
+.strands path{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:6 10;animation:flow 24s linear infinite}
+.strands path:nth-child(2n){stroke:var(--rose);animation-duration:36s;animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-600}}
+.hero h1{font-size:clamp(5.5rem,22vw,16.25rem);position:relative}
+.line{display:block;overflow:hidden;padding:.05em .1em .18em 0;margin-bottom:-.12em}
+.line span{display:block}
+.js .line span{transform:translateY(115%);transition:transform 1.3s var(--ease)}
+.js .loaded .line span{transform:none}
+.js .loaded .line:nth-child(2) span{transition-delay:.15s}
+.hero h1 .l2{font-style:italic;color:var(--rose);padding-left:.8em}
+.hero .sub{font-size:clamp(.8rem,1.6vw,1.05rem);letter-spacing:.5em;text-transform:uppercase;margin:26px 0 0 .3em;color:var(--gold)}
+.hero p.lead{max-width:480px;margin:28px 0 38px .3em;font-size:1.15rem;opacity:.85;font-weight:300}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:16px;margin-left:.3em}
+.scrollcue{position:absolute;bottom:26px;left:50%;width:1px;height:56px;background:linear-gradient(var(--cream),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1)}}
+/* marquee */
+.marq{background:var(--gold);color:var(--plum);transform:rotate(-2deg);margin:-34px -20px 0;position:relative;z-index:5;overflow:hidden;padding:20px 0;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.track{display:flex;width:max-content;animation:marq 34s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{font-family:var(--display);font-style:italic;font-size:clamp(1.8rem,4vw,3rem);white-space:nowrap;padding-right:.7em;display:flex;align-items:center;gap:.7em}
+.track span::after{content:"";width:12px;height:12px;background:var(--plum);transform:rotate(45deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* about */
+.about{position:relative;padding:160px 0 130px;overflow:hidden}
+.about .bigletter{font-size:clamp(22rem,50vw,48rem);left:-6vw;top:5%;-webkit-text-stroke-color:rgba(42,20,36,.1)}
+.about .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center;position:relative}
+.about h2{font-size:clamp(2.8rem,7vw,6rem);margin:22px 0 30px}
+.about h2 em{color:var(--rose)}
+.about p{max-width:520px;font-size:1.1rem;color:#5b4153}
+.art{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;margin-inline:auto}
+.arch{position:absolute;inset:0 8% 0 0;border-radius:999px 999px 24px 24px;background:linear-gradient(170deg,var(--rose),var(--plum2) 80%);overflow:hidden}
+.arch::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 14px,rgba(247,238,231,.13) 14px 15px);animation:slide 9s linear infinite}
+@keyframes slide{to{background-position:300px 0}}
+.orb{position:absolute;width:42%;aspect-ratio:1;border-radius:50%;right:0;bottom:12%;background:radial-gradient(circle at 30% 30%,#f0d9a8,var(--gold));animation:float 6s ease-in-out infinite}
+.ring{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;border:1px solid var(--cream);left:-8%;top:20%;animation:float 7s ease-in-out infinite reverse}
+.art .tag{position:absolute;left:10%;bottom:7%;color:var(--cream);font-family:var(--display);font-style:italic;font-size:2rem;line-height:1}
+@keyframes float{50%{transform:translateY(-18px)}}
+/* services */
+.services{background:var(--plum);color:var(--cream);padding:130px 0}
+.services h2{font-size:clamp(3rem,8vw,7rem);margin:20px 0 60px}
+.services h2 em{color:var(--rose)}
+.rows{border-top:1px solid rgba(247,238,231,.2)}
+.row{position:relative;display:grid;grid-template-columns:70px 1.2fr 1.4fr auto 40px;gap:24px;align-items:center;width:100%;text-align:left;padding:34px 12px;border-bottom:1px solid rgba(247,238,231,.2);overflow:hidden;transition:padding .6s var(--ease),color .5s}
+.row::before{content:"";position:absolute;inset:0;background:var(--rose);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:0}
+.row>*{position:relative;z-index:1}
+.row:hover,.row:focus-visible{padding-left:36px;color:var(--plum)}
+.row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
+.row .n{font-size:.9rem;letter-spacing:.2em;color:var(--gold);transition:color .5s}
+.row:hover .n{color:var(--plum)}
+.row .t{font-family:var(--display);font-size:clamp(1.9rem,4vw,3.2rem);line-height:1;font-style:italic}
+.row .d{font-size:1rem;opacity:.75;font-weight:300}
+.row .p{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:6px 14px;white-space:nowrap}
+.row .a{font-size:1.6rem;transition:transform .5s var(--ease)}
+.row:hover .a{transform:translateX(8px) rotate(-45deg)}
+/* steps */
+.steps{padding:130px 0;position:relative}
+.steps h2{font-size:clamp(2.6rem,6vw,5rem);margin:20px 0 56px;max-width:800px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff8f3;border:1px solid rgba(42,20,36,.12);border-radius:28px;padding:40px 34px 44px;transition:transform .6s var(--ease),box-shadow .6s var(--ease),background .5s}
+.card:hover{transform:translateY(-14px);box-shadow:0 34px 60px -28px rgba(42,20,36,.45);background:var(--blush)}
+.card .num{font-family:var(--display);font-size:5.5rem;line-height:.9;font-style:italic;color:var(--rose);display:block;margin-bottom:22px}
+.card h3{font-family:var(--display);font-size:2rem;line-height:1.05;margin-bottom:12px}
+.card p{color:#5b4153}
+/* visit */
+.visit{background:var(--blush);padding:130px 0}
+.visit .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
+.vcard{background:var(--plum);color:var(--cream);border-radius:28px;padding:48px 40px;display:flex;flex-direction:column;gap:22px}
+.vcard h2{font-size:clamp(2.6rem,5vw,4.2rem)}
+.vcard h2 em{color:var(--rose)}
+.vcard dt{font-size:.74rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.vcard dd{font-size:1.1rem;opacity:.9}
+.vcard .btn{align-self:flex-start;margin-top:auto}
+.map{border-radius:28px;overflow:hidden;min-height:440px;border:1px solid rgba(42,20,36,.15);background:var(--cream)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;filter:saturate(.8) contrast(1.02)}
+/* closing */
+.closing{background:var(--plum);color:var(--cream);text-align:center;padding:170px 0 150px;position:relative;overflow:hidden}
+.closing .bigletter{font-size:clamp(24rem,60vw,56rem);left:50%;top:-10%;margin-left:-.3em}
+.closing h2{font-size:clamp(3.4rem,12vw,10rem);position:relative;margin-bottom:44px}
+.closing h2 em{color:var(--rose)}
+footer{background:#1c0d18;color:rgba(247,238,231,.65);padding:34px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(44px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+/* modal */
+.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.modal__bd{position:absolute;inset:0;background:rgba(28,13,24,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .45s var(--ease)}
+.dialog{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--cream);color:var(--plum);border-radius:28px;padding:44px 38px 34px;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .5s var(--ease),transform .6s var(--ease);box-shadow:0 40px 100px -20px rgba(0,0,0,.6)}
+.modal.open .modal__bd{opacity:1}
+.modal.open .dialog{opacity:1;transform:none}
+.dialog:focus{outline:none}
+.xbtn{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(42,20,36,.25);font-size:1.5rem;line-height:1;transition:background .3s,color .3s,transform .4s var(--ease)}
+.xbtn:hover{background:var(--plum);color:var(--cream);transform:rotate(90deg)}
+.dialog h2{font-size:clamp(2.2rem,6vw,3.2rem);font-style:italic;margin-bottom:8px;padding-right:40px}
+.dialog .intro{color:#5b4153;margin-bottom:22px}
+fieldset{border:0;margin-bottom:20px;min-width:0}
+legend{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--rose);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 18px;min-height:44px;border-radius:99px;border:1px solid var(--plum);background:transparent;color:var(--plum);font-size:.95rem;text-align:center;line-height:1.2;transition:background .3s,color .3s,transform .3s var(--ease)}
+.chip small{display:block;font-size:.72rem;opacity:.7}
+.chip:hover{transform:translateY(-2px);background:var(--blush)}
+.chip[aria-checked=true]{background:var(--plum);color:var(--cream)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.85rem;margin-bottom:6px;font-weight:500}
+.field input{width:100%;font:inherit;padding:14px 16px;min-height:52px;border-radius:14px;border:1px solid rgba(42,20,36,.35);background:#fff;color:var(--plum)}
+.field input[aria-invalid=true]{border-color:#b3263e;background:#fff3f4}
+.err{color:#a4213a;font-size:.86rem;min-height:0;margin-top:6px}
+.err:empty{display:none}
+.submit{width:100%;justify-content:center;font-size:1.1rem;min-height:60px;margin-top:8px}
+.note{font-size:.8rem;color:#6b5265;margin-top:14px;text-align:center}
+.done{display:none;text-align:center;padding:20px 0 6px}
+.dialog.sent .done{display:block}
+.dialog.sent #bk-main{display:none}
+.tick{width:92px;height:92px;margin:0 auto 20px}
+.tick circle{fill:none;stroke:var(--rose);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260}
+.tick path{fill:none;stroke:var(--plum);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.dialog.sent .tick circle{animation:draw .8s var(--ease) forwards}
+.dialog.sent .tick path{animation:draw .6s .5s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.summary{text-align:left;background:var(--blush);border-radius:18px;padding:20px 24px;margin:22px 0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}
+.summary dt{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);align-self:center}
+.summary dd{font-weight:500}
+/* responsive */
+@media (max-width:980px){
+.links{display:none}.burger{display:block}
+.about .grid,.visit .grid{grid-template-columns:1fr;gap:50px}
+.cards{grid-template-columns:1fr}
+.row{grid-template-columns:44px 1fr auto;gap:14px}
+.row .d{display:none}.row .a{display:none}
+}
+@media (max-width:560px){
+body{font-size:16px}
+.nav-right .btn.sm{padding:8px 16px}
+.logo{font-size:1.4rem}
+.about,.services,.steps,.visit{padding:90px 0}
+.about{padding-top:120px}
+.closing{padding:110px 0}
+.vcard{padding:36px 26px}
+.row{grid-template-columns:34px 1fr;padding:26px 6px}
+.row .p{display:none}
+.dialog{padding:38px 22px 26px;border-radius:22px}
+.hero h1 .l2{padding-left:.4em}
+.marq{margin-top:-20px}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.curtain{display:none!important}
+.js .reveal{opacity:1;transform:none}
+.js .line span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><div><span>Jolie Toi</span><small>Salon &amp; Spa</small></div></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Jolie Toi Salon and Spa, home">Jolie Toi<b>Salon &amp; Spa</b></a>
+    <nav class="links" aria-label="Main">
+      <a class="ulink" href="#about">About</a>
+      <a class="ulink" href="#services">Services</a>
+      <a class="ulink" href="#expect">What to expect</a>
+      <a class="ulink" href="#visit">Visit</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn sm magnetic" type="button" data-book>Book now <span class="arr" aria-hidden="true">&rarr;</span></button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <a class="big" href="#about">About</a>
+  <a class="big" href="#services">Services</a>
+  <a class="big" href="#expect">What to expect</a>
+  <a class="big" href="#visit">Visit</a>
+  <button class="btn" type="button" data-book>Book now <span class="arr" aria-hidden="true">&rarr;</span></button>
+</div>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="bigletter" aria-hidden="true" data-speed="0.12">J</div>
+    <svg class="strands" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 220 C240 120 480 320 720 210 S1200 100 1440 200"/>
+      <path d="M0 250 C260 160 500 330 760 240 S1220 140 1440 235"/>
+      <path d="M0 190 C220 90 460 290 700 180 S1180 70 1440 170"/>
+      <path d="M0 280 C280 200 520 340 780 270 S1240 190 1440 270"/>
+    </svg>
+    <div class="wrap" style="position:relative">
+      <h1 class="display" aria-label="Jolie Toi">
+        <span class="line" aria-hidden="true"><span>Jolie</span></span>
+        <span class="line l2" aria-hidden="true"><span>Toi</span></span>
+      </h1>
+      <p class="sub">Salon &amp; Spa</p>
+      <p class="lead">Hair that feels like you, in a space made to slow you down.</p>
+      <div class="ctas">
+        <button class="btn magnetic" type="button" data-book>Book now <span class="arr" aria-hidden="true">&rarr;</span></button>
+        <a class="btn ghost magnetic" href="#services">See services <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="scrollcue" aria-hidden="true"></div>
+  </section>
+
+  <div class="marq" aria-hidden="true">
+    <div class="track">
+      <span>Cuts</span><span>Color</span><span>Highlights</span><span>Styling</span><span>Treatments</span><span>Spa rituals</span><span>Occasion hair</span>
+      <span>Cuts</span><span>Color</span><span>Highlights</span><span>Styling</span><span>Treatments</span><span>Spa rituals</span><span>Occasion hair</span>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="bigletter" aria-hidden="true" data-speed="-0.08">S</div>
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow reveal">About</span>
+        <h2 class="display reveal" style="--d:.1s">Hair, <em>care</em> and a little time for yourself.</h2>
+        <p class="reveal" style="--d:.2s">Jolie Toi is a hair salon and spa. Come in for a fresh cut, a new color or a calm, restorative treatment. Tell us what you have in mind and we will take it from there.</p>
+      </div>
+      <div class="art reveal" style="--d:.2s" aria-hidden="true">
+        <div class="arch"></div><div class="orb"></div><div class="ring"></div>
+        <div class="tag">Salon<br>&amp; Spa</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <span class="eyebrow reveal">Services</span>
+      <h2 class="display reveal" style="--d:.1s">What we <em>do</em></h2>
+      <ul class="rows">
+        <li class="reveal"><button class="row" type="button" data-service="Cut &amp; styling"><span class="n">01</span><span class="t">Cut &amp; styling</span><span class="d">Shape, finish and a style that works on ordinary mornings.</span><span class="p">Ask in shop</span><span class="a" aria-hidden="true">&rarr;</span></button></li>
+        <li class="reveal"><button class="row" type="button" data-service="Color &amp; highlights"><span class="n">02</span><span class="t">Color &amp; highlights</span><span class="d">From subtle dimension to a full change of shade.</span><span class="p">Ask in shop</span><span class="a" aria-hidden="true">&rarr;</span></button></li>
+        <li class="reveal"><button class="row" type="button" data-service="Blowout"><span class="n">03</span><span class="t">Blowout</span><span class="d">Smooth, voluminous or sleek, ready for the day or the evening.</span><span class="p">Ask in shop</span><span class="a" aria-hidden="true">&rarr;</span></button></li>
+        <li class="reveal"><button class="row" type="button" data-service="Hair treatments"><span class="n">04</span><span class="t">Hair treatments</span><span class="d">Conditioning and restorative care for hair and scalp.</span><span class="p">Ask in shop</span><span class="a" aria-hidden="true">&rarr;</span></button></li>
+        <li class="reveal"><button class="row" type="button" data-service="Spa rituals"><span class="n">05</span><span class="t">Spa rituals</span><span class="d">Unhurried, relaxing time set aside just for you.</span><span class="p">Ask in shop</span><span class="a" aria-hidden="true">&rarr;</span></button></li>
+        <li class="reveal"><button class="row" type="button" data-service="Occasion hair"><span class="n">06</span><span class="t">Occasion hair</span><span class="d">Weddings, parties and big days, styled with care.</span><span class="p">Ask in shop</span><span class="a" aria-hidden="true">&rarr;</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="steps" id="expect">
+    <div class="wrap">
+      <span class="eyebrow reveal">What to expect</span>
+      <h2 class="display reveal" style="--d:.1s">Simple from the first step.</h2>
+      <div class="cards">
+        <article class="card reveal"><span class="num" aria-hidden="true">1</span><h3>Request a time</h3><p>Choose a service, a day and a time of day. It takes under a minute.</p></article>
+        <article class="card reveal" style="--d:.12s"><span class="num" aria-hidden="true">2</span><h3>Talk it through</h3><p>Share what you are after and we will agree the details together.</p></article>
+        <article class="card reveal" style="--d:.24s"><span class="num" aria-hidden="true">3</span><h3>Sit back</h3><p>Settle in, relax and leave feeling like the best version of you.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap grid">
+      <div class="vcard reveal">
+        <span class="eyebrow">Visit</span>
+        <h2 class="display">Come <em>say hello</em></h2>
+        <dl>
+          <dt>Find us</dt><dd>Jolie Toi Salon and Spa. Open the map to see the location.</dd>
+        </dl>
+        <dl>
+          <dt>Hours</dt><dd>Stop by during opening hours.</dd>
+        </dl>
+        <a class="btn magnetic" href="https://www.google.com/maps/search/?api=1&amp;query=Jolie+Toi+Salon+and+Spa" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="map reveal" style="--d:.15s">
+        <iframe title="Map showing Jolie Toi Salon and Spa" src="https://maps.google.com/maps?q=Jolie+Toi+Salon+and+Spa&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="bigletter" aria-hidden="true" data-speed="0.07">J</div>
+    <div class="wrap">
+      <h2 class="display reveal">Your <em>best hair</em> day starts here.</h2>
+      <button class="btn magnetic reveal" style="--d:.15s" type="button" data-book>Book now <span class="arr" aria-hidden="true">&rarr;</span></button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Jolie Toi Salon and Spa</span>
+    <span>This is a free preview site made for Jolie Toi Salon and Spa.</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__bd" data-close></div>
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="bk-title" aria-describedby="bk-intro" tabindex="-1">
+    <button class="xbtn" type="button" aria-label="Close booking" data-close>&times;</button>
+    <div id="bk-main">
+      <h2 class="display" id="bk-title">Book your visit</h2>
+      <p class="intro" id="bk-intro">Pick a service, a day and a time of day. Tell us who you are and we will take it from there.</p>
+      <form id="bk-form" novalidate>
+        <fieldset><legend>1. Service</legend><div class="chips" id="svc" role="radiogroup" aria-label="Service"></div><p class="err" id="e-svc" role="alert"></p></fieldset>
+        <fieldset><legend>2. Day</legend><div class="chips" id="days" role="radiogroup" aria-label="Day"></div><p class="err" id="e-day" role="alert"></p></fieldset>
+        <fieldset><legend>3. Time of day</legend><div class="chips" id="tod" role="radiogroup" aria-label="Time of day"></div><p class="err" id="e-tod" role="alert"></p></fieldset>
+        <fieldset><legend>4. Your details</legend>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+          <div class="field"><label for="f-phone">Your phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone"><p class="err" id="e-phone" role="alert"></p></div>
+        </fieldset>
+        <button class="btn submit" type="submit">Request booking <span class="arr" aria-hidden="true">&rarr;</span></button>
+        <p class="note">This is a preview of how booking will work on the live site. Nothing is sent yet.</p>
+      </form>
+    </div>
+    <div class="done" id="bk-done" aria-live="polite">
+      <svg class="tick" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/><path d="M31 52 L45 66 L70 37"/></svg>
+      <h2 class="display">Request ready</h2>
+      <p class="intro">Here is a summary of your booking request.</p>
+      <dl class="summary" id="summary"></dl>
+      <p class="note" style="margin-bottom:18px">Preview only: nothing has been sent.</p>
+      <button class="btn dark" type="button" id="bk-ok">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SHOP_PHONE = "";
+document.documentElement.classList.add('js');
+(function(){
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* intro curtain + hero reveal */
+  var curtain = $('#curtain'), hero = $('#hero'), started = false;
+  function start(){
+    if(started) return; started = true;
+    curtain.classList.add('done'); hero.classList.add('loaded');
+    setTimeout(function(){curtain.style.visibility='hidden'},1300);
+  }
+  setTimeout(start, reduce ? 0 : 1500);
+
+  /* nav */
+  var nav = $('#nav'), burger = $('#burger'), menu = $('#menu');
+  function onScroll(){nav.classList.toggle('scrolled', window.scrollY > 40)}
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){setMenu(!menu.classList.contains('open'))});
+  $$('#menu a').forEach(function(a){a.addEventListener('click', function(){setMenu(false)})});
+
+  /* parallax */
+  var ticking = false, pars = $$('[data-speed]');
+  function par(){
+    var y = window.scrollY;
+    pars.forEach(function(el){
+      var r = el.parentElement.getBoundingClientRect();
+      var off = (r.top + y) ;
+      el.style.transform = 'translate3d(0,' + ((y - off + window.innerHeight/2) * parseFloat(el.dataset.speed)).toFixed(1) + 'px,0)';
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    onScroll();
+    if(!reduce && !ticking){ticking = true; requestAnimationFrame(par)}
+  }, {passive:true});
+  onScroll(); if(!reduce) par();
+
+  /* scroll reveal */
+  var rev = $$('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target)}});
+    }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    rev.forEach(function(el){io.observe(el)});
+  } else { rev.forEach(function(el){el.classList.add('in')}); }
+
+  /* magnetic buttons */
+  if(!reduce && window.matchMedia('(hover:hover)').matches){
+    $$('.magnetic').forEach(function(b){
+      b.addEventListener('mousemove', function(e){
+        var r = b.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width/2) * .25, y = (e.clientY - r.top - r.height/2) * .35;
+        b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      });
+      b.addEventListener('mouseleave', function(){b.style.transform=''});
+    });
+  }
+
+  /* booking modal */
+  var modal = $('#modal'), dialog = $('#dialog'), form = $('#bk-form');
+  var svcBox = $('#svc'), daysBox = $('#days'), todBox = $('#tod');
+  var state = {svc:'', day:'', tod:''}, lastFocus = null, closeTimer = null;
+
+  function makeChip(box, key, value, label, sub){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
+    b.dataset.value = value;
+    b.textContent = label;
+    if(sub){var s = document.createElement('small'); s.textContent = sub; b.appendChild(s)}
+    b.addEventListener('click', function(){select(box, key, b)});
+    box.appendChild(b);
+    return b;
+  }
+  function select(box, key, chip){
+    $$('.chip', box).forEach(function(c){c.setAttribute('aria-checked', c === chip ? 'true' : 'false')});
+    state[key] = chip.dataset.value;
+    state[key + 'Label'] = chip.firstChild.textContent + (key === 'day' ? ' (' + chip.querySelector('small').textContent + ')' : '');
+    var err = $('#e-' + (key === 'svc' ? 'svc' : key === 'day' ? 'day' : 'tod')); err.textContent = '';
+  }
+  function buildChips(){
+    svcBox.innerHTML = ''; daysBox.innerHTML = ''; todBox.innerHTML = '';
+    $$('.row[data-service]').forEach(function(r){
+      var name = r.querySelector('.t').textContent;
+      makeChip(svcBox, 'svc', name, name);
+    });
+    var now = new Date();
+    for(var i = 0; i < 7; i++){
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      var name = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', {weekday:'long'});
+      var date = d.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+      makeChip(daysBox, 'day', name + ' ' + date, name, date);
+    }
+    ['Morning','Afternoon','Evening'].forEach(function(t){makeChip(todBox, 'tod', t, t)});
+    state = {svc:'', day:'', tod:''};
+  }
+  function resetForm(){
+    form.reset(); buildChips();
+    $$('.err', modal).forEach(function(e){e.textContent = ''});
+    $$('input', form).forEach(function(i){i.removeAttribute('aria-invalid')});
+    dialog.classList.remove('sent');
+  }
+  function focusables(){
+    return $$('button, [href], input, [tabindex]:not([tabindex="-1"])', dialog).filter(function(el){return el.offsetParent !== null && !el.disabled});
+  }
+  function openModal(service, trigger){
+    lastFocus = trigger || document.activeElement;
+    clearTimeout(closeTimer);
+    resetForm();
+    if(service){
+      var chip = $$('.chip', svcBox).filter(function(c){return c.dataset.value === service})[0];
+      if(chip) select(svcBox, 'svc', chip);
+    }
+    setMenu(false);
+    var sw = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if(sw > 0) document.body.style.paddingRight = sw + 'px';
+    modal.hidden = false;
+    void modal.offsetWidth;
+    modal.classList.add('open');
+    dialog.scrollTop = 0;
+    dialog.focus();
+  }
+  function closeModal(){
+    if(modal.hidden) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+    closeTimer = setTimeout(function(){modal.hidden = true}, reduce ? 0 : 450);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $$('[data-book]').forEach(function(b){b.addEventListener('click', function(){openModal('', b)})});
+  $$('.row[data-service]').forEach(function(r){
+    r.addEventListener('click', function(){openModal(r.querySelector('.t').textContent, r)});
+  });
+  $$('[data-close]', modal).forEach(function(b){b.addEventListener('click', closeModal)});
+  $('#bk-ok').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape'){e.preventDefault(); closeModal(); return}
+    if(e.key === 'Tab'){
+      var f = focusables(); if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && (document.activeElement === first || document.activeElement === dialog)){e.preventDefault(); last.focus()}
+      else if(!e.shiftKey && document.activeElement === last){e.preventDefault(); first.focus()}
+    }
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('#f-name').value.trim(), phone = $('#f-phone').value.trim();
+    var digits = phone.replace(/\D/g, '');
+    var firstBad = null, ok = true;
+    function bad(id, msg, focusEl){
+      $('#' + id).textContent = msg; ok = false; if(!firstBad) firstBad = focusEl;
+    }
+    ['e-svc','e-day','e-tod','e-name','e-phone'].forEach(function(id){$('#' + id).textContent = ''});
+    $('#f-name').removeAttribute('aria-invalid'); $('#f-phone').removeAttribute('aria-invalid');
+    if(!state.svc) bad('e-svc', 'Please pick a service so we know what to prepare.', $('.chip', svcBox));
+    if(!state.day) bad('e-day', 'Choose the day that suits you best.', $('.chip', daysBox));
+    if(!state.tod) bad('e-tod', 'Let us know if mornings, afternoons or evenings work for you.', $('.chip', todBox));
+    if(name.length < 2){bad('e-name', 'Please tell us your name.', $('#f-name')); $('#f-name').setAttribute('aria-invalid','true')}
+    if(digits.length < 7 || !/^[0-9+()\-.\s]+$/.test(phone)){bad('e-phone', 'Please enter a phone number we can reach you on.', $('#f-phone')); $('#f-phone').setAttribute('aria-invalid','true')}
+    if(!ok){if(firstBad) firstBad.focus(); return}
+
+    var sum = $('#summary'); sum.innerHTML = '';
+    [['Service', state.svc],['Day', state.dayLabel],['Time of day', state.tod],['Name', name],['Phone', phone]].forEach(function(p){
+      var dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = p[0]; dd.textContent = p[1]; sum.appendChild(dt); sum.appendChild(dd);
+    });
+    dialog.classList.add('sent');
+    dialog.scrollTop = 0;
+    $('#bk-ok').focus();
+
+    if(SHOP_PHONE){
+      var msg = 'Booking request for Jolie Toi Salon and Spa\nService: ' + state.svc + '\nDay: ' + state.dayLabel + '\nTime of day: ' + state.tod + '\nName: ' + name + '\nPhone: ' + phone;
+      window.location.href = 'sms:' + SHOP_PHONE + '?body=' + encodeURIComponent(msg);
+    }
+  });
+})();
+</script>
+</body>
+</html>
