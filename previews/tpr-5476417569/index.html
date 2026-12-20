@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPR | Restaurant in Tenafly, 38 West Railroad Avenue</title>
+<meta name="description" content="TPR is a restaurant at 38 West Railroad Avenue in Tenafly. Call +1 201 871 0444, get directions and stop by for a good table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --wine:#3b0f16;--wine2:#541a23;--cream:#f5ebd8;--cream2:#ead9bb;--amber:#f0a73a;--ink:#190a0d;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --display:'Fraunces',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
+section{position:relative;overflow:hidden}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--amber);display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:2.5rem;height:2px;background:currentColor}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,7vw,6rem);line-height:.98;letter-spacing:-.02em;padding-bottom:.08em}
+h2 em{font-style:italic;font-weight:400;color:var(--amber)}
+
+/* curtain */
+.curtain{display:none}
+.js .curtain{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:var(--amber);color:var(--wine);animation:curtain 1s var(--ease) 1.5s forwards}
+.curtain span{font-family:var(--display);font-weight:900;font-size:clamp(5rem,26vw,18rem);letter-spacing:-.04em;animation:cin .9s var(--ease) both}
+@keyframes cin{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+@keyframes curtain{to{transform:translateY(-101%);visibility:hidden}}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,padding .4s,backdrop-filter .4s}
+header.scrolled{background:rgba(59,15,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0;transition:padding .4s var(--ease)}
+header.scrolled nav{padding:.7rem 0}
+.logo{font-family:var(--display);font-weight:900;font-size:1.9rem;letter-spacing:-.03em;color:var(--cream);position:relative;z-index:120}
+.logo i{color:var(--amber);font-style:normal}
+.links{display:flex;align-items:center;gap:2.2rem;color:var(--cream)}
+.links a:not(.btn){position:relative;font-weight:500;font-size:.95rem;padding:.3rem 0}
+.ul::after,.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.ul:hover::after,.links a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;position:relative;z-index:120}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--cream);transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger span:nth-child(1){top:19px}.burger span:nth-child(2){top:28px}
+.burger[aria-expanded=true] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){top:23px;transform:rotate(-45deg)}
+
+/* buttons */
+.btn{--bg:var(--amber);--fg:var(--wine);display:inline-flex;align-items:center;gap:.8rem;padding:1rem 1.7rem;min-height:52px;border-radius:99px;background:var(--bg);color:var(--fg);font-weight:700;font-size:1rem;border:2px solid var(--bg);cursor:pointer;transition:transform .3s var(--ease),background .3s,color .3s;will-change:transform}
+.btn .ar{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .ar{transform:translateX(6px)}
+.btn:hover{background:transparent;color:var(--bg)}
+.btn.ghost{--bg:transparent;--fg:var(--cream);border-color:rgba(245,235,216,.5)}
+.btn.ghost:hover{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+.btn.sm{padding:.6rem 1.2rem;min-height:44px;font-size:.9rem}
+
+/* hero */
+.hero{min-height:100svh;background:radial-gradient(ellipse at 75% 20%,var(--wine2),var(--wine) 60%,var(--ink));color:var(--cream);display:flex;align-items:flex-end;padding:7rem 0 3.5rem}
+.bgletter{position:absolute;right:-6vw;top:2vh;font-family:var(--display);font-weight:900;font-size:clamp(22rem,70vw,60rem);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(240,167,58,.22);pointer-events:none;user-select:none;will-change:transform}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-family:var(--display);font-weight:900;line-height:.82;letter-spacing:-.045em}
+.line{display:block;overflow:hidden;padding-bottom:.12em}
+.line>span{display:block}
+.l1{font-size:clamp(8rem,36vw,25rem)}
+.l2{font-size:clamp(1.6rem,4.4vw,3.6rem);font-style:italic;font-weight:400;letter-spacing:-.01em;line-height:1.1;color:var(--amber)}
+.js .line>span{transform:translateY(112%);transition:transform 1.2s var(--ease)}
+.js .loaded .line>span{transform:none}
+.js .loaded .line:nth-child(2)>span{transition-delay:.15s}
+.hero-row{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:flex-end;margin-top:2rem}
+.hero p.lead{max-width:30rem;font-size:1.15rem;color:rgba(245,235,216,.85)}
+.cta{display:flex;flex-wrap:wrap;gap:1rem}
+.stripes{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--amber) 0 30px,transparent 30px 60px);background-size:60px 100%;animation:slide 2s linear infinite}
+@keyframes slide{to{background-position:60px 0}}
+
+/* marquee */
+.marq{background:var(--amber);color:var(--wine);transform:rotate(-2deg);margin:-1.6rem -3vw 0;padding:1.1rem 0;position:relative;z-index:5;overflow:hidden;border-block:3px solid var(--wine)}
+.track{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,4vw,3rem);white-space:nowrap;padding-right:2rem;letter-spacing:-.01em}
+.track span b{font-style:italic;font-weight:400;margin-left:2rem}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* about */
+.about{padding:9rem 0 7rem;background:var(--cream)}
+.about .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:4rem;align-items:center}
+.about h2{color:var(--wine)}
+.about h2 em{color:#b8651b}
+.about p{margin-top:1.8rem;font-size:1.15rem;max-width:34rem;color:#4a2b2f}
+.plate{position:relative;aspect-ratio:1;width:min(100%,460px);margin-inline:auto;border-radius:50%;background:radial-gradient(circle,var(--cream) 0 22%,var(--cream2) 22.5% 24%,var(--cream) 24.5% 40%,var(--wine) 40.5% 100%);box-shadow:0 40px 80px -30px rgba(59,15,22,.6);display:grid;place-items:center}
+.plate::before{content:"";position:absolute;inset:7%;border-radius:50%;border:2px dashed var(--amber);animation:spin 40s linear infinite}
+.plate .mono{font-family:var(--display);font-weight:900;font-size:clamp(3.5rem,9vw,6rem);color:var(--wine);letter-spacing:-.04em;position:relative}
+.badge{position:absolute;right:-4%;bottom:-2%;width:34%;aspect-ratio:1;border-radius:50%;background:var(--amber);animation:spin 18s linear infinite;display:grid;place-items:center}
+.badge svg{width:100%}
+.badge text{font-family:var(--body);font-weight:700;font-size:11.5px;letter-spacing:.2em;fill:var(--wine)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* services */
+.services{background:var(--wine);color:var(--cream);padding:7rem 0}
+.services .head{margin-bottom:3.5rem}
+.services h2{margin-top:1.2rem}
+.rows{border-top:1px solid rgba(245,235,216,.2)}
+.row{position:relative;display:grid;grid-template-columns:4rem 1.2fr 1.4fr auto 2.5rem;gap:1.5rem;align-items:center;padding:2.2rem 1rem;border-bottom:1px solid rgba(245,235,216,.2);transition:padding .5s var(--ease),color .4s;isolation:isolate}
+.row::before{content:"";position:absolute;inset:0;background:var(--amber);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.row:hover,.row:focus-within{padding-left:2.5rem;color:var(--wine)}
+.row:hover::before,.row:focus-within::before{transform:scaleY(1)}
+.row .n{font-weight:700;font-size:.9rem;letter-spacing:.1em;opacity:.7}
+.row h3{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.05;letter-spacing:-.01em;padding-bottom:.05em}
+.row p{opacity:.85;max-width:30rem}
+.tag{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:.35rem .9rem;white-space:nowrap}
+.row .go{font-size:1.6rem;transition:transform .5s var(--ease)}
+.row:hover .go{transform:translateX(8px) rotate(-45deg)}
+
+/* expect */
+.expect{background:var(--cream);padding:8rem 0}
+.expect h2{color:var(--wine);margin:1.2rem 0 3.5rem}
+.expect h2 em{color:#b8651b}
+.expect .eyebrow{color:#b8651b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.card{background:#fff8ea;border:2px solid var(--wine);border-radius:22px;padding:2.2rem;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .4s}
+.card:hover{transform:translateY(-12px);box-shadow:10px 10px 0 var(--wine);background:var(--amber)}
+.card .big{font-family:var(--display);font-weight:900;font-size:5rem;line-height:1;color:transparent;-webkit-text-stroke:2px var(--wine)}
+.card h3{font-family:var(--display);font-size:1.8rem;margin:1rem 0 .6rem;color:var(--wine);line-height:1.1}
+.card p{color:#4a2b2f}
+
+/* visit */
+.visit{background:var(--ink);color:var(--cream);padding:8rem 0}
+.visit h2{margin:1.2rem 0 3rem}
+.vgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:stretch}
+.vcard{background:var(--wine);border-radius:24px;padding:2.6rem;display:flex;flex-direction:column;gap:1.6rem;border:1px solid rgba(245,235,216,.15)}
+.vcard h3{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:.3rem}
+.vcard p,.vcard a.t{font-family:var(--display);font-size:1.6rem;line-height:1.25}
+.vcard .cta{margin-top:auto}
+.map{border-radius:24px;overflow:hidden;min-height:420px;border:1px solid rgba(245,235,216,.15);background:var(--wine2)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.3) contrast(1.05)}
+
+/* closing */
+.closing{background:var(--amber);color:var(--wine);padding:9rem 0;text-align:center}
+.closing h2{font-size:clamp(3rem,11vw,10rem);line-height:.92}
+.closing h2 em{color:var(--cream)}
+.closing .btn{--bg:var(--wine);--fg:var(--cream);margin-top:2.5rem}
+.closing .btn:hover{color:var(--wine);background:transparent}
+.closing .bgletter{left:50%;right:auto;top:50%;transform:translate(-50%,-50%);-webkit-text-stroke:2px rgba(59,15,22,.12)}
+
+footer{background:var(--ink);color:rgba(245,235,216,.65);padding:2.2rem 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:900px){
+  .burger{display:block}
+  .links{position:fixed;inset:0;background:var(--wine);flex-direction:column;justify-content:center;gap:1.6rem;font-size:2rem;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .8s var(--ease);visibility:hidden}
+  .links.open{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible}
+  .links a:not(.btn){font-family:var(--display);font-size:2.6rem;font-weight:700}
+  .about .grid,.vgrid,.cards{grid-template-columns:1fr}
+  .about{padding-top:7rem}
+  .row{grid-template-columns:2.5rem 1fr auto;gap:.8rem 1rem;padding:1.8rem .6rem}
+  .row p{grid-column:2/4;grid-row:2}
+  .row .go{display:none}
+  .row:hover,.row:focus-within{padding-left:1.2rem}
+  .badge{right:2%}
+}
+@media(max-width:480px){.btn{width:100%;justify-content:center}.vcard{padding:1.8rem}.hero-row{margin-top:1.2rem}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .curtain{display:none}
+  .js .reveal,.js .line>span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="curtain" aria-hidden="true"><span>TPR</span></div>
+
+<header id="top">
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="logo" aria-label="TPR home">TPR<i>.</i></a>
+    <button class="burger" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span></button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#services">What we do</a>
+      <a href="#expect">Your visit</a>
+      <a href="#visit">Find us</a>
+      <a class="btn sm mag" href="tel:+12018710444">Call now <span class="ar">&rarr;</span></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-label="TPR restaurant">
+  <div class="bgletter" aria-hidden="true" data-speed=".12">T</div>
+  <div class="wrap">
+    <h1>
+      <span class="line l1"><span>TPR</span></span>
+      <span class="line l2"><span>Restaurant on West Railroad Avenue, Tenafly.</span></span>
+    </h1>
+    <div class="hero-row">
+      <p class="lead">A table, a warm room and a kitchen that wants you to stay a while. Come hungry, bring company.</p>
+      <div class="cta">
+        <a class="btn mag" href="tel:+12018710444">Call now <span class="ar">&rarr;</span></a>
+        <a class="btn ghost mag" href="https://www.google.com/maps/dir/?api=1&destination=38+West+Railroad+Avenue+Tenafly+07670" target="_blank" rel="noopener">Get directions <span class="ar">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="stripes" aria-hidden="true"></div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="track">
+    <span>Dine in <b>/</b> Takeout <b>/</b> Group tables <b>/</b> Special occasions <b>/</b> Drinks <b>/</b> Catering <b>/</b> </span>
+    <span>Dine in <b>/</b> Takeout <b>/</b> Group tables <b>/</b> Special occasions <b>/</b> Drinks <b>/</b> Catering <b>/</b> </span>
+    <span>Dine in <b>/</b> Takeout <b>/</b> Group tables <b>/</b> Special occasions <b>/</b> Drinks <b>/</b> Catering <b>/</b> </span>
+    <span>Dine in <b>/</b> Takeout <b>/</b> Group tables <b>/</b> Special occasions <b>/</b> Drinks <b>/</b> Catering <b>/</b> </span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow reveal" style="color:#b8651b">About TPR</div>
+      <h2 class="reveal" data-d="1" style="margin-top:1.2rem">Good food, <em>good company,</em> right by the tracks.</h2>
+      <p class="reveal" data-d="2">TPR is a restaurant at 38 West Railroad Avenue in Tenafly. It is a place for an easy lunch, a long dinner or a quick bite on the way home. Walk in, sit down, and let us take care of the rest.</p>
+    </div>
+    <div class="reveal" data-d="2">
+      <div class="plate" aria-hidden="true">
+        <div class="mono" style="color:var(--wine)">TPR</div>
+        <div class="badge"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text><textPath href="#c">TENAFLY * TABLE * TPR * </textPath></text></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow reveal">What we do</div>
+      <h2 class="reveal" data-d="1">Pull up a <em>chair.</em></h2>
+    </div>
+    <div class="rows">
+      <a class="row reveal" href="tel:+12018710444"><span class="n">01</span><h3>Dine in</h3><p>Sit down, order at your pace and enjoy the room.</p><span class="tag">Ask us</span><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="row reveal" href="tel:+12018710444"><span class="n">02</span><h3>Takeout</h3><p>Call ahead and pick up your order on your way through town.</p><span class="tag">Ask us</span><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="row reveal" href="tel:+12018710444"><span class="n">03</span><h3>Group tables</h3><p>Coming with family or friends? Call and ask about seating.</p><span class="tag">Ask us</span><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="row reveal" href="tel:+12018710444"><span class="n">04</span><h3>Special occasions</h3><p>Birthdays, reunions, a good reason to gather. Tell us what you have in mind.</p><span class="tag">Ask us</span><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="row reveal" href="tel:+12018710444"><span class="n">05</span><h3>Catering</h3><p>Food for your own table, wherever that table is. Ask what is possible.</p><span class="tag">Ask us</span><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="expect" id="expect">
+  <div class="wrap">
+    <div class="eyebrow reveal">What to expect</div>
+    <h2 class="reveal" data-d="1">Simple from <em>start to finish.</em></h2>
+    <div class="cards">
+      <article class="card reveal"><div class="big">1</div><h3>Walk in or call</h3><p>Stop by the restaurant, or call +1 201 871 0444 to ask about a table or an order.</p></article>
+      <article class="card reveal" data-d="1"><div class="big">2</div><h3>Settle in</h3><p>Find your seat, look over the menu and ask us anything. We are happy to help you choose.</p></article>
+      <article class="card reveal" data-d="2"><div class="big">3</div><h3>Eat and linger</h3><p>No rush. Enjoy your meal, then take the good mood with you back out onto Railroad Avenue.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="eyebrow reveal">Visit</div>
+    <h2 class="reveal" data-d="1">Find us in <em>Tenafly.</em></h2>
+    <div class="vgrid">
+      <div class="vcard reveal">
+        <div><h3>Address</h3><p>38 West Railroad Avenue<br>Tenafly, 07670</p></div>
+        <div><h3>Hours</h3><p>Stop by during opening hours, or call us first.</p></div>
+        <div><h3>Phone</h3><a class="t ul" href="tel:+12018710444" style="position:relative;display:inline-block">+1 201 871 0444</a></div>
+        <div class="cta">
+          <a class="btn mag" href="tel:+12018710444">Call now <span class="ar">&rarr;</span></a>
+          <a class="btn ghost mag" href="https://www.google.com/maps/dir/?api=1&destination=38+West+Railroad+Avenue+Tenafly+07670" target="_blank" rel="noopener">Get directions <span class="ar">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="map reveal" data-d="1">
+        <iframe title="Map showing TPR at 38 West Railroad Avenue, Tenafly" src="https://maps.google.com/maps?q=38+West+Railroad+Avenue%2C+Tenafly%2C+07670&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-label="Call to action">
+  <div class="bgletter" aria-hidden="true" data-speed="-.05">TPR</div>
+  <div class="wrap" style="position:relative">
+    <h2 class="reveal">Your table <em>is waiting.</em></h2>
+    <a class="btn mag reveal" data-d="1" href="tel:+12018710444">Call now <span class="ar">&rarr;</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>TPR &middot; 38 West Railroad Avenue, Tenafly, 07670</span>
+    <span>This is a free preview site made for TPR.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var hero=document.querySelector('.hero');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // intro + hero reveal
+  setTimeout(function(){hero.classList.add('loaded');},reduce?0:1500);
+  // nav
+  var header=document.querySelector('header');
+  var burger=document.querySelector('.burger');
+  var links=document.getElementById('links');
+  function setMenu(open){
+    links.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    document.body.style.overflow=open?'hidden':'';
+  }
+  burger.addEventListener('click',function(){setMenu(!links.classList.contains('open'));});
+  links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  // scroll reveal
+  var items=document.querySelectorAll('.reveal');
+  items.forEach(function(el){var d=el.getAttribute('data-d');if(d)el.style.transitionDelay=(d*0.12)+'s';});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el,i){
+      if(el.classList.contains('row')){el.style.transitionDelay=((i%5)*0.08)+'s';}
+      io.observe(el);
+    });
+  }else{items.forEach(function(el){el.classList.add('in');});}
+  // scroll: nav + parallax
+  var letters=document.querySelectorAll('[data-speed]');
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY||window.pageYOffset;
+    header.classList.toggle('scrolled',y>40);
+    if(!reduce){
+      letters.forEach(function(l){
+        var sp=parseFloat(l.getAttribute('data-speed'));
+        var r=l.parentElement.getBoundingClientRect();
+        var off=(r.top)*sp*-1;
+        if(l.parentElement.classList.contains('closing')){l.style.transform='translate(-50%,calc(-50% + '+off.toFixed(1)+'px))';}
+        else{l.style.transform='translate3d(0,'+(y*sp).toFixed(1)+'px,0)';}
+      });
+    }
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  onScroll();
+  // magnetic buttons
+  if(!reduce&&window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.mag').forEach(function(b){
+      b.addEventListener('mousemove',function(e){
+        var r=b.getBoundingClientRect();
+        var x=(e.clientX-r.left-r.width/2)*.25;
+        var y=(e.clientY-r.top-r.height/2)*.35;
+        b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+      });
+      b.addEventListener('mouseleave',function(){b.style.transform='';});
+    });
+  }
+})();
+</script>
+</body>
+</html>
