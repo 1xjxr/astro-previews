@@ -150,6 +150,42 @@ footer{padding:34px clamp(20px,4vw,56px) 44px;border-top:1px solid rgba(242,234,
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .curtain{display:none}.hero h1 .l span{transform:none}.hero-bottom{opacity:1}.rv{opacity:1;transform:none}
 }
+/* booking */
+button.btn{border:0;font-family:inherit;cursor:pointer}
+button.btn.o{border:1.5px solid rgba(242,234,217,.4)}
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(5,9,18,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.modal.open{opacity:1;visibility:visible}
+.sheet{width:min(620px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--cream);color:var(--ink);border-radius:26px;padding:clamp(24px,4vw,42px);transform:translateY(40px) scale(.97);transition:transform .5s var(--ease);position:relative}
+.modal.open .sheet{transform:none}
+.sheet h3{font-size:clamp(44px,7vw,66px);margin-bottom:8px;padding-right:44px}
+.sheet .sub{color:#5b6272;font-size:15px}
+.x{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(13,21,36,.08);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;transition:.3s}
+.x:hover{background:var(--ink);color:var(--cream);transform:rotate(90deg)}
+.fl{font-weight:800;font-size:13px;letter-spacing:.04em;margin:22px 0 10px;display:flex;gap:10px;align-items:center}
+.fl b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:block;padding:12px 18px;border:1.5px solid rgba(13,21,36,.25);border-radius:14px;font-weight:700;font-size:15px;text-align:center;min-width:64px;transition:.25s}
+.chip small{display:block;font-weight:500;font-size:11px;opacity:.7}
+.chip:hover span{border-color:var(--ink)}
+.chip input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink);transform:translateY(-2px)}
+.chip input:focus-visible+span{outline:2px solid var(--red);outline-offset:3px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(13,21,36,.25);background:#fff;font:inherit;color:var(--ink)}
+.fields input:focus{outline:2px solid var(--red);border-color:transparent}
+.err{color:#b3261e;font-size:14px;font-weight:700;min-height:20px;margin-top:14px}
+.go{width:100%;justify-content:center;margin-top:4px;font-size:17px;padding:17px}
+.note{font-size:12.5px;color:#6b7280;margin-top:14px;text-align:center}
+.done{display:none;text-align:center;padding:12px 0 4px}
+.sheet.ok .form{display:none}
+.sheet.ok .done{display:block}
+.okc{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--red);display:grid;place-items:center;animation:pop .6s var(--ease) both}
+.okc svg{width:36px;height:36px}
+.sum{background:#fff;border-radius:16px;padding:16px 20px;text-align:left;margin:20px 0;font-weight:800;line-height:1.8}
+.sum span{display:block;font-weight:500;color:#5b6272;font-size:13px;line-height:1.3;margin-top:8px}
+.sum span:first-child{margin-top:0}
+@media(max-width:520px){.fields{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -160,7 +196,7 @@ footer{padding:34px clamp(20px,4vw,56px) 44px;border-top:1px solid rgba(242,234,
  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
  <div class="links" id="links">
   <a href="#about">About</a><a href="#services">Services</a><a href="#visit">Visit</a>
-  <a class="btn" href="#visit">Get directions</a>
+<button class="btn" type="button" data-book>Book now</button>
  </div>
 </nav>
 
@@ -171,7 +207,7 @@ footer{padding:34px clamp(20px,4vw,56px) 44px;border-top:1px solid rgba(242,234,
  <div class="hero-bottom">
   <p>Classic cuts, clean fades and a sharp shave. Walk in, sit down and leave looking your best.</p>
   <div class="cta">
-   <a class="btn mag" href="#visit">Find the shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<button class="btn mag" type="button" data-book>Book your cut <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
    <a class="btn o mag" href="#services">See services</a>
   </div>
  </div>
@@ -224,10 +260,46 @@ footer{padding:34px clamp(20px,4vw,56px) 44px;border-top:1px solid rgba(242,234,
 
 <section class="end"><div class="wrap">
  <h2 class="d rv">Time for<br>a fresh cut</h2>
- <a class="btn mag rv" href="#visit" style="--d:.15s;font-size:18px;padding:18px 38px">Get directions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<button class="btn mag rv" type="button" data-book style="--d:.15s;font-size:18px;padding:18px 38px">Book your cut <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div></section>
 
 <footer><span>&copy; Barber's Lounge &middot; 207 Dyckman Street</span><span>Free preview site made for the business by Astro Project</span></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-hidden="true">
+ <div class="sheet" id="sheet">
+  <button class="x" type="button" id="mx" aria-label="Close booking">&times;</button>
+  <form class="form" id="bf" novalidate>
+   <h3 class="d" id="mt">Book your cut</h3>
+   <p class="sub">Pick a service and a time that suits you. The shop will confirm your spot.</p>
+   <div class="fl"><b>1</b>SERVICE</div>
+   <div class="chips">
+    <label class="chip"><input type="radio" name="s" value="Haircut" checked><span>Haircut</span></label>
+    <label class="chip"><input type="radio" name="s" value="Beard trim"><span>Beard trim</span></label>
+    <label class="chip"><input type="radio" name="s" value="Hot towel shave"><span>Hot towel shave</span></label>
+   </div>
+   <div class="fl"><b>2</b>DAY</div>
+   <div class="chips" id="days"></div>
+   <div class="fl"><b>3</b>TIME OF DAY</div>
+   <div class="chips">
+    <label class="chip"><input type="radio" name="t" value="morning"><span>Morning</span></label>
+    <label class="chip"><input type="radio" name="t" value="afternoon" checked><span>Afternoon</span></label>
+    <label class="chip"><input type="radio" name="t" value="evening"><span>Evening</span></label>
+   </div>
+   <div class="fl"><b>4</b>YOUR DETAILS</div>
+   <div class="fields"><input id="nm" placeholder="Your name" autocomplete="name" aria-label="Your name"><input id="ph" type="tel" placeholder="Phone number" autocomplete="tel" aria-label="Phone number"></div>
+   <div class="err" id="er" role="alert"></div>
+   <button class="btn go" type="submit">Request booking</button>
+   <p class="note">Preview only: this shows how booking will work on your live site. Nothing is sent yet.</p>
+  </form>
+  <div class="done" id="dn">
+   <div class="okc"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <h3 class="d" style="padding:0">You're all set</h3>
+   <p class="sub">Your request is ready. The shop confirms by phone.</p>
+   <div class="sum" id="sm"></div>
+   <button class="btn go" type="button" id="dc">Done</button>
+  </div>
+ </div>
+</div>
 
 <script>
 (function(){
@@ -247,6 +319,33 @@ if(!rm){
   b.addEventListener('mouseleave',function(){b.style.transform=''});
  });
 }
+var modal=document.getElementById('modal'),sheet=document.getElementById('sheet'),lastF=null,SHOP_PHONE='';
+function openM(){lastF=document.activeElement;sheet.classList.remove('ok');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('mx').focus()},60)}
+function closeM(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastF)lastF.focus()}
+document.querySelectorAll('[data-book]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();nav.classList.remove('open');openM()})});
+document.getElementById('mx').addEventListener('click',closeM);
+document.getElementById('dc').addEventListener('click',closeM);
+modal.addEventListener('click',function(e){if(e.target===modal)closeM()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeM()});
+var dz=document.getElementById('days');
+for(var i=0;i<7;i++){var d=new Date();d.setDate(d.getDate()+i);
+ var lab=i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'short'});
+ var full=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ dz.insertAdjacentHTML('beforeend','<label class="chip"><input type="radio" name="d" value="'+full+'"'+(i===0?' checked':'')+'><span>'+lab+'<small>'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</small></span></label>');}
+function val(n){var x=document.querySelector('input[name='+n+']:checked');return x?x.value:''}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('bf').addEventListener('submit',function(e){
+ e.preventDefault();
+ var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim(),er=document.getElementById('er');
+ if(nm.length<2){er.textContent='Please enter your name.';document.getElementById('nm').focus();return}
+ if(ph.replace(/\D/g,'').length<7){er.textContent='Please enter a phone number the shop can call.';document.getElementById('ph').focus();return}
+ er.textContent='';
+ var svc=val('s'),day=val('d'),tm=val('t');
+ var msg='Hi Barber\'s Lounge, I would like to book a '+svc.toLowerCase()+' on '+day+' ('+tm+'). My name is '+nm+', phone '+ph+'.';
+ document.getElementById('sm').innerHTML='<span>SERVICE</span>'+esc(svc)+'<span>WHEN</span>'+esc(day)+', '+esc(tm)+'<span>NAME</span>'+esc(nm);
+ sheet.classList.add('ok');
+ if(SHOP_PHONE){window.location.href='sms:'+SHOP_PHONE+'?&body='+encodeURIComponent(msg)}
+});
 })();
 </script>
 </body>
