@@ -26,7 +26,9 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opac
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px);transition:background .4s,padding .4s}
-nav.s{background:rgba(13,21,36,.82);backdrop-filter:blur(14px);padding-top:12px;padding-bottom:12px}
+nav:before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(13,21,36,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .4s}
+nav.s:before{opacity:1}
+nav.s{padding-top:12px;padding-bottom:12px}
 .logo{font-size:30px;display:flex;align-items:center;gap:12px}
 .pole{width:14px;height:34px;border-radius:7px;background:repeating-linear-gradient(-45deg,var(--red) 0 6px,var(--cream) 6px 12px,var(--blue) 12px 18px,var(--cream) 18px 24px);background-size:34px 34px;animation:spin 1.4s linear infinite;border:1px solid rgba(255,255,255,.35)}
 @keyframes spin{to{background-position:0 34px}}
