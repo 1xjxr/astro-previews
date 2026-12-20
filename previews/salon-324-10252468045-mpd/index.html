@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon 324 | Hair salon in Leonia, NJ</title>
+<meta name="description" content="Salon 324 is a hair salon at 324 Broad Avenue in Leonia, New Jersey. Cuts, color and styling. Request your booking online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1318;--ink2:#2a1d24;--cream:#f7f0e8;--blush:#ecd2c9;--rose:#d4553f;--ease:cubic-bezier(.2,.8,.2,1);--disp:'Bodoni Moda',Georgia,serif;--body:'Manrope',system-ui,sans-serif;--pad:clamp(1.25rem,5vw,4.5rem)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--ink);color:var(--cream);line-height:1.6;overflow-x:hidden;font-size:1.0625rem}
+body.lock{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
+section{position:relative;overflow:hidden}
+.eyebrow{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--rose);display:flex;align-items:center;gap:.8rem;margin-bottom:1.5rem}
+.eyebrow::before{content:"";width:2.5rem;height:1.5px;background:currentColor}
+h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1}
+.h2{font-size:clamp(2.4rem,6.2vw,5.6rem);letter-spacing:-.02em;padding-bottom:.1em}
+.h2 em{font-style:italic;color:var(--rose)}
+
+/* intro curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:200;background:var(--rose);color:var(--cream);align-items:center;justify-content:center;transition:transform 1s var(--ease);flex-direction:column;gap:1rem}
+.js .curtain{display:flex}
+.curtain.done{transform:translateY(-101%)}
+.curtain b{font-family:var(--disp);font-weight:400;font-style:italic;font-size:clamp(3rem,12vw,9rem);line-height:1.1;animation:cin 1s var(--ease) both}
+.curtain small{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;animation:cin 1s .2s var(--ease) both}
+@keyframes cin{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .4s,padding .4s,backdrop-filter .4s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:1.3rem;transition:padding .4s var(--ease)}
+.nav.scrolled{background:rgba(28,19,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav.scrolled .wrap{padding-block:.7rem}
+.logo{font-family:var(--disp);font-style:italic;font-size:1.6rem;position:relative;z-index:120}
+.nav ul{display:flex;gap:2.2rem;list-style:none;align-items:center}
+.ulink{position:relative;font-size:.92rem;font-weight:500;padding:.4rem 0}
+.ulink::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.ulink:hover::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:48px;height:48px;position:relative;z-index:120}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--cream);transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger span:nth-child(1){top:19px}.burger span:nth-child(2){top:27px}
+.menu-open .burger span:nth-child(1){top:23px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){top:23px;transform:rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:110;background:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:1.2rem;padding:var(--pad);clip-path:circle(0 at calc(100% - 3rem) 2.5rem);visibility:hidden;transition:clip-path .8s var(--ease),visibility .8s}
+.menu-open .mmenu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibility:visible}
+.mmenu a.big{font-family:var(--disp);font-size:clamp(2.6rem,12vw,5rem);line-height:1.1}
+.mmenu .btn{align-self:flex-start;margin-top:1rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.8rem;padding:1rem 1.7rem;border-radius:999px;font-weight:700;font-size:.95rem;min-height:52px;background:var(--rose);color:var(--cream);transition:background .3s,color .3s,transform .3s var(--ease);will-change:transform}
+.btn .arr{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn:hover{background:var(--cream);color:var(--ink)}
+.btn.ghost{background:transparent;border:1.5px solid currentColor}
+.btn.ghost:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn.sm{padding:.6rem 1.2rem;min-height:44px}
+.btn.dark{background:var(--ink);color:var(--cream)}
+.btn.dark:hover{background:var(--cream);color:var(--ink)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding-block:8rem 4rem;background:radial-gradient(120% 80% at 80% 10%,#3a1f2a 0%,var(--ink) 60%)}
+.hero .bgnum{position:absolute;right:-4vw;top:6vh;font-family:var(--disp);font-size:clamp(16rem,52vw,50rem);line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(236,210,201,.22);user-select:none;pointer-events:none}
+.strands{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.strands path{fill:none;stroke:var(--blush);stroke-width:1;stroke-dasharray:6 14;animation:flow 30s linear infinite;opacity:.35}
+.strands path:nth-child(even){stroke:var(--rose);animation-duration:45s;animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-600}}
+.hero h1{font-size:clamp(5rem,25vw,17rem);letter-spacing:-.035em;position:relative}
+.line{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.line>span{display:block}
+.line.it{font-style:italic;color:var(--blush);padding-left:.6em}
+.js .line>span{transform:translateY(115%);transition:transform 1.2s var(--ease)}
+.js .ready .line>span{transform:none}
+.js .ready .line:nth-child(2)>span{transition-delay:.15s}
+.hero-meta{display:flex;flex-wrap:wrap;gap:2rem 3rem;align-items:flex-end;justify-content:space-between;margin-top:3rem;position:relative}
+.hero-meta p{max-width:30rem;font-size:1.15rem;color:var(--blush)}
+.cta-row{display:flex;flex-wrap:wrap;gap:1rem}
+.js .hr{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .ready .hr{opacity:1;transform:none;transition-delay:.5s}
+
+/* marquee */
+.tickwrap{background:var(--rose);color:var(--cream);transform:rotate(-2.5deg);margin:-2.2rem -4vw 0;position:relative;z-index:5;overflow:hidden;padding-block:1.1rem;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.track{display:flex;width:max-content;animation:tick 32s linear infinite}
+.tickwrap:hover .track{animation-play-state:paused}
+.track span{font-family:var(--disp);font-style:italic;font-size:clamp(1.6rem,3.6vw,2.8rem);white-space:nowrap;padding-right:2rem;display:flex;align-items:center;gap:2rem}
+.track i{width:.7rem;height:.7rem;border-radius:50%;background:var(--ink);display:inline-block}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* about */
+.light{background:var(--cream);color:var(--ink)}
+.about{padding-block:clamp(7rem,14vw,12rem) clamp(5rem,10vw,9rem)}
+.about .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.about p.lead{font-size:1.2rem;max-width:34rem;margin-top:2rem;color:#4a3a42}
+.about .bgl{position:absolute;left:-3vw;bottom:-12vw;font-family:var(--disp);font-size:clamp(18rem,45vw,42rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(28,19,24,.1);pointer-events:none;user-select:none}
+.art{position:relative;aspect-ratio:4/5;max-width:440px;margin-inline:auto;width:100%}
+.arch{position:absolute;inset:0 8% 8% 0;border-radius:999px 999px 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 14px),linear-gradient(160deg,var(--blush),var(--rose));overflow:hidden}
+.arch::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--ink2) 0 6px,transparent 6px 28px);mix-blend-mode:multiply;opacity:.5;animation:comb 6s var(--ease) infinite alternate}
+@keyframes comb{to{transform:translateX(28px)}}
+.disc{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center}
+.disc svg{width:100%;height:100%;animation:spin 22s linear infinite}
+.disc text{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;fill:var(--cream);font-family:var(--body);font-weight:600}
+.disc b{position:absolute;font-family:var(--disp);font-style:italic;font-size:2.2rem;font-weight:400}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* services */
+.services{padding-block:clamp(5rem,10vw,9rem)}
+.services header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:3.5rem}
+.services header p{max-width:24rem;color:var(--blush)}
+.svc-list{border-top:1px solid rgba(236,210,201,.25)}
+.svc-row{position:relative;display:grid;grid-template-columns:4rem 1.2fr 1.4fr auto 3rem;gap:1.5rem;align-items:center;padding:clamp(1.5rem,3vw,2.6rem) 1rem;border-bottom:1px solid rgba(236,210,201,.25);transition:padding .6s var(--ease),color .4s;isolation:isolate;overflow:hidden}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--rose);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.svc-row:hover::before,.svc-row:focus-within::before{transform:scaleY(1)}
+.svc-row:hover,.svc-row:focus-within{padding-left:2.2rem}
+.svc-row .n{font-family:var(--disp);font-style:italic;color:var(--rose);transition:color .4s}
+.svc-row h3{font-size:clamp(1.8rem,4vw,3.4rem);letter-spacing:-.01em;padding-bottom:.08em}
+.svc-row p{color:var(--blush);transition:color .4s}
+.svc-row .tag{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:.4rem .9rem;white-space:nowrap}
+.svc-row .go{font-size:1.6rem;transition:transform .5s var(--ease)}
+.svc-row:hover .go{transform:translateX(8px) rotate(-45deg)}
+.svc-row:hover .n,.svc-row:hover p{color:var(--cream)}
+
+/* expect */
+.expect{padding-block:clamp(5rem,10vw,9rem);background:var(--blush)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.card{background:var(--cream);border-radius:1.5rem;padding:2.2rem;position:relative;transition:transform .6s var(--ease),box-shadow .6s var(--ease);min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.card:hover{transform:translateY(-12px);box-shadow:0 30px 50px -20px rgba(28,19,24,.4)}
+.card .num{font-family:var(--disp);font-size:5.5rem;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--rose);font-style:italic}
+.card h3{font-size:1.9rem;margin-bottom:.6rem}
+.card p{color:#4a3a42}
+
+/* visit */
+.visit{padding-block:clamp(5rem,10vw,9rem)}
+.visit .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:stretch}
+.vcard{background:var(--ink2);border:1px solid rgba(236,210,201,.2);border-radius:1.5rem;padding:clamp(1.8rem,4vw,3rem);display:flex;flex-direction:column;gap:1.6rem;justify-content:space-between}
+.vcard h3{font-size:clamp(2rem,4vw,3rem);font-style:italic}
+.vcard dt{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:.3rem}
+.vcard dd{font-size:1.2rem;margin-bottom:1.3rem}
+.map{border-radius:1.5rem;overflow:hidden;min-height:420px;background:var(--ink2)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.6) contrast(1.05)}
+
+/* closing */
+.closing{background:var(--rose);color:var(--cream);padding-block:clamp(6rem,12vw,11rem);text-align:center}
+.closing .bgl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--disp);font-size:clamp(20rem,60vw,60rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(247,240,232,.25);pointer-events:none;user-select:none}
+.closing h2{font-size:clamp(3rem,11vw,10rem);letter-spacing:-.03em;position:relative;padding-bottom:.12em}
+.closing h2 em{color:var(--ink)}
+.closing .btn{margin-top:2rem;position:relative;background:var(--ink)}
+.closing .btn:hover{background:var(--cream);color:var(--ink)}
+footer{padding:2rem var(--pad);text-align:center;font-size:.85rem;color:var(--blush);background:var(--ink)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(44px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(28,19,24,.55);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;visibility:hidden;transition:opacity .4s,backdrop-filter .5s,visibility 0s .5s}
+.modal.open{opacity:1;visibility:visible;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .4s,backdrop-filter .5s,visibility 0s}
+.dialog{background:var(--cream);color:var(--ink);width:min(640px,100%);max-height:92vh;overflow-y:auto;border-radius:1.6rem;padding:clamp(1.5rem,4vw,2.6rem);position:relative;transform:translateY(40px) scale(.96);opacity:0;transition:transform .6s var(--ease),opacity .5s var(--ease)}
+.modal.open .dialog{transform:none;opacity:1}
+.dialog h2{font-size:clamp(2rem,5vw,3rem);padding-bottom:.1em;outline:none}
+.dialog h2 em{color:var(--rose)}
+.dialog .intro{color:#4a3a42;margin:.5rem 2.5rem 1.5rem 0}
+.xbtn{position:absolute;top:1rem;right:1rem;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:1.3rem;transition:background .3s,color .3s,transform .5s var(--ease)}
+.xbtn:hover{background:var(--ink);color:var(--cream);transform:rotate(90deg)}
+fieldset{border:0;margin-bottom:1.3rem}
+legend{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:.7rem;color:var(--rose)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chip span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;padding:.5rem 1.1rem;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;font-size:.92rem;line-height:1.2;transition:background .25s,color .25s,transform .3s var(--ease)}
+.chip span small{font-weight:500;font-size:.75rem;opacity:.75}
+.chip:hover span{transform:translateY(-2px)}
+.chip input:checked+span{background:var(--ink);color:var(--cream)}
+.chip input:focus-visible+span{outline:3px solid var(--rose);outline-offset:3px}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.35rem}
+.field input{width:100%;min-height:50px;padding:.7rem 1rem;border-radius:.8rem;border:1.5px solid var(--ink);background:#fff;font:inherit;color:var(--ink)}
+.field input[aria-invalid="true"]{border-color:var(--rose);background:#fff4f1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.err{color:#b3321f;font-size:.85rem;font-weight:600;min-height:0;margin-top:.4rem}
+.err:empty{display:none}
+.dialog .btn{width:100%;justify-content:center;font-size:1.05rem;min-height:58px}
+.note{font-size:.8rem;color:#6b5a62;margin-top:1rem;text-align:center}
+.confirm{text-align:center;padding-block:1rem}
+.confirm[hidden],form[hidden]{display:none}
+.confirm .tick{width:92px;height:92px;margin:0 auto 1.2rem}
+.tick circle{fill:var(--rose);transform-origin:center;animation:pop .6s var(--ease) both}
+.tick path{fill:none;stroke:var(--cream);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .6s .35s var(--ease) forwards}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.confirm h2{outline:none}
+.confirm dl{text-align:left;background:#fff;border-radius:1rem;padding:1.2rem 1.4rem;margin:1.5rem 0;display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem}
+.confirm dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--rose);padding-top:.2rem}
+.confirm dd{font-weight:600}
+
+@media(max-width:900px){
+ .nav ul{display:none}.burger{display:block}
+ .about .grid,.visit .grid{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .svc-row{grid-template-columns:2.5rem 1fr auto;gap:.6rem 1rem}
+ .svc-row p{grid-column:2/4;grid-row:2}
+ .svc-row .go{display:none}
+ .svc-row .tag{grid-column:3;grid-row:1}
+ .tickwrap{margin-top:-1.5rem}
+}
+@media(max-width:520px){.two{grid-template-columns:1fr}.hero{padding-bottom:3rem}.btn{padding-inline:1.3rem}.svc-row .tag{grid-column:2;grid-row:3;justify-self:start;margin-top:.4rem}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .curtain{display:none!important}
+ .js .rv,.js .hr,.js .line>span{opacity:1!important;transform:none!important}
+ .tick path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="curtain" aria-hidden="true"><b>Salon 324</b><small>Leonia, New Jersey</small></div>
+
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a href="#top" class="logo" aria-label="Salon 324, back to top">Salon 324</a>
+  <nav aria-label="Main">
+   <ul>
+    <li><a class="ulink" href="#about">About</a></li>
+    <li><a class="ulink" href="#services">Services</a></li>
+    <li><a class="ulink" href="#visit">Visit</a></li>
+    <li><a class="btn sm magnetic" href="#visit" data-book>Book now <span class="arr" aria-hidden="true">&rarr;</span></a></li>
+   </ul>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
+ </div>
+ <div class="mmenu" id="mmenu">
+  <a class="big" href="#about">About</a>
+  <a class="big" href="#services">Services</a>
+  <a class="big" href="#visit">Visit</a>
+  <a class="btn" href="#visit" data-book>Book now <span class="arr" aria-hidden="true">&rarr;</span></a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="bgnum" aria-hidden="true" data-par="0.18">324</div>
+ <svg class="strands" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-50 650 C 250 450, 450 800, 700 500 S 1100 250, 1300 400"/>
+  <path d="M-50 560 C 200 360, 480 700, 740 420 S 1100 160, 1300 300"/>
+  <path d="M-50 740 C 300 540, 420 850, 680 590 S 1120 340, 1300 500"/>
+  <path d="M-50 470 C 260 280, 500 600, 760 340 S 1080 80, 1300 210"/>
+ </svg>
+ <div class="wrap" style="width:100%">
+  <p class="eyebrow hr">Hair salon &middot; Leonia, NJ</p>
+  <h1 aria-label="Salon 324">
+   <span class="line"><span>Salon</span></span>
+   <span class="line it"><span>324</span></span>
+  </h1>
+  <div class="hero-meta hr">
+   <p>Cuts, color and styling on Broad Avenue. Tell us what you want and we will take it from there.</p>
+   <div class="cta-row">
+    <a class="btn magnetic" href="#visit" data-book>Book now <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <a class="btn ghost magnetic" href="#services">Explore services <span class="arr" aria-hidden="true">&darr;</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="tickwrap" aria-hidden="true">
+ <div class="track">
+  <span>Cuts &amp; styling<i></i>Color &amp; highlights<i></i>Blowouts<i></i>Treatments<i></i>Special occasion styling<i></i></span>
+  <span>Cuts &amp; styling<i></i>Color &amp; highlights<i></i>Blowouts<i></i>Treatments<i></i>Special occasion styling<i></i></span>
+  <span>Cuts &amp; styling<i></i>Color &amp; highlights<i></i>Blowouts<i></i>Treatments<i></i>Special occasion styling<i></i></span>
+  <span>Cuts &amp; styling<i></i>Color &amp; highlights<i></i>Blowouts<i></i>Treatments<i></i>Special occasion styling<i></i></span>
+ </div>
+</div>
+
+<section class="light about" id="about">
+ <div class="bgl" aria-hidden="true" data-par="-0.12">S</div>
+ <div class="wrap grid" style="position:relative">
+  <div>
+   <p class="eyebrow rv">About the salon</p>
+   <h2 class="h2 rv" style="--d:.1s">Great hair starts with a <em>good conversation.</em></h2>
+   <p class="lead rv" style="--d:.2s">Salon 324 is a hair salon at 324 Broad Avenue in Leonia, New Jersey. Whether you come in for a fresh cut, a new color or a polished finish, the goal is simple: you leave looking like the best version of yourself.</p>
+  </div>
+  <div class="art rv" style="--d:.2s" aria-hidden="true">
+   <div class="arch"></div>
+   <div class="disc">
+    <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ">Salon 324 &middot; Leonia NJ &middot; Cut &middot; Color &middot; Style &middot;</textPath></text></svg>
+    <b>324</b>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="services" id="services">
+ <div class="wrap">
+  <header>
+   <div>
+    <p class="eyebrow rv">Services</p>
+    <h2 class="h2 rv" style="--d:.1s">What we <em>do.</em></h2>
+   </div>
+   <p class="rv" style="--d:.2s">Pick what you need. Pricing is simple to get: just ask in the salon.</p>
+  </header>
+  <div class="svc-list">
+   <article class="svc-row rv"><span class="n">01</span><h3>Cuts &amp; styling</h3><p>Shape, length and a finish that fits how you live.</p><span class="tag">Ask in shop</span><span class="go" aria-hidden="true">&rarr;</span></article>
+   <article class="svc-row rv"><span class="n">02</span><h3>Color &amp; highlights</h3><p>From subtle dimension to a bold change.</p><span class="tag">Ask in shop</span><span class="go" aria-hidden="true">&rarr;</span></article>
+   <article class="svc-row rv"><span class="n">03</span><h3>Blowouts</h3><p>Smooth, voluminous or sleek, ready to go.</p><span class="tag">Ask in shop</span><span class="go" aria-hidden="true">&rarr;</span></article>
+   <article class="svc-row rv"><span class="n">04</span><h3>Treatments</h3><p>Conditioning care to keep hair healthy and shiny.</p><span class="tag">Ask in shop</span><span class="go" aria-hidden="true">&rarr;</span></article>
+   <article class="svc-row rv"><span class="n">05</span><h3>Special occasion styling</h3><p>Updos and polished looks for the moments that matter.</p><span class="tag">Ask in shop</span><span class="go" aria-hidden="true">&rarr;</span></article>
+  </div>
+ </div>
+</section>
+
+<section class="expect light" style="background:var(--blush)" id="expect">
+ <div class="wrap">
+  <p class="eyebrow rv">What to expect</p>
+  <h2 class="h2 rv" style="--d:.1s">Three easy <em>steps.</em></h2>
+  <div class="steps">
+   <div class="card rv"><span class="num" aria-hidden="true">1</span><div><h3>Tell us the look</h3><p>Share what you have in mind, or what you want to change.</p></div></div>
+   <div class="card rv" style="--d:.12s"><span class="num" aria-hidden="true">2</span><div><h3>We talk it through</h3><p>A quick consultation so the plan fits your hair and your routine.</p></div></div>
+   <div class="card rv" style="--d:.24s"><span class="num" aria-hidden="true">3</span><div><h3>Walk out ready</h3><p>Styled, finished and confident, with tips to keep it looking good.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap">
+  <p class="eyebrow rv">Visit</p>
+  <h2 class="h2 rv" style="--d:.1s;margin-bottom:3rem">Find us on <em>Broad Avenue.</em></h2>
+  <div class="grid">
+   <div class="vcard rv">
+    <h3>Salon 324</h3>
+    <dl>
+     <dt>Address</dt><dd>324 Broad Avenue<br>Leonia, NJ 07605</dd>
+     <dt>Hours</dt><dd>Stop by during opening hours.</dd>
+    </dl>
+    <a class="btn magnetic" style="align-self:flex-start" href="https://www.google.com/maps/dir/?api=1&destination=324+Broad+Avenue%2C+Leonia%2C+NJ%2C+07605" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+   </div>
+   <div class="map rv" style="--d:.15s"><iframe title="Map showing Salon 324 at 324 Broad Avenue, Leonia, NJ" src="https://maps.google.com/maps?q=324+Broad+Avenue%2C+Leonia%2C+NJ%2C+07605&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+ </div>
+</section>
+
+<section class="closing">
+ <div class="bgl" aria-hidden="true" data-par="0.1">324</div>
+ <div class="wrap">
+  <h2 class="rv">Your next look <em>starts here.</em></h2>
+  <a class="btn magnetic rv" style="--d:.15s" href="#visit" data-book>Book now <span class="arr" aria-hidden="true">&rarr;</span></a>
+ </div>
+</section>
+</main>
+
+<footer>This is a free preview site made for Salon 324.</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+ <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <button class="xbtn" id="mClose" type="button" aria-label="Close booking">&times;</button>
+  <form id="bform" novalidate>
+   <h2 id="mTitle" tabindex="-1">Book your <em>visit</em></h2>
+   <p class="intro">Choose a service, a day and a time of day. Takes under a minute.</p>
+   <fieldset><legend>1. Service</legend><div class="chips" id="svcChips"></div><p class="err" id="eSvc" role="alert"></p></fieldset>
+   <fieldset><legend>2. Day</legend><div class="chips" id="dayChips"></div><p class="err" id="eDay" role="alert"></p></fieldset>
+   <fieldset><legend>3. Time of day</legend><div class="chips" id="timeChips"></div><p class="err" id="eTime" role="alert"></p></fieldset>
+   <fieldset><legend>4. Your details</legend>
+    <div class="two">
+     <div class="field"><label for="fName">Name</label><input id="fName" name="name" type="text" autocomplete="name" aria-describedby="eName"><p class="err" id="eName" role="alert"></p></div>
+     <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="ePhone"><p class="err" id="ePhone" role="alert"></p></div>
+    </div>
+   </fieldset>
+   <button class="btn" type="submit">Request booking <span class="arr" aria-hidden="true">&rarr;</span></button>
+   <p class="note">This is a preview of how booking will work on the live site. Nothing is sent yet.</p>
+  </form>
+  <div class="confirm" id="confirm" hidden>
+   <svg class="tick" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44"/><path d="M27 47 L40 60 L66 33"/></svg>
+   <h2 id="cTitle" tabindex="-1">Request <em>noted</em></h2>
+   <p class="intro" style="margin-inline:0" id="cText"></p>
+   <dl id="summary"></dl>
+   <button class="btn dark" type="button" id="doneBtn">Done</button>
+   <p class="note">Preview only. Nothing was sent.</p>
+  </div>
+ </div>
+</div>
+
+<script>
+const SHOP_PHONE = "";
+(function(){
+ var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+ var root=document.documentElement,body=document.body;
+ root.classList.add('js');
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ /* intro */
+ var curtain=$('.curtain');
+ function ready(){body.classList.add('ready')}
+ if(reduce){ready()}else{setTimeout(function(){curtain.classList.add('done');ready();setTimeout(function(){curtain.style.display='none'},1100)},1500)}
+
+ /* nav */
+ var nav=$('#nav'),burger=$('#burger');
+ function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+ function setMenu(open){nav.classList.toggle('menu-open',open);body.classList.toggle('lock',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu')}
+ burger.addEventListener('click',function(){setMenu(!nav.classList.contains('menu-open'))});
+ $$('#mmenu a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+
+ /* reveal */
+ var rv=$$('.rv');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  rv.forEach(function(el){io.observe(el)});
+ }else{rv.forEach(function(el){el.classList.add('in')})}
+
+ /* parallax */
+ var pars=$$('[data-par]'),ticking=false;
+ function par(){
+  var vh=window.innerHeight;
+  pars.forEach(function(el){var r=el.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;var off=(r.top+r.height/2-vh/2)*parseFloat(el.dataset.par);el.style.transform=el.classList.contains('bgl')&&el.parentElement.classList.contains('closing')?'translate(-50%,calc(-50% + '+off+'px))':'translateY('+off+'px)'});
+  ticking=false;
+ }
+ window.addEventListener('scroll',function(){onScroll();if(!ticking&&!reduce){ticking=true;requestAnimationFrame(par)}},{passive:true});
+ onScroll();if(!reduce)par();
+
+ /* magnetic buttons */
+ if(!reduce&&window.matchMedia('(pointer:fine)').matches){
+  $$('.magnetic').forEach(function(b){
+   b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
+   b.addEventListener('mouseleave',function(){b.style.transform=''});
+  });
+ }
+
+ /* booking modal */
+ var modal=$('#modal'),form=$('#bform'),confirmBox=$('#confirm'),panel=$('.dialog',modal),lastFocus=null,built=false;
+ var services=$$('.svc-row h3').map(function(h){return h.textContent});
+ var times=['Morning','Afternoon','Evening'];
+ var days=[];
+ function chip(group,name,value,label,sub){
+  var l=document.createElement('label');l.className='chip';
+  var i=document.createElement('input');i.type='radio';i.name=name;i.value=value;
+  var s=document.createElement('span');s.textContent=label;
+  if(sub){var sm=document.createElement('small');sm.textContent=sub;s.appendChild(sm)}
+  l.appendChild(i);l.appendChild(s);group.appendChild(l);
+  i.addEventListener('change',function(){var map={svc:'eSvc',day:'eDay',time:'eTime'};$('#'+map[name]).textContent=''});
+ }
+ function build(){
+  if(built)return;built=true;
+  services.forEach(function(s){chip($('#svcChips'),'svc',s,s)});
+  var now=new Date();
+  for(var k=0;k<7;k++){
+   var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);
+   var date=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+   var wd=k===0?'Today':k===1?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'long'});
+   days.push(wd+', '+date);
+   chip($('#dayChips'),'day',wd+', '+date,wd,date);
+  }
+  times.forEach(function(t){chip($('#timeChips'),'time',t,t)});
+ }
+ function focusables(){return $$('button,[href],input,[tabindex]:not([tabindex="-1"])',panel).filter(function(el){return !el.disabled&&el.offsetParent!==null})}
+ function openModal(trigger){
+  build();lastFocus=trigger||document.activeElement;
+  if(nav.classList.contains('menu-open'))setMenu(false);
+  modal.setAttribute('aria-hidden','false');
+  var sw=window.innerWidth-document.documentElement.clientWidth;
+  body.style.paddingRight=sw>0?sw+'px':'';body.classList.add('lock');
+  requestAnimationFrame(function(){modal.classList.add('open');setTimeout(function(){(confirmBox.hidden?$('#mTitle'):$('#cTitle')).focus()},60)});
+ }
+ function closeModal(){
+  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+  body.classList.remove('lock');body.style.paddingRight='';
+  setTimeout(resetForm,500);
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+ }
+ function resetForm(){
+  if(modal.classList.contains('open'))return;
+  form.reset();form.hidden=false;confirmBox.hidden=true;
+  $$('.err',form).forEach(function(e){e.textContent=''});
+  $$('input',form).forEach(function(i){i.removeAttribute('aria-invalid')});
+  panel.scrollTop=0;
+ }
+ $$('[data-book]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openModal(b)})});
+ $('#mClose').addEventListener('click',closeModal);
+ $('#doneBtn').addEventListener('click',closeModal);
+ modal.addEventListener('mousedown',function(e){if(e.target===modal)closeModal()});
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(modal.classList.contains('open'))closeModal();else if(nav.classList.contains('menu-open'))setMenu(false);return}
+  if(e.key==='Tab'&&modal.classList.contains('open')){
+   var f=focusables();if(!f.length)return;
+   var first=f[0],last=f[f.length-1];
+   if(!panel.contains(document.activeElement)){e.preventDefault();first.focus()}
+   else if(e.shiftKey&&(document.activeElement===first||document.activeElement.id==='mTitle')){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+ });
+ function val(name){var c=form.querySelector('input[name="'+name+'"]:checked');return c?c.value:''}
+ function bad(input,errEl,msg){errEl.textContent=msg;if(input)input.setAttribute('aria-invalid','true')}
+ ['fName','fPhone'].forEach(function(id){$('#'+id).addEventListener('input',function(){this.removeAttribute('aria-invalid');$('#'+(id==='fName'?'eName':'ePhone')).textContent=''})});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var svc=val('svc'),day=val('day'),time=val('time'),name=$('#fName').value.trim(),phone=$('#fPhone').value.trim();
+  var digits=phone.replace(/\D/g,''),firstBad=null;
+  $$('.err',form).forEach(function(x){x.textContent=''});
+  $('#fName').removeAttribute('aria-invalid');$('#fPhone').removeAttribute('aria-invalid');
+  if(!svc){$('#eSvc').textContent='Please pick the service you are interested in.';firstBad=firstBad||$('#svcChips input')}
+  if(!day){$('#eDay').textContent='Please choose a day that works for you.';firstBad=firstBad||$('#dayChips input')}
+  if(!time){$('#eTime').textContent='Please choose a time of day.';firstBad=firstBad||$('#timeChips input')}
+  if(name.length<2){bad($('#fName'),$('#eName'),'Please tell us your name so we know who to expect.');firstBad=firstBad||$('#fName')}
+  if(digits.length<10){bad($('#fPhone'),$('#ePhone'),'Please enter a phone number with at least 10 digits.');firstBad=firstBad||$('#fPhone')}
+  if(firstBad){firstBad.focus();return}
+  var rows=[['Service',svc],['Day',day],['Time',time+' (exact time to be confirmed)'],['Name',name],['Phone',phone]];
+  var sum=$('#summary');sum.innerHTML='';
+  rows.forEach(function(r){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];sum.appendChild(dt);sum.appendChild(dd)});
+  $('#cText').textContent='Thanks, '+name.split(' ')[0]+'. Here is your request. On the live site it would go straight to Salon 324 to confirm with you.';
+  form.hidden=true;confirmBox.hidden=false;panel.scrollTop=0;
+  var tick=$('.tick',confirmBox),clone=tick.cloneNode(true);tick.parentNode.replaceChild(clone,tick);
+  setTimeout(function(){$('#cTitle').focus()},50);
+  if(SHOP_PHONE){
+   var msg='Hi Salon 324, I would like to book: '+svc+', '+day+', '+time+'. Name: '+name+'. Phone: '+phone+'.';
+   window.location.href='sms:'+SHOP_PHONE+'?&body='+encodeURIComponent(msg);
+  }
+ });
+})();
+</script>
+</body>
+</html>
