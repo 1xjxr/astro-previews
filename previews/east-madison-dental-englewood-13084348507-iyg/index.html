@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East Madison Dental - Englewood | Family dentist on Engle Street</title>
+<meta name="description" content="East Madison Dental - Englewood: modern, comfortable family dentistry at 460 Engle Street, Englewood, NJ. Preventive, cosmetic, restorative, emergency and more. Book now.">
+<meta name="theme-color" content="#0B2B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B2B2E; --ink2:#14403F; --cream:#F5F7F3; --sage:#DDE9E2; --white:#fff;
+  --accent:#FF7A59; --accent-d:#B73E1B; --mute:#4B6264; --line:rgba(11,43,46,.14);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden}
+body.lock{overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.015em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1:focus,h1:focus-visible{outline:none}
+.container{width:min(1200px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:8px;z-index:300;text-decoration:none;font-weight:600}
+.skip:focus{top:16px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* intro curtain */
+.curtain{position:fixed;inset:0;z-index:400;background:var(--ink);color:var(--cream);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:24px;transition:transform .8s var(--ease),opacity .6s var(--ease)}
+.curtain.show{display:flex}
+.curtain.out{transform:translateY(-100%);opacity:.6}
+.curtain .cn{font-family:var(--serif);font-size:clamp(2rem,6vw,3.5rem);padding-bottom:.15em;animation:rise .8s var(--ease) both}
+.curtain .cs{letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;color:var(--accent);animation:rise .8s .15s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;height:76px;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.hdr.scrolled{background:rgba(245,247,243,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hdr .container{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{text-decoration:none;font-family:var(--serif);font-size:1.35rem;font-weight:500;line-height:1;display:flex;flex-direction:column;gap:4px;transition:color .3s}
+.brand em{font-style:italic;color:var(--accent-d)}
+.brand small{font-family:var(--sans);font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.nav{display:flex;gap:32px}
+.nav a,.foot a.fl{position:relative;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 0}
+.nav a::after,.ul::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.hdr-act{display:flex;align-items:center;gap:12px}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--line);background:transparent;border-radius:50%;cursor:pointer;color:inherit;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2px;background:currentColor;transition:transform .4s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:28px}
+body.menu-open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+body.menu-open .brand,body.menu-open .burger{color:var(--cream)}
+body.menu-open .brand small{color:var(--sage)}
+body.menu-open .hdr{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mmenu{position:fixed;inset:0;z-index:40;background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:100px 32px 40px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+.mmenu.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.mmenu a.ml{display:block;font-family:var(--serif);font-size:clamp(2rem,9vw,3rem);text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(245,247,243,.14)}
+.mmenu a.ml[aria-current=page]{color:var(--accent)}
+.mmenu .btn{margin-top:32px;align-self:flex-start}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 28px;border-radius:999px;border:1.5px solid transparent;font:600 1rem/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .4s var(--ease),background .3s,color .3s,border-color .3s,box-shadow .4s var(--ease)}
+.btn .arr{width:18px;height:18px;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn:hover{transform:translateY(-2px)}
+.btn--accent{background:var(--accent);color:var(--ink)}
+.btn--accent:hover{box-shadow:0 12px 28px -10px rgba(255,122,89,.8)}
+.btn--ink{background:var(--ink);color:var(--cream)}
+.btn--ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn--ghost:hover{background:var(--ink);color:var(--cream)}
+.btn--ghostl{border-color:rgba(245,247,243,.5);color:var(--cream);background:transparent}
+.btn--ghostl:hover{background:var(--cream);color:var(--ink)}
+.btn--sm{min-height:44px;padding:10px 22px;font-size:.93rem}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+
+/* page system */
+.is-hidden{display:none!important}
+.page-enter{animation:pageIn .35s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* type helpers */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-d);margin-bottom:24px}
+.eyebrow::before{content:"";width:32px;height:2px;background:currentColor}
+.dark .eyebrow{color:var(--accent)}
+.h2{font-size:clamp(2.2rem,4.6vw,3.6rem);padding-bottom:.12em}
+.lead{font-size:1.2rem;max-width:60ch;color:var(--mute)}
+.dark .lead{color:var(--sage)}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.dark{background:var(--ink);color:var(--cream)}
+.sage{background:var(--sage)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head .lead{margin-top:20px}
+.tl{display:inline-block;position:relative;font-weight:700;text-decoration:none;padding:6px 0}
+.tl::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(.3);transform-origin:left;transition:transform .4s var(--ease)}
+.tl:hover::after{transform:scaleX(1)}
+
+/* hero */
+.hero{position:relative;padding:150px 0 96px;overflow:hidden;background:radial-gradient(60% 50% at 85% 20%,var(--sage),transparent 70%),radial-gradient(40% 40% at 5% 90%,#ecf2ea,transparent 70%),var(--cream)}
+.hero .container{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(3.5rem,8.2vw,6.5rem);line-height:1.02;padding-bottom:.12em;letter-spacing:-.03em;overflow-wrap:break-word}
+.hero h1 em{font-style:italic;color:var(--accent-d)}
+.hero .lead{margin:24px 0 40px;font-size:1.25rem}
+.art{position:relative;width:100%;max-width:500px;margin-inline:auto}
+.art svg{width:100%;height:auto;display:block}
+.pill{position:absolute;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:.82rem;font-weight:700;box-shadow:0 12px 30px -14px rgba(11,43,46,.4);animation:float 7s ease-in-out infinite}
+.pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px}
+.pill.p1{left:-4%;top:22%}.pill.p2{right:-2%;bottom:20%;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.spin{transform-origin:240px 260px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* facts */
+.facts{background:var(--ink);color:var(--cream)}
+.facts .container{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:32px 32px 32px 0;border-right:1px solid rgba(245,247,243,.14)}
+.fact+.fact{padding-left:32px}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.fact span,.fact a{font-size:1.05rem}
+.fact a{text-decoration:none;border-bottom:1px solid rgba(245,247,243,.3)}
+
+/* cards */
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 28px 48px -28px rgba(11,43,46,.35);border-color:rgba(11,43,46,.3)}
+.card .num{font-family:var(--serif);font-size:1rem;color:var(--accent-d);font-weight:600;letter-spacing:.1em}
+.card h3{font-size:1.6rem;margin:40px 0 12px;padding-bottom:.08em}
+.card p{color:var(--mute);font-size:1rem}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--sage);display:grid;place-items:center;margin-bottom:32px}
+.ico svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* dark features */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid rgba(245,247,243,.14)}
+.feat>div{padding:40px 40px 40px 0;border-bottom:1px solid rgba(245,247,243,.14)}
+.feat>div:nth-child(even){padding-left:40px;padding-right:0;border-left:1px solid rgba(245,247,243,.14)}
+.feat h3{font-size:1.7rem;padding-bottom:.1em;margin-bottom:12px}
+.feat p{color:var(--sage);max-width:46ch}
+.feat h3 span{color:var(--accent);font-size:1rem;font-family:var(--sans);font-weight:700;margin-right:12px;letter-spacing:.1em}
+.langs{margin-top:56px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.langs>span{margin-right:12px;color:var(--sage)}
+.tag{display:inline-block;border:1px solid rgba(245,247,243,.3);border-radius:999px;padding:6px 16px;font-size:.9rem;font-weight:600}
+.light .tag,.tag.lt{border-color:var(--line)}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.step{position:relative;padding-top:24px;border-top:2px solid var(--ink)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:3.6rem;color:var(--accent-d);display:block;line-height:1;padding-bottom:.15em}
+.step h3{font-size:1.5rem;margin-bottom:8px;padding-bottom:.08em}
+.step p{color:var(--mute)}
+
+/* cta band */
+.cta{position:relative;overflow:hidden;background:var(--ink);color:var(--cream);text-align:center;padding:clamp(80px,11vw,136px) 0}
+.cta::before,.cta::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(245,247,243,.1);pointer-events:none}
+.cta::before{width:620px;height:620px;left:-200px;top:-260px}
+.cta::after{width:820px;height:820px;right:-320px;bottom:-480px;border-color:rgba(255,122,89,.3)}
+.cta .container{position:relative;z-index:1}
+.cta h2{font-size:clamp(2.4rem,5.4vw,4.4rem);padding-bottom:.12em;max-width:16ch;margin:0 auto 20px}
+.cta p{color:var(--sage);max-width:52ch;margin:0 auto 40px;font-size:1.15rem}
+.cta .btns{justify-content:center}
+
+/* page head */
+.phead{padding:170px 0 80px;background:radial-gradient(50% 80% at 90% 0,var(--sage),transparent 70%),var(--cream);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.phead h1{font-size:clamp(3rem,7vw,5.5rem);padding-bottom:.12em;letter-spacing:-.03em;max-width:14ch}
+.phead .lead{margin-top:20px}
+.phead svg.deco{position:absolute;right:-40px;top:60px;width:360px;opacity:.5}
+
+/* services rows */
+.grp{margin-bottom:72px}
+.grp h2{font-size:clamp(1.8rem,3vw,2.4rem);padding-bottom:.12em;margin-bottom:24px;display:flex;align-items:baseline;gap:16px}
+.grp h2 small{font:700 .78rem var(--sans);letter-spacing:.2em;color:var(--accent-d)}
+.row{display:grid;grid-template-columns:1fr 1.3fr auto;gap:32px;align-items:center;padding:28px 16px;margin:0 -16px;border-top:1px solid var(--line);border-radius:12px;transition:background .4s var(--ease),transform .4s var(--ease)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{background:var(--white);transform:translateX(6px)}
+.row h3{font-size:1.5rem;padding-bottom:.08em}
+.row p{color:var(--mute)}
+.pt{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:6px 14px;white-space:nowrap}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.story p{margin-bottom:20px;max-width:62ch}
+.story p:first-child{font-size:1.3rem;font-family:var(--serif);line-height:1.45}
+.tl-list{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.tl-list li{padding:0 0 32px 32px;position:relative}
+.tl-list li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--cream)}
+.tl-list b{font-family:var(--serif);font-size:1.6rem;display:block;font-weight:500}
+.tl-list span{color:var(--mute)}
+.loc{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.loc b{font-family:var(--serif);font-size:1.2rem;font-weight:500}
+.loc.here b::after{content:"You are viewing this location";font:700 .68rem var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);padding:4px 10px;border-radius:999px;margin-left:12px;vertical-align:middle}
+.techlist{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:stretch}
+.visit{background:var(--ink);color:var(--cream);border-radius:24px;padding:clamp(28px,4vw,48px)}
+.visit h2{font-size:2rem;padding-bottom:.1em;margin-bottom:24px}
+.visit h3{font:700 .72rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:28px 0 8px}
+.visit address{font-style:normal;font-size:1.15rem}
+.visit a.ph{font-family:var(--serif);font-size:1.7rem;text-decoration:none}
+.visit .btns{margin-top:32px}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:var(--sage)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:saturate(.85)}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(245,247,243,.14);font-size:.98rem}
+.hours li.today{color:var(--accent);font-weight:700}
+.hours li span:last-child{text-align:right}
+
+/* footer */
+.foot{background:var(--ink);color:var(--sage);padding:80px 0 32px;border-top:1px solid rgba(245,247,243,.1)}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.foot h4{font:700 .72rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.foot .fb{font-family:var(--serif);font-size:1.6rem;color:var(--cream);line-height:1.15;padding-bottom:.1em}
+.foot address{font-style:normal}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot .hours li{font-size:.9rem;padding:4px 0;border-color:rgba(245,247,243,.08)}
+.foot a{text-decoration:none}
+.foot a.fl{display:inline-block;padding:6px 0;color:var(--cream)}
+.foot .ph{color:var(--cream);font-weight:700}
+.fnote{margin-top:56px;padding-top:24px;border-top:1px solid rgba(245,247,243,.12);font-size:.85rem;color:rgba(221,233,226,.75)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .35s var(--ease)}
+.modal[hidden]{display:none}
+.modal.open{opacity:1}
+.mback{position:absolute;inset:0;background:rgba(11,43,46,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mpanel{position:relative;width:min(660px,100%);max-height:94vh;overflow:auto;background:var(--cream);border-radius:24px;padding:clamp(24px,4vw,44px);box-shadow:0 40px 100px -30px rgba(0,0,0,.6);transform:translateY(28px) scale(.97);transition:transform .5s var(--ease)}
+.modal.open .mpanel{transform:none}
+.mclose{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--white);cursor:pointer;display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.mclose:hover{transform:rotate(90deg);background:var(--sage)}
+.mclose svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2;stroke-linecap:round;fill:none}
+.mpanel h2{font-size:clamp(1.9rem,4vw,2.5rem);padding-bottom:.12em;padding-right:48px}
+.mpanel h2:focus{outline:none}
+.mintro{color:var(--mute);margin:8px 0 24px}
+fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
+legend{font:700 .74rem var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;padding:0;display:flex;gap:10px;align-items:center}
+legend b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:.75rem;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-block}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:9px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--white);font-weight:600;font-size:.93rem;line-height:1.25;transition:background .25s,color .25s,border-color .25s,transform .3s var(--ease)}
+.chip span small{font-weight:500;font-size:.76rem;opacity:.75}
+.chip:hover span{border-color:var(--ink);transform:translateY(-2px)}
+.chip input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.chip input:disabled{cursor:not-allowed}
+.chip input:disabled+span{opacity:.4;background:transparent;transform:none;border-style:dashed}
+.days .chip span{min-width:84px;align-items:center;border-radius:16px;text-align:center}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.field input{width:100%;min-height:52px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);font:inherit;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.field input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,122,89,.35)}
+.field input[aria-invalid=true]{border-color:var(--accent-d)}
+.err{color:var(--accent-d);font-size:.88rem;font-weight:600;margin-top:8px}
+.err[hidden]{display:none}
+.mpanel .btn{width:100%;justify-content:center;min-height:58px;font-size:1.05rem}
+.mnote{margin-top:16px;font-size:.84rem;color:var(--mute);text-align:center}
+.done{text-align:center;padding:16px 0 8px}
+.done[hidden],#bookForm[hidden]{display:none}
+.check{width:88px;height:88px;margin:0 auto 24px}
+.check circle{fill:var(--sage);transform-origin:center;animation:pop .6s var(--ease) both}
+.check path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .6s .35s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h2{padding-right:0}
+.sum{text-align:left;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:8px 24px;margin:24px 0}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sum div:last-child{border:0}
+.sum dt{color:var(--mute);font-weight:600}.sum dd{margin:0;font-weight:700;text-align:right}
+
+/* responsive */
+@media (max-width:1020px){
+  .nav,.hdr-act .btn{display:none}
+  .burger{display:block}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero{padding-top:120px}
+  .hero .container,.split,.cgrid{grid-template-columns:1fr}
+  .art{max-width:380px}
+  .steps,.g3{grid-template-columns:1fr}
+  .facts .container{grid-template-columns:1fr}
+  .fact,.fact+.fact{padding:20px 0;border-right:0;border-bottom:1px solid rgba(245,247,243,.14)}
+  .fact:last-child{border-bottom:0}
+  .row{grid-template-columns:1fr;gap:8px}
+  .row .pt{justify-self:start;margin-top:8px}
+  .feat{grid-template-columns:1fr}
+  .feat>div,.feat>div:nth-child(even){padding:32px 0;border-left:0}
+  .phead svg.deco{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .g4,.g2,.fgrid,.fields{grid-template-columns:1fr}
+  .pill{display:none}
+  .btn{width:100%;justify-content:center}
+  .btns{flex-direction:column}
+  .phead{padding:130px 0 56px}
+  .mpanel{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .check path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cn">East Madison Dental</div><div class="cs">Englewood</div></div>
+<a class="skip" href="#content" id="skip">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="container">
+    <a class="brand" href="#/" aria-label="East Madison Dental - Englewood, home">East Madison <em>Dental</em><small>Englewood</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/services" data-nav="services">Services</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="hdr-act">
+      <button class="btn btn--accent btn--sm" type="button" data-book>Book now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <a class="ml" href="#/" data-nav="home">Home</a>
+  <a class="ml" href="#/services" data-nav="services">Services</a>
+  <a class="ml" href="#/about" data-nav="about">About</a>
+  <a class="ml" href="#/contact" data-nav="contact">Contact</a>
+  <button class="btn btn--accent" type="button" data-book>Book now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></button>
+</div>
+
+<div id="content">
+
+<!-- HOME -->
+<main data-page="home" id="page-home">
+  <section class="hero">
+    <div class="container">
+      <div>
+        <p class="eyebrow reveal">Our newest location &middot; Englewood, NJ</p>
+        <h1 tabindex="-1" class="reveal" style="--d:.08s">Modern dentistry, <em>made calm.</em></h1>
+        <p class="lead reveal" style="--d:.16s">A newly renovated, technology-forward practice at 460 Engle Street, caring for the whole family with comfort at the center of every visit.</p>
+        <div class="btns reveal" style="--d:.24s">
+          <button class="btn btn--accent" type="button" data-book>Book now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></button>
+          <a class="btn btn--ghost" href="tel:+12015018282">Call now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+        </div>
+      </div>
+      <div class="art reveal" style="--d:.2s" aria-hidden="true">
+        <svg viewBox="0 0 480 520" fill="none">
+          <defs>
+            <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDE9E2"/><stop offset="1" stop-color="#bcd5cb"/></linearGradient>
+            <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6efe9"/></linearGradient>
+          </defs>
+          <circle cx="240" cy="260" r="215" fill="url(#gA)"/>
+          <g class="spin" stroke="#0B2B2E" stroke-opacity=".28" stroke-width="1">
+            <circle cx="240" cy="260" r="236" stroke-dasharray="2 10"/>
+            <circle cx="240" cy="260" r="180"/>
+            <circle cx="240" cy="24" r="7" fill="#FF7A59" stroke="none"/>
+            <circle cx="76" cy="370" r="5" fill="#0B2B2E" stroke="none"/>
+            <circle cx="410" cy="140" r="4" fill="#0B2B2E" stroke="none"/>
+          </g>
+          <path d="M240 120C200 90 130 100 125 175C122 230 160 260 165 330C168 390 180 440 205 440C230 440 225 360 240 360C255 360 250 440 275 440C300 440 312 390 315 330C320 260 358 230 355 175C350 100 280 90 240 120Z" fill="url(#gB)" stroke="#0B2B2E" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M160 160C162 135 185 120 205 124" stroke="#0B2B2E" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+          <path d="M215 200C230 212 250 212 265 200" stroke="#FF7A59" stroke-width="4" stroke-linecap="round"/>
+          <g stroke="#FF7A59" stroke-width="3" stroke-linecap="round"><path d="M392 300v28M378 314h28"/><path d="M82 140v18M73 149h18" stroke="#0B2B2E"/></g>
+        </svg>
+        <span class="pill p1"><i></i>CBCT imaging</span>
+        <span class="pill p2"><i></i>Same-day crowns</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Practice details">
+    <div class="container">
+      <div class="fact"><b>Address</b><span>460 Engle Street, Englewood, NJ 07631</span></div>
+      <div class="fact"><b>Hours</b><a href="#/contact">Open Monday to Saturday &mdash; see hours</a></div>
+      <div class="fact"><b>Phone</b><a href="tel:+12015018282">201-501-8282</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow reveal">Services</p>
+          <h2 class="h2 reveal" style="--d:.06s">Care for every smile in the family.</h2>
+        </div>
+        <a class="tl reveal" href="#/services">See all services &rarr;</a>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal"><span class="num">01</span><h3>Preventive care</h3><p>Checkups, cleanings and guidance to keep teeth and gums healthy for the long run.</p></article>
+        <article class="card reveal" style="--d:.08s"><span class="num">02</span><h3>Cosmetic dentistry</h3><p>Thoughtful treatments that refine the look of your smile and your confidence.</p></article>
+        <article class="card reveal" style="--d:.16s"><span class="num">03</span><h3>Restorative dentistry</h3><p>Repair damaged or missing teeth to bring back comfort, strength and function.</p></article>
+        <article class="card reveal" style="--d:.24s"><span class="num">04</span><h3>Emergency care</h3><p>Sudden pain or a broken tooth? Call the office and we will help you.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="container">
+      <p class="eyebrow reveal">The practice</p>
+      <h2 class="h2 reveal" style="--d:.06s;max-width:18ch">Everything you need, under one roof.</h2>
+      <p class="lead reveal" style="--d:.12s;margin:20px 0 56px">A fully renovated office built around modern technology and a calmer patient experience.</p>
+      <div class="feat">
+        <div class="reveal"><h3><span>01</span>Multi-specialty practice</h3><p>A wide range of in-house specialists, from routine care to complex procedures, so you can skip the juggling of referrals.</p></div>
+        <div class="reveal" style="--d:.08s"><h3><span>02</span>Cutting-edge technology</h3><p>3D printing, CBCT (CT scan) imaging, AI-powered dental tools and a fully digital workflow.</p></div>
+        <div class="reveal"><h3><span>03</span>On-site dental lab</h3><p>Same-day crowns and custom mouthguards, with fewer appointments and less waiting.</p></div>
+        <div class="reveal" style="--d:.08s"><h3><span>04</span>Comforts that help you unwind</h3><p>Soothing eye masks, lip treatments, moisturizing gloves, noise-canceling headphones and calming aromatherapy.</p></div>
+      </div>
+      <div class="langs reveal">
+        <span>We speak</span>
+        <span class="tag">English</span><span class="tag">Spanish</span><span class="tag">Korean</span><span class="tag">Hindi</span><span class="tag">French</span><span class="tag">Tagalog</span><span class="tag">Italian</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <p class="eyebrow reveal">What to expect</p>
+      <h2 class="h2 reveal" style="--d:.06s;margin-bottom:56px;max-width:16ch">Three simple steps.</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Book your visit</h3><p>Request a time online or call the office. We will take it from there.</p></div>
+        <div class="step reveal" style="--d:.1s"><h3>Settle in</h3><p>A calm, modern space with comforts designed to help you relax from the moment you arrive.</p></div>
+        <div class="step reveal" style="--d:.2s"><h3>Plan together</h3><p>Options explained clearly, in the language you are most comfortable with, so you can decide with confidence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2 class="reveal">Ready for a calmer dental visit?</h2>
+      <p class="reveal" style="--d:.08s">Request a time in a minute, or call the office on 201-501-8282.</p>
+      <div class="btns reveal" style="--d:.16s">
+        <button class="btn btn--accent" type="button" data-book>Book now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></button>
+        <a class="btn btn--ghostl" href="tel:+12015018282">Call now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main data-page="services" id="page-services">
+  <section class="phead">
+    <svg class="deco" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="90" stroke="#0B2B2E" stroke-opacity=".25"/><circle cx="100" cy="100" r="60" stroke="#0B2B2E" stroke-opacity=".25" stroke-dasharray="2 8"/><circle cx="100" cy="100" r="6" fill="#FF7A59"/></svg>
+    <div class="container">
+      <p class="eyebrow">Services</p>
+      <h1 tabindex="-1">Comprehensive care, in one place.</h1>
+      <p class="lead">From routine checkups to urgent needs, here is what you can ask about at our Englewood office. Ask in shop for details on any treatment.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container">
+      <div class="grp">
+        <h2 class="reveal"><small>01</small>Everyday care</h2>
+        <div class="row reveal"><h3>Preventive care</h3><p>Checkups, cleanings and guidance to keep teeth and gums healthy.</p><span class="pt">Ask in shop</span></div>
+        <div class="row reveal"><h3>Pediatric dentistry</h3><p>Gentle, friendly dental care for children as they grow.</p><span class="pt">Ask in shop</span></div>
+        <div class="row reveal"><h3>Emergency care</h3><p>Pain, a broken tooth or something urgent? Call the office and we will help you.</p><span class="pt">Ask in shop</span></div>
+      </div>
+      <div class="grp">
+        <h2 class="reveal"><small>02</small>Smile and restoration</h2>
+        <div class="row reveal"><h3>Cosmetic dentistry</h3><p>Treatments that refine the look of your smile.</p><span class="pt">Ask in shop</span></div>
+        <div class="row reveal"><h3>Restorative dentistry</h3><p>Repair damaged or missing teeth to restore comfort and function.</p><span class="pt">Ask in shop</span></div>
+        <div class="row reveal"><h3>Same-day crowns</h3><p>Made in our on-site dental lab, for fewer appointments and less waiting.</p><span class="pt">Ask in shop</span></div>
+      </div>
+      <div class="grp">
+        <h2 class="reveal"><small>03</small>Alignment, gums and protection</h2>
+        <div class="row reveal"><h3>Orthodontic care</h3><p>Straighter teeth and a healthier, more comfortable bite.</p><span class="pt">Ask in shop</span></div>
+        <div class="row reveal"><h3>Periodontal care</h3><p>Care for the gums and bone that support your teeth.</p><span class="pt">Ask in shop</span></div>
+        <div class="row reveal"><h3>Custom mouthguards</h3><p>Made in our on-site lab to fit you properly.</p><span class="pt">Ask in shop</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="container">
+      <h2 class="reveal">Not sure what you need?</h2>
+      <p class="reveal" style="--d:.08s">Book a visit and we will talk through it together.</p>
+      <div class="btns reveal" style="--d:.16s">
+        <button class="btn btn--accent" type="button" data-book>Book now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></button>
+        <a class="btn btn--ghostl" href="tel:+12015018282">Call now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main data-page="about" id="page-about">
+  <section class="phead">
+    <svg class="deco" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="90" stroke="#0B2B2E" stroke-opacity=".25"/><circle cx="100" cy="100" r="55" stroke="#0B2B2E" stroke-opacity=".25"/><circle cx="154" cy="100" r="6" fill="#FF7A59"/></svg>
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h1 tabindex="-1">A new home for family dentistry in Englewood.</h1>
+      <p class="lead">East Madison Dental - Englewood is a dental practice at 460 Engle Street, and the newest location of the East Madison Dental family.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container split">
+      <div class="story">
+        <h2 class="h2 reveal" style="margin-bottom:32px">Our Englewood story</h2>
+        <p class="reveal">We bring advanced technology, an elevated patient experience and a commitment to excellence to the Englewood community.</p>
+        <p class="reveal">In 2022, Dr. Jain was introduced to Dr. Mark Docktor, a respected dentist practicing in Englewood. Dr. Docktor's practice was merged into East Madison Dental, creating the opportunity to bring the East Madison Dental experience to Englewood.</p>
+        <p class="reveal">The office was fully renovated, reimagined with a modern design and equipped with 3D printing, CBCT (CT scan) technology, AI-powered dental tools and a fully digital workflow.</p>
+      </div>
+      <ol class="tl-list reveal" style="--d:.1s">
+        <li><b>2022</b><span>Dr. Docktor's practice joins East Madison Dental.</span></li>
+        <li><b>Renovation</b><span>A full transformation into a modern dental practice.</span></li>
+        <li><b>2023</b><span>The Englewood office opens its doors.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sage">
+    <div class="container">
+      <p class="eyebrow reveal">Our approach</p>
+      <h2 class="h2 reveal" style="--d:.06s;margin-bottom:48px;max-width:18ch">What you can expect from us.</h2>
+      <div class="grid g3">
+        <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.600-7 10-7 10z"/></svg></div><h3 style="margin-top:0">Care for every chapter</h3><p>Family dentistry for children, parents and grandparents, from first visits to long-term care. Our family dentists have served Bergen County for almost three decades.</p></article>
+        <article class="card reveal" style="--d:.1s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12c3-5 6-7 9-7s6 2 9 7c-3 5-6 7-9 7s-6-2-9-7z"/><circle cx="12" cy="12" r="3"/></svg></div><h3 style="margin-top:0">Comfort first</h3><p>Your visit should feel like a moment to unwind. Eye masks, headphones and aromatherapy are part of the experience.</p></article>
+        <article class="card reveal" style="--d:.2s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/></svg></div><h3 style="margin-top:0">Everything under one roof</h3><p>In-house specialists and an on-site lab mean seamless care with fewer appointments and less waiting.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container split">
+      <div>
+        <p class="eyebrow reveal">Languages</p>
+        <h2 class="h2 reveal" style="--d:.06s;margin-bottom:20px">Understanding you comes first.</h2>
+        <p class="lead reveal" style="--d:.1s">Every conversation should be clear, respectful and welcoming. We offer translation services for any other language.</p>
+        <ul class="techlist reveal" style="--d:.14s">
+          <li class="tag lt">English</li><li class="tag lt">Spanish</li><li class="tag lt">Korean</li><li class="tag lt">Hindi</li><li class="tag lt">French</li><li class="tag lt">Tagalog</li><li class="tag lt">Italian</li>
+        </ul>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <p class="eyebrow">Our locations</p>
+        <div class="loc here"><b>Englewood</b><span>460 Engle Street</span></div>
+        <div class="loc"><b>Tenafly</b><span>101 Piermont Road</span></div>
+        <div class="loc"><b>Dumont</b><span>79 East Madison Avenue</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2 class="reveal">Come and see the new office.</h2>
+      <p class="reveal" style="--d:.08s">Book a visit to our Englewood location on Engle Street.</p>
+      <div class="btns reveal" style="--d:.16s">
+        <button class="btn btn--accent" type="button" data-book>Book now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></button>
+        <a class="btn btn--ghostl" href="#/contact">Visit us <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main data-page="contact" id="page-contact">
+  <section class="phead">
+    <svg class="deco" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="90" stroke="#0B2B2E" stroke-opacity=".25"/><path d="M100 40a40 40 0 0 1 40 40c0 30-40 80-40 80S60 110 60 80a40 40 0 0 1 40-40z" stroke="#0B2B2E" stroke-opacity=".4"/><circle cx="100" cy="80" r="8" fill="#FF7A59"/></svg>
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1 tabindex="-1">Visit us on Engle Street.</h1>
+      <p class="lead">Stop by during opening hours, call the office, or request a time online.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container cgrid">
+      <div class="visit reveal">
+        <h2>Visit us</h2>
+        <h3>Address</h3>
+        <address>East Madison Dental - Englewood<br>460 Engle Street<br>Englewood, NJ 07631</address>
+        <h3>Phone</h3>
+        <a class="ph" href="tel:+12015018282">201-501-8282</a>
+        <h3>Opening hours</h3>
+        <ul class="hours" data-hours>
+          <li data-d="1"><span>Monday</span><span>9:00 am &ndash; 5:00 pm</span></li>
+          <li data-d="2"><span>Tuesday</span><span>11:00 am &ndash; 6:00 pm</span></li>
+          <li data-d="3"><span>Wednesday</span><span>9:00 am &ndash; 4:00 pm</span></li>
+          <li data-d="4"><span>Thursday</span><span>10:00 am &ndash; 6:00 pm</span></li>
+          <li data-d="5"><span>Friday</span><span>11:00 am &ndash; 5:00 pm</span></li>
+          <li data-d="6"><span>Saturday</span><span>8:00 am &ndash; 1:00 pm</span></li>
+          <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn--accent" href="https://www.google.com/maps/dir/?api=1&amp;destination=460+Engle+Street%2C+Englewood%2C+NJ%2C+07631" target="_blank" rel="noopener">Get directions <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
+          <button class="btn btn--ghostl" type="button" data-book>Book now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></button>
+        </div>
+      </div>
+      <div class="map reveal" style="--d:.1s">
+        <iframe title="Map showing 460 Engle Street, Englewood, NJ" src="https://maps.google.com/maps?q=460+Engle+Street%2C+Englewood%2C+NJ%2C+07631&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="container">
+      <h2 class="reveal">We look forward to meeting you.</h2>
+      <p class="reveal" style="--d:.08s">Request a time in a minute. No account needed.</p>
+      <div class="btns reveal" style="--d:.16s">
+        <button class="btn btn--accent" type="button" data-book>Book now <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="foot">
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <div class="fb">East Madison Dental<br>Englewood</div>
+        <address style="margin-top:16px">460 Engle Street<br>Englewood, NJ 07631</address>
+        <p style="margin-top:12px"><a class="ph" href="tel:+12015018282">201-501-8282</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a class="fl" href="#/">Home</a></li>
+          <li><a class="fl" href="#/services">Services</a></li>
+          <li><a class="fl" href="#/about">About</a></li>
+          <li><a class="fl" href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div style="grid-column:span 2">
+        <h4>Hours</h4>
+        <ul class="hours" data-hours>
+          <li data-d="1"><span>Monday</span><span>9:00 am &ndash; 5:00 pm</span></li>
+          <li data-d="2"><span>Tuesday</span><span>11:00 am &ndash; 6:00 pm</span></li>
+          <li data-d="3"><span>Wednesday</span><span>9:00 am &ndash; 4:00 pm</span></li>
+          <li data-d="4"><span>Thursday</span><span>10:00 am &ndash; 6:00 pm</span></li>
+          <li data-d="5"><span>Friday</span><span>11:00 am &ndash; 5:00 pm</span></li>
+          <li data-d="6"><span>Saturday</span><span>8:00 am &ndash; 1:00 pm</span></li>
+          <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fnote">This is a free preview website made for East Madison Dental - Englewood.</p>
+  </div>
+</footer>
+
+<!-- BOOKING DIALOG -->
+<div class="modal" id="bookModal" hidden>
+  <div class="mback" data-close></div>
+  <div class="mpanel" role="dialog" aria-modal="true" aria-labelledby="bookTitle" aria-describedby="bookIntro">
+    <button class="mclose" type="button" aria-label="Close booking" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <form id="bookForm" novalidate>
+      <h2 id="bookTitle" tabindex="-1">Request a visit</h2>
+      <p class="mintro" id="bookIntro">Choose a service, a day and a time of day. We will take it from there.</p>
+      <fieldset id="fsService">
+        <legend><b>1</b>Service</legend>
+        <div class="chips" id="serviceChips"></div>
+        <p class="err" id="errService" hidden>Please pick the service you need.</p>
+      </fieldset>
+      <fieldset id="fsDay">
+        <legend><b>2</b>Day</legend>
+        <div class="chips days" id="dayChips"></div>
+        <p class="err" id="errDay" hidden>Please choose a day. Sundays are closed.</p>
+      </fieldset>
+      <fieldset id="fsTime">
+        <legend><b>3</b>Time of day</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="time" value="Morning"><span>Morning</span></label>
+          <label class="chip"><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label>
+          <label class="chip"><input type="radio" name="time" value="Evening"><span>Evening</span></label>
+        </div>
+        <p class="err" id="errTime" hidden>Please choose a time of day.</p>
+      </fieldset>
+      <fieldset>
+        <legend><b>4</b>Your details</legend>
+        <div class="fields">
+          <div class="field"><label for="bName">Your name</label><input id="bName" name="name" type="text" autocomplete="name" aria-describedby="errName"><p class="err" id="errName" hidden>Please tell us your name so we know who to look for.</p></div>
+          <div class="field"><label for="bPhone">Phone number</label><input id="bPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="errPhone"><p class="err" id="errPhone" hidden>Please enter a phone number with at least 10 digits.</p></div>
+        </div>
+      </fieldset>
+      <button class="btn btn--accent" type="submit">Request booking <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></button>
+      <p class="mnote">This is a preview of how booking will work on the live site. Nothing is sent to the practice from this form yet; your messaging app may open with a draft you can choose to send.</p>
+    </form>
+    <div class="done" id="bookDone" hidden>
+      <svg class="check" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42"/><path d="M26 45l12 12 24-26"/></svg>
+      <h2 id="doneTitle" tabindex="-1">Request ready</h2>
+      <p class="mintro">Here is a summary of your request. In the live version, the office would confirm the exact time with you.</p>
+      <dl class="sum" id="sum"></dl>
+      <button class="btn btn--ink" type="button" id="doneBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+const SHOP_PHONE = '2015018282';
+const BIZ = 'East Madison Dental - Englewood';
+const SERVICES = ['Preventive care','Pediatric dentistry','Emergency care','Cosmetic dentistry','Restorative dentistry','Same-day crowns','Orthodontic care','Periodontal care','Custom mouthguards'];
+const PAGES = {'/':'home','/services':'services','/about':'about','/contact':'contact'};
+const TITLES = {home:'Home',services:'Services',about:'About',contact:'Contact'};
+const HOME_DESC = document.querySelector('meta[name="description"]').getAttribute('content');
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const body = document.body;
+const burger = $('#burger'), mmenu = $('#mmenu'), hdr = $('#hdr');
+const modal = $('#bookModal');
+let menuOpen = false, modalOpen = false, lastFocus = null, firstRoute = true;
+
+function updateLock(){ body.classList.toggle('lock', menuOpen || modalOpen); }
+
+/* intro curtain */
+(function(){
+  const c = $('#curtain');
+  let seen = false;
+  try { seen = sessionStorage.getItem('emdIntro') === '1'; } catch(e) {}
+  if (seen) return;
+  c.classList.add('show');
+  try { sessionStorage.setItem('emdIntro', '1'); } catch(e) {}
+  setTimeout(function(){ c.classList.add('out'); }, 1000);
+  setTimeout(function(){ c.classList.remove('show'); }, 1800);
+})();
+
+/* header scroll */
+function onScroll(){ hdr.classList.toggle('scrolled', window.scrollY > 12); }
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* reveal */
+let io = null;
+if ('IntersectionObserver' in window) {
+  io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -5% 0px'});
+  $$('.reveal').forEach(function(el){ io.observe(el); });
+} else {
+  $$('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+
+/* today in hours */
+(function(){
+  const d = String(new Date().getDay());
+  $$('[data-hours] li').forEach(function(li){ if (li.getAttribute('data-d') === d) li.classList.add('today'); });
+})();
+
+/* mobile menu */
+function openMenu(){
+  menuOpen = true; body.classList.add('menu-open');
+  mmenu.classList.add('open'); mmenu.setAttribute('aria-hidden','false');
+  burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Close menu');
+  updateLock();
+  setTimeout(function(){ const f = $('a.ml', mmenu); if (f) f.focus(); }, 60);
+}
+function closeMenu(returnFocus){
+  if (!menuOpen) return;
+  menuOpen = false; body.classList.remove('menu-open');
+  mmenu.classList.remove('open'); mmenu.setAttribute('aria-hidden','true');
+  burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Open menu');
+  updateLock();
+  if (returnFocus) burger.focus();
+}
+burger.addEventListener('click', function(){ menuOpen ? closeMenu(true) : openMenu(); });
+window.addEventListener('resize', function(){ if (menuOpen && window.innerWidth > 1020) closeMenu(false); });
+
+/* router */
+function route(){
+  let h = (location.hash || '').replace(/^#/, '');
+  if (h.length > 1) h = h.replace(/\/+$/, '');
+  const key = PAGES[h || '/'] || 'home';
+  $$('[data-page]').forEach(function(p){
+    const on = p.getAttribute('data-page') === key;
+    p.classList.toggle('is-hidden', !on);
+    p.classList.remove('page-enter');
+    if (on) { void p.offsetWidth; p.classList.add('page-enter'); }
+  });
+  document.title = TITLES[key] + ' | ' + BIZ;
+  const md = $('meta[name="description"]');
+  md.setAttribute('content', key === 'home' ? HOME_DESC : TITLES[key] + ' - ' + BIZ + ', 460 Engle Street, Englewood, NJ. Modern family dentistry.');
+  $$('[data-nav]').forEach(function(a){
+    if (a.getAttribute('data-nav') === key) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  closeMenu(false);
+  window.scrollTo(0, 0);
+  const h1 = $('[data-page="' + key + '"] h1');
+  if (h1) h1.focus({preventScroll:true});
+  firstRoute = false;
+}
+window.addEventListener('hashchange', route);
+route();
+$('#skip').addEventListener('click', function(e){
+  e.preventDefault();
+  const h1 = $('[data-page]:not(.is-hidden) h1');
+  if (h1) h1.focus();
+});
+
+/* booking dialog */
+const serviceChips = $('#serviceChips'), dayChips = $('#dayChips');
+const form = $('#bookForm'), done = $('#bookDone');
+
+function buildServices(){
+  serviceChips.innerHTML = '';
+  SERVICES.forEach(function(s, i){
+    const l = document.createElement('label'); l.className = 'chip';
+    const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'service'; inp.value = s; inp.id = 'svc' + i;
+    const sp = document.createElement('span'); sp.textContent = s;
+    l.appendChild(inp); l.appendChild(sp); serviceChips.appendChild(l);
+  });
+}
+function buildDays(){
+  dayChips.innerHTML = '';
+  const now = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    const wd = d.toLocaleDateString('en-US', {weekday:'long'});
+    const dateStr = d.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+    const name = i === 0 ? 'Today' : (i === 1 ? 'Tomorrow' : wd);
+    const closed = d.getDay() === 0;
+    const l = document.createElement('label'); l.className = 'chip';
+    const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'day';
+    inp.value = name + ', ' + dateStr; inp.disabled = closed;
+    const sp = document.createElement('span');
+    const a = document.createElement('span'); a.textContent = name;
+    const b = document.createElement('small'); b.textContent = closed ? 'Closed' : dateStr;
+    sp.appendChild(a); sp.appendChild(b);
+    l.appendChild(inp); l.appendChild(sp); dayChips.appendChild(l);
+  }
+}
+function resetForm(){
+  form.reset(); form.hidden = false; done.hidden = true;
+  $$('.err', modal).forEach(function(e){ e.hidden = true; });
+  $$('input[aria-invalid]', modal).forEach(function(i){ i.removeAttribute('aria-invalid'); });
+  buildServices(); buildDays();
+}
+function focusables(){
+  return $$('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])', modal).filter(function(el){
+    return !el.closest('[hidden]') && el.getClientRects().length > 0;
+  });
+}
+function openModal(){
+  if (modalOpen) return;
+  if (menuOpen) closeMenu(true);
+  lastFocus = document.activeElement;
+  resetForm();
+  modal.hidden = false;
+  modalOpen = true; updateLock();
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ modal.classList.add('open'); }); });
+  setTimeout(function(){ $('#bookTitle').focus(); }, 80);
+}
+function closeModal(){
+  if (!modalOpen) return;
+  modalOpen = false; modal.classList.remove('open'); updateLock();
+  setTimeout(function(){ if (!modalOpen) modal.hidden = true; }, 350);
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+document.addEventListener('click', function(e){
+  const b = e.target.closest('[data-book]');
+  if (b) { e.preventDefault(); openModal(); return; }
+  if (modalOpen && e.target.closest('[data-close]')) closeModal();
+});
+modal.addEventListener('mousedown', function(e){ if (e.target === modal) closeModal(); });
+$('#doneBtn').addEventListener('click', closeModal);
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    if (modalOpen) { e.preventDefault(); closeModal(); }
+    else if (menuOpen) { e.preventDefault(); closeMenu(true); }
+    return;
+  }
+  if (e.key !== 'Tab') return;
+  let scope = null;
+  if (modalOpen) scope = focusables();
+  else if (menuOpen) scope = $$('a[href],button', mmenu).concat([burger]);
+  if (!scope || !scope.length) return;
+  const first = scope[0], last = scope[scope.length - 1];
+  if (modalOpen && document.activeElement === $('#bookTitle') && !e.shiftKey) { e.preventDefault(); first.focus(); return; }
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+function showErr(id, on){ $('#' + id).hidden = !on; }
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const svc = form.querySelector('input[name="service"]:checked');
+  const day = form.querySelector('input[name="day"]:checked');
+  const time = form.querySelector('input[name="time"]:checked');
+  const nameEl = $('#bName'), phoneEl = $('#bPhone');
+  const name = nameEl.value.trim(), phone = phoneEl.value.trim();
+  const digits = phone.replace(/\D/g, '');
+  let firstBad = null;
+  function bad(cond, errId, focusEl){ showErr(errId, cond); if (cond && !firstBad) firstBad = focusEl; return cond; }
+  bad(!svc, 'errService', form.querySelector('input[name="service"]'));
+  bad(!day, 'errDay', form.querySelector('input[name="day"]:not(:disabled)'));
+  bad(!time, 'errTime', form.querySelector('input[name="time"]'));
+  const nBad = bad(name.length < 2, 'errName', nameEl);
+  const pBad = bad(digits.length < 10 || digits.length > 15, 'errPhone', phoneEl);
+  if (nBad) nameEl.setAttribute('aria-invalid','true'); else nameEl.removeAttribute('aria-invalid');
+  if (pBad) phoneEl.setAttribute('aria-invalid','true'); else phoneEl.removeAttribute('aria-invalid');
+  if (firstBad) { firstBad.focus(); return; }
+
+  const rows = [['Service', svc.value], ['Day', day.value], ['Time of day', time.value], ['Name', name], ['Phone', phone]];
+  const sum = $('#sum'); sum.innerHTML = '';
+  rows.forEach(function(r){
+    const d = document.createElement('div');
+    const dt = document.createElement('dt'); dt.textContent = r[0];
+    const dd = document.createElement('dd'); dd.textContent = r[1];
+    d.appendChild(dt); d.appendChild(dd); sum.appendChild(d);
+  });
+  $('#doneTitle').textContent = 'Thanks, ' + name.split(' ')[0] + '. Your request is ready.';
+  form.hidden = true; done.hidden = false;
+  $('.mpanel', modal).scrollTop = 0;
+  $('#doneTitle').focus();
+
+  if (SHOP_PHONE) {
+    const msg = 'Booking request for ' + BIZ + '\nService: ' + svc.value + '\nDay: ' + day.value + '\nTime of day: ' + time.value + '\nName: ' + name + '\nPhone: ' + phone;
+    setTimeout(function(){ window.location.href = 'sms:' + SHOP_PHONE + '?&body=' + encodeURIComponent(msg); }, 700);
+  }
+});
+$$('#bName,#bPhone').forEach(function(i){
+  i.addEventListener('input', function(){ i.removeAttribute('aria-invalid'); showErr(i.id === 'bName' ? 'errName' : 'errPhone', false); });
+});
+form.addEventListener('change', function(e){
+  const n = e.target.name;
+  if (n === 'service') showErr('errService', false);
+  if (n === 'day') showErr('errDay', false);
+  if (n === 'time') showErr('errTime', false);
+});
+</script>
+</body>
+</html>
