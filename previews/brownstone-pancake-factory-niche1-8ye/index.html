@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brownstone Pancake Factory | Restaurant in Englewood Cliffs</title>
+<meta name="description" content="Brownstone Pancake Factory is a restaurant at 717 East Palisade Avenue, Englewood Cliffs. View the menu, check opening hours and call to reserve a table.">
+<meta name="theme-color" content="#2B1810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var r=document.documentElement;
+  r.classList.add("js");
+  try{
+    if(!sessionStorage.getItem("bpf-intro")){
+      sessionStorage.setItem("bpf-intro","1");
+      r.classList.add("intro");
+    }
+  }catch(e){}
+})();
+</script>
+<style>
+:root{
+  --cream:#F7EDDD;
+  --cream2:#EFE0C8;
+  --brown:#2B1810;
+  --brown2:#3D2418;
+  --red:#8C1D18;
+  --terra:#C8643B;
+  --glow:#E58F5C;
+  --muted:#6B5444;
+  --line:rgba(43,24,16,.16);
+  --lineD:rgba(247,237,221,.18);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --max:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--brown);background:var(--cream);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:16px;top:-80px;z-index:500;background:var(--cream);color:var(--brown);padding:12px 20px;border-radius:8px;font-weight:700;transition:top .2s var(--ease)}
+.skip:focus{top:16px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--terra);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:32px;height:2px;background:currentColor}
+.dark .eyebrow,.eyebrow.on-dark{color:var(--glow)}
+h1,h2,h3,.display{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.08}
+h2{font-size:clamp(2.25rem,1.4rem + 3.4vw,3.75rem);padding-bottom:.12em}
+h3{font-size:1.5rem;line-height:1.2}
+.lede{font-size:clamp(1.0625rem,1rem + .4vw,1.25rem);max-width:58ch;color:var(--muted)}
+.dark .lede{color:rgba(247,237,221,.8)}
+section{position:relative}
+.band{padding:112px 0}
+.dark{background:var(--brown);color:var(--cream)}
+.red{background:var(--red);color:var(--cream)}
+.alt{background:var(--cream2)}
+
+/* Intro curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:600;background:var(--brown);color:var(--cream);place-items:center;text-align:center;transition:transform .6s var(--ease),opacity .6s var(--ease)}
+html.intro .curtain{display:grid}
+.curtain.out{transform:translateY(-100%);opacity:.6}
+.curtain b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,3.5rem);line-height:1.2;padding-bottom:.1em;animation:rise .8s var(--ease) both}
+.curtain span{display:block;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--glow);margin-top:8px;animation:rise .8s .12s var(--ease) both}
+
+/* Header */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s var(--ease),box-shadow .35s var(--ease),padding .35s var(--ease);color:var(--cream)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px;transition:height .35s var(--ease)}
+.site-header.scrolled{background:rgba(43,24,16,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--lineD)}
+.site-header.scrolled .wrap{height:72px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1;min-height:44px;justify-content:center}
+.brand b{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;padding-bottom:2px}
+.brand small{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--glow);font-weight:700;margin-top:2px}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.link{position:relative;text-decoration:none;font-weight:500;font-size:15px;padding:12px 0}
+.nav a.link::after,.ulink::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--glow);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a.link:hover::after,.nav a.link[aria-current="page"]::after{transform:scaleX(1)}
+.head-cta{display:flex;align-items:center;gap:16px}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--lineD);border-radius:50%;background:transparent;color:var(--cream);cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:90;background:var(--brown);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:112px 32px 40px;visibility:hidden;opacity:0;transition:opacity .35s var(--ease),visibility 0s .35s}
+.menu.open{visibility:visible;opacity:1;transition-delay:0s}
+.menu a.big{display:block;font-family:var(--serif);font-size:clamp(2.25rem,9vw,3.5rem);font-weight:600;text-decoration:none;padding:8px 0 12px;border-bottom:1px solid var(--lineD);transform:translateY(16px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease),color .2s}
+.menu.open a.big{transform:none;opacity:1}
+.menu.open a.big:nth-child(2){transition-delay:.05s}.menu.open a.big:nth-child(3){transition-delay:.1s}.menu.open a.big:nth-child(4){transition-delay:.15s}
+.menu a.big[aria-current="page"]{color:var(--glow)}
+.menu .btn{margin-top:32px;align-self:flex-start}
+body.lock{overflow:hidden}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .35s var(--ease),background .25s,color .25s,border-color .25s;font-family:var(--sans);line-height:1.2}
+.btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn:hover{transform:translateY(-2px)}
+.btn-glow{background:var(--glow);color:var(--brown)}
+.btn-glow:hover{background:#F0A272}
+.btn-red{background:var(--red);color:var(--cream)}
+.btn-red:hover{background:#a42720}
+.btn-ghost{border-color:rgba(247,237,221,.5);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--cream);background:rgba(247,237,221,.08)}
+.btn-line{border-color:var(--brown);color:var(--brown)}
+.btn-line:hover{background:var(--brown);color:var(--cream)}
+.btn-cream{background:var(--cream);color:var(--red)}
+.btn-cream:hover{background:#fff}
+.btn-sm{min-height:44px;padding:10px 22px;font-size:15px}
+.ulink{position:relative;display:inline-block;font-weight:700;text-decoration:none;padding:8px 0 10px}
+.ulink::after{bottom:4px;background:currentColor}
+.ulink:hover::after{transform:scaleX(1)}
+.ulink .arr{display:inline-block;transition:transform .35s var(--ease)}
+.ulink:hover .arr{transform:translateX(6px)}
+.btnrow{display:flex;flex-wrap:wrap;gap:16px}
+
+/* Pages */
+.page{display:block}
+.page.is-hidden{display:none}
+.page.enter{animation:pageIn .35s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1:focus{outline:none}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Hero */
+.hero{background:radial-gradient(900px 600px at 85% 30%,rgba(200,100,59,.38),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(140,29,24,.55),transparent 65%),var(--brown);color:var(--cream);padding:168px 0 104px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(3.5rem,1.6rem + 6.4vw,6.75rem);font-weight:600;padding-bottom:.14em;margin:24px 0 16px;overflow-wrap:break-word}
+.hero h1 em{font-style:italic;color:var(--glow);font-weight:400}
+.hero p.lede{margin-bottom:40px}
+.hero-art{position:relative;max-width:520px;width:100%;margin-left:auto}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.steam{animation:steam 5s ease-in-out infinite}
+.steam:nth-of-type(2){animation-delay:1.2s}.steam:nth-of-type(3){animation-delay:2.4s}
+@keyframes steam{0%,100%{opacity:.15}50%{opacity:.5}}
+
+/* Facts */
+.facts{background:var(--cream2);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:32px 32px 32px 0;display:flex;flex-direction:column;gap:6px}
+.fact+.fact{padding-left:32px;border-left:1px solid var(--line)}
+.fact .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--red)}
+.fact .v{font-family:var(--serif);font-size:1.3rem;line-height:1.3;font-weight:600}
+.fact a{text-decoration:none}
+.fact a.ulink{font-family:var(--sans);font-size:15px;align-self:flex-start}
+
+/* Open now */
+.open-status{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.open-status .dot{width:10px;height:10px;border-radius:50%;background:#9a8a7c;flex:none}
+.open-status.is-open .dot{background:#3f9b5a;box-shadow:0 0 0 0 rgba(63,155,90,.6);animation:pulse 2.4s infinite}
+.open-status.is-closed .dot{background:var(--terra)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,155,90,.55)}70%{box-shadow:0 0 0 10px rgba(63,155,90,0)}100%{box-shadow:0 0 0 0 rgba(63,155,90,0)}}
+
+/* Section heads */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head h2{margin-top:16px;max-width:15ch}
+
+/* Menu preview cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:#fff8ec;border:1px solid var(--line);border-radius:20px;padding:32px;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s;display:flex;flex-direction:column;gap:12px}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(43,24,16,.4);border-color:rgba(140,29,24,.4)}
+.card .num{font-family:var(--serif);font-style:italic;color:var(--terra);font-size:1.25rem}
+.card p{color:var(--muted);font-size:16px}
+.tag{align-self:flex-start;margin-top:auto;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--red);border:1px solid rgba(140,29,24,.4);border-radius:999px;padding:5px 14px}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--lineD)}
+.step{padding:40px 32px 8px 0}
+.step+.step{padding-left:32px;border-left:1px solid var(--lineD)}
+.step .n{font-family:var(--serif);font-size:4.5rem;line-height:1;color:var(--glow);font-style:italic;padding-bottom:.12em}
+.step h3{margin:8px 0 12px}
+.step p{color:rgba(247,237,221,.78);max-width:34ch}
+
+/* CTA band */
+.cta{padding:104px 0;background:radial-gradient(600px 400px at 100% 0,rgba(229,143,92,.35),transparent 70%),var(--red);color:var(--cream);overflow:hidden}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.cta h2{max-width:14ch}
+.cta p{margin-top:16px;max-width:44ch;color:rgba(247,237,221,.85)}
+
+/* Page head */
+.page-head{background:radial-gradient(700px 420px at 90% 0,rgba(200,100,59,.4),transparent 65%),var(--brown);color:var(--cream);padding:184px 0 88px;overflow:hidden}
+.page-head::after{content:"";position:absolute;right:-120px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 22px,rgba(247,237,221,.09) 22px 23px);pointer-events:none}
+.page-head h1{font-size:clamp(3.5rem,2rem + 5.5vw,6.5rem);padding-bottom:.14em;margin:20px 0 12px}
+.page-head .lede{color:rgba(247,237,221,.8)}
+
+/* Menu page */
+.notice{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--cream2);border:1px solid var(--line);border-radius:20px;padding:28px 32px;margin-bottom:48px}
+.notice p{max-width:52ch;font-family:var(--serif);font-size:1.25rem;line-height:1.4}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.msec{background:#fff8ec;border:1px solid var(--line);border-radius:24px;padding:40px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.msec:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(43,24,16,.45)}
+.msec header{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.msec .num{font-family:var(--serif);font-style:italic;color:var(--terra);font-size:1.25rem}
+.msec h2{font-size:clamp(2rem,1.5rem + 1.6vw,2.75rem);padding-bottom:.1em}
+.msec p{color:var(--muted);margin-bottom:24px;max-width:44ch}
+.leader{display:flex;align-items:baseline;gap:12px;font-weight:500}
+.leader::after{content:"";order:2;flex:1;border-bottom:2px dotted rgba(43,24,16,.3);transform:translateY(-4px)}
+.leader .tag{order:3;margin:0;white-space:nowrap}
+.leader span:first-child{order:1}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-grid p+p{margin-top:16px}
+.about-grid h2{margin:16px 0 24px;max-width:14ch}
+.plaque{background:radial-gradient(500px 360px at 80% 0,rgba(200,100,59,.45),transparent 70%),var(--brown);color:var(--cream);border-radius:28px;padding:56px 40px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.plaque::before{content:"";position:absolute;inset:16px;border:1px solid var(--lineD);border-radius:18px;pointer-events:none}
+.plaque .big{font-family:var(--serif);font-size:clamp(6rem,14vw,11rem);line-height:.9;font-weight:700;color:var(--glow);padding-bottom:.1em}
+.plaque span{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:stretch}
+.visit{background:var(--brown);color:var(--cream);border-radius:28px;padding:48px 40px;display:flex;flex-direction:column;gap:28px}
+.visit h2{font-size:2.25rem}
+.visit .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--glow);margin-bottom:6px}
+.visit address{font-style:normal;font-family:var(--serif);font-size:1.4rem;line-height:1.35}
+.visit .phone{font-family:var(--serif);font-size:1.6rem;text-decoration:none}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;border-bottom:1px solid var(--lineD);font-size:16px;border-radius:6px}
+.hours li.today{background:rgba(229,143,92,.18);border-bottom-color:transparent;font-weight:700}
+.map{border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:var(--cream2)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:sepia(.25) saturate(.9)}
+
+/* Footer */
+.site-footer{background:var(--brown);color:var(--cream);padding:88px 0 32px;border-top:1px solid var(--lineD)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+.foot h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--glow);margin-bottom:16px;font-family:var(--sans);font-weight:700}
+.foot .brand{margin-bottom:16px}
+.foot p,.foot address{font-style:normal;color:rgba(247,237,221,.8);font-size:16px}
+.foot ul li a{display:inline-block;padding:6px 0;text-decoration:none;color:rgba(247,237,221,.85);transition:color .2s,transform .3s var(--ease)}
+.foot ul li a:hover{color:var(--glow);transform:translateX(4px)}
+.foot .hours li{padding:6px 0;font-size:15px;border-bottom:1px solid var(--lineD);border-radius:0}
+.foot .hours li.today{background:none;color:var(--glow)}
+.foot a.tel{display:inline-block;padding:8px 0;font-weight:700;text-decoration:none}
+.legal{margin-top:56px;padding-top:24px;border-top:1px solid var(--lineD);font-size:14px;color:rgba(247,237,221,.65)}
+
+/* Responsive */
+@media (max-width:1040px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px){
+  .js .nav,.js .head-cta .btn{display:none}
+  .js .burger{display:block}
+  .hero{padding:136px 0 72px}
+  .hero .wrap,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-art{margin:16px auto 0;max-width:420px}
+  .band{padding:80px 0}
+  .steps,.grid3{grid-template-columns:1fr}
+  .step,.step+.step{padding:32px 0;border-left:0;border-bottom:1px solid var(--lineD)}
+  .menu-grid{grid-template-columns:1fr}
+  .page-head{padding:144px 0 64px}
+  .plaque{min-height:300px}
+}
+@media (max-width:720px){
+  .facts .wrap{grid-template-columns:1fr}
+  .fact,.fact+.fact{padding:24px 0;border-left:0}
+  .fact+.fact{border-top:1px solid var(--line)}
+  .grid4{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+  .msec,.visit{padding:32px 24px}
+  .leader{flex-wrap:wrap}
+  .leader::after{display:none}
+  .foot{grid-template-columns:1fr}
+  .cta{padding:72px 0}
+  .brand b{font-size:1.25rem}
+  .btnrow .btn{width:100%;justify-content:space-between}
+}
+html:not(.js) .site-header{position:absolute}
+html:not(.js) .site-header .wrap{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+html:not(.js) .burger,html:not(.js) .menu{display:none}
+html:not(.js) .nav{flex-wrap:wrap;gap:16px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  html.intro .curtain{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="curtain" aria-hidden="true" id="curtain"><div><b>Brownstone Pancake Factory</b><span>Englewood Cliffs</span></div></div>
+
+<header class="site-header" id="header">
+  <div class="wrap">
+    <a class="brand" href="#/" data-route="/" aria-label="Brownstone Pancake Factory, home"><b>Brownstone</b><small>Pancake Factory</small></a>
+    <nav class="nav" aria-label="Main">
+      <a class="link" href="#/" data-route="/">Home</a>
+      <a class="link" href="#/services" data-route="/services">Menu</a>
+      <a class="link" href="#/about" data-route="/about">About</a>
+      <a class="link" href="#/contact" data-route="/contact">Contact</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-glow btn-sm" href="tel:+12015030104"><span>Call to reserve</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-label="Menu" role="dialog" aria-modal="true">
+  <a class="big" href="#/" data-route="/">Home</a>
+  <a class="big" href="#/services" data-route="/services">Menu</a>
+  <a class="big" href="#/about" data-route="/about">About</a>
+  <a class="big" href="#/contact" data-route="/contact">Contact</a>
+  <a class="btn btn-glow" href="tel:+12015030104"><span>Call to reserve</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+</div>
+
+<main id="main">
+
+<!-- HOME -->
+<section class="page" data-page="home" aria-labelledby="h-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow on-dark">Restaurant &middot; Englewood Cliffs</span>
+        <h1 id="h-home" tabindex="-1">Come hungry. <em>Stay a while.</em></h1>
+        <p class="lede">Brownstone Pancake Factory is a restaurant on East Palisade Avenue. Call ahead to reserve a table, or stop by during opening hours.</p>
+        <div class="btnrow">
+          <a class="btn btn-glow" href="#/services"><span>View the menu</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="tel:+12015030104"><span>Call to reserve</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <circle cx="260" cy="270" r="240" fill="none" stroke="#F7EDDD" stroke-opacity=".12"/>
+          <circle cx="260" cy="270" r="196" fill="none" stroke="#F7EDDD" stroke-opacity=".1"/>
+          <circle cx="260" cy="270" r="152" fill="none" stroke="#F7EDDD" stroke-opacity=".08"/>
+          <path class="steam" d="M210 150 C192 124 228 108 208 78" fill="none" stroke="#F7EDDD" stroke-width="4" stroke-linecap="round"/>
+          <path class="steam" d="M262 138 C244 112 280 96 260 64" fill="none" stroke="#F7EDDD" stroke-width="4" stroke-linecap="round"/>
+          <path class="steam" d="M314 150 C296 124 332 108 312 78" fill="none" stroke="#F7EDDD" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="260" cy="402" rx="214" ry="56" fill="#F3E4CC"/>
+          <ellipse cx="260" cy="396" rx="172" ry="40" fill="#E5CFAE"/>
+          <rect x="140" y="326" width="240" height="56" rx="28" fill="#B9743A"/>
+          <rect x="146" y="286" width="228" height="56" rx="28" fill="#D99A5B"/>
+          <rect x="140" y="246" width="240" height="56" rx="28" fill="#B9743A"/>
+          <rect x="148" y="206" width="224" height="56" rx="28" fill="#D99A5B"/>
+          <ellipse cx="260" cy="214" rx="112" ry="28" fill="#EDB97A"/>
+          <path d="M150 212 Q260 156 370 212 Q374 240 360 246 Q356 298 342 298 Q330 298 330 254 Q300 270 262 254 Q232 278 214 278 Q200 278 200 252 Q168 252 154 240 Z" fill="#7A2A14"/>
+          <path d="M190 206 Q260 176 330 206" fill="none" stroke="#C8643B" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/>
+          <rect x="236" y="178" width="48" height="26" rx="5" fill="#F6D77A" transform="rotate(-6 260 191)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact reveal">
+        <span class="k">Find us</span>
+        <span class="v">717 East Palisade Avenue<br>Englewood Cliffs, 07632</span>
+        <a class="ulink" href="https://www.google.com/maps/dir/?api=1&amp;destination=717%20East%20Palisade%20Avenue%2C%20Englewood%20Cliffs%2C%2007632" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="fact reveal" style="--d:1">
+        <span class="k">Hours</span>
+        <span class="v"><span class="open-status"><span class="dot" aria-hidden="true"></span><span class="txt">Opening hours below</span></span></span>
+        <a class="ulink" href="#/contact">See all hours <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="fact reveal" style="--d:2">
+        <span class="k">Reserve</span>
+        <a class="v" href="tel:+12015030104">+1 201 503 0104</a>
+        <a class="ulink" href="tel:+12015030104">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal"><span class="eyebrow">The menu</span><h2>Four ways to eat well</h2></div>
+        <a class="ulink reveal" style="--d:1" href="#/services">See the menu page <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid4">
+        <article class="card reveal"><span class="num">01</span><h3>Starters</h3><p>Something to begin with while you settle in.</p><span class="tag">Ask in the restaurant</span></article>
+        <article class="card reveal" style="--d:1"><span class="num">02</span><h3>Mains</h3><p>The heart of the meal, for sharing or for one.</p><span class="tag">Ask in the restaurant</span></article>
+        <article class="card reveal" style="--d:2"><span class="num">03</span><h3>Desserts</h3><p>A sweet finish to the table.</p><span class="tag">Ask in the restaurant</span></article>
+        <article class="card reveal" style="--d:3"><span class="num">04</span><h3>Drinks</h3><p>Something to sip, from the first round to the last.</p><span class="tag">Ask in the restaurant</span></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom:48px"><span class="eyebrow">What to expect</span><h2 style="margin-top:16px;max-width:16ch">Easy from the first call</h2></div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">1</div><h3>Call or stop by</h3><p>Phone ahead to reserve a table, or visit during opening hours.</p></div>
+        <div class="step reveal" style="--d:1"><div class="n">2</div><h3>Settle in</h3><p>Find your table, take a moment and look over the menu.</p></div>
+        <div class="step reveal" style="--d:2"><div class="n">3</div><h3>Ask away</h3><p>Questions about the menu are always welcome. Just ask at the table or by phone.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div class="wrap">
+      <div class="reveal"><h2>Hungry? Call to reserve a table.</h2><p>We are at 717 East Palisade Avenue in Englewood Cliffs.</p></div>
+      <div class="btnrow reveal" style="--d:1">
+        <a class="btn btn-cream" href="tel:+12015030104"><span>Call now</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#/contact"><span>Find us</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="page" data-page="services" aria-labelledby="h-services">
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow on-dark">Menu</span>
+      <h1 id="h-services" tabindex="-1">The menu</h1>
+      <p class="lede">Four sections, one table. The full menu is available in the restaurant or by phone.</p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="notice reveal">
+        <p>Want to know what is on today? Ask in the restaurant or give us a call.</p>
+        <a class="btn btn-red" href="tel:+12015030104"><span>Call now</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="menu-grid">
+        <article class="msec reveal">
+          <header><span class="num">01</span><h2>Starters</h2></header>
+          <p>Something to begin with while you settle in.</p>
+          <div class="leader"><span>Current selection</span><span class="tag">Ask in the restaurant</span></div>
+        </article>
+        <article class="msec reveal" style="--d:1">
+          <header><span class="num">02</span><h2>Mains</h2></header>
+          <p>The heart of the meal, for sharing or for one.</p>
+          <div class="leader"><span>Current selection</span><span class="tag">Ask in the restaurant</span></div>
+        </article>
+        <article class="msec reveal">
+          <header><span class="num">03</span><h2>Desserts</h2></header>
+          <p>A sweet finish to the table.</p>
+          <div class="leader"><span>Current selection</span><span class="tag">Ask in the restaurant</span></div>
+        </article>
+        <article class="msec reveal" style="--d:1">
+          <header><span class="num">04</span><h2>Drinks</h2></header>
+          <p>Something to sip, from the first round to the last.</p>
+          <div class="leader"><span>Current selection</span><span class="tag">Ask in the restaurant</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <div class="wrap">
+      <div class="reveal"><h2>Ready when you are.</h2><p>Call to reserve a table or stop by during opening hours.</p></div>
+      <div class="btnrow reveal" style="--d:1">
+        <a class="btn btn-cream" href="tel:+12015030104"><span>Call to reserve</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#/contact"><span>Hours and map</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" data-page="about" aria-labelledby="h-about">
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow on-dark">About</span>
+      <h1 id="h-about" tabindex="-1">About the restaurant</h1>
+      <p class="lede">A restaurant in Englewood Cliffs, built around good food and a good table.</p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow reveal">Who we are</span>
+        <h2 class="reveal" style="--d:1">A table on East Palisade</h2>
+        <p class="reveal" style="--d:2">Brownstone Pancake Factory is a restaurant at 717 East Palisade Avenue in Englewood Cliffs. We serve food and drinks at the table, and you are welcome to call ahead to reserve.</p>
+        <p class="reveal" style="--d:3">The full menu is available in the restaurant or by phone. Ask us anything about what is on offer.</p>
+      </div>
+      <div class="plaque reveal" aria-hidden="true">
+        <div class="big">717</div>
+        <span>East Palisade Avenue<br>Englewood Cliffs</span>
+      </div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom:48px"><span class="eyebrow">Our approach</span><h2 style="margin-top:16px;max-width:16ch">What a good restaurant should be</h2></div>
+      <div class="grid3">
+        <article class="card reveal"><span class="num">01</span><h3>Food first</h3><p>The plate is the point. Everything else is there to support a good meal.</p></article>
+        <article class="card reveal" style="--d:1"><span class="num">02</span><h3>Room to relax</h3><p>A table is a place to slow down, talk and take your time.</p></article>
+        <article class="card reveal" style="--d:2"><span class="num">03</span><h3>Easy to reach</h3><p>Call to reserve, ask a question, or simply stop by during opening hours.</p></article>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <div class="wrap">
+      <div class="reveal"><h2>Save a table with a call.</h2><p>Pick up the phone and we will take it from there.</p></div>
+      <div class="btnrow reveal" style="--d:1">
+        <a class="btn btn-cream" href="tel:+12015030104"><span>Call now</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#/services"><span>View the menu</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" data-page="contact" aria-labelledby="h-contact">
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow on-dark">Contact</span>
+      <h1 id="h-contact" tabindex="-1">Find us</h1>
+      <p class="lede">Call to reserve a table, or stop by during opening hours.</p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap contact-grid">
+      <div class="visit reveal">
+        <h2>Visit the restaurant</h2>
+        <div><div class="k">Address</div><address>717 East Palisade Avenue<br>Englewood Cliffs, 07632</address></div>
+        <div><div class="k">Phone</div><a class="phone" href="tel:+12015030104">+1 201 503 0104</a></div>
+        <div>
+          <div class="k">Opening hours</div>
+          <p style="margin-bottom:12px"><span class="open-status"><span class="dot" aria-hidden="true"></span><span class="txt">Opening hours below</span></span></p>
+          <ul class="hours">
+            <li data-days="Mo Tu We Th Fr"><span>Monday to Friday</span><span>11:30 am &ndash; 10:00 pm</span></li>
+            <li data-days="Sa"><span>Saturday</span><span>10:00 am &ndash; 11:00 pm</span></li>
+            <li data-days="Su"><span>Sunday</span><span>10:00 am &ndash; 9:00 pm</span></li>
+          </ul>
+        </div>
+        <div class="btnrow">
+          <a class="btn btn-glow" href="tel:+12015030104"><span>Call now</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=717%20East%20Palisade%20Avenue%2C%20Englewood%20Cliffs%2C%2007632" target="_blank" rel="noopener"><span>Get directions</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="map reveal" style="--d:1">
+        <iframe title="Map showing Brownstone Pancake Factory at 717 East Palisade Avenue, Englewood Cliffs" src="https://maps.google.com/maps?q=717+East+Palisade+Avenue%2C+Englewood+Cliffs%2C+07632&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#/" data-route="/"><b>Brownstone</b><small>Pancake Factory</small></a>
+        <address>717 East Palisade Avenue<br>Englewood Cliffs, 07632</address>
+        <a class="tel" href="tel:+12015030104">+1 201 503 0104</a>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/" data-route="/">Home</a></li>
+          <li><a href="#/services" data-route="/services">Menu</a></li>
+          <li><a href="#/about" data-route="/about">About</a></li>
+          <li><a href="#/contact" data-route="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul class="hours">
+          <li data-days="Mo Tu We Th Fr"><span>Mon&ndash;Fri</span><span>11:30 am &ndash; 10 pm</span></li>
+          <li data-days="Sa"><span>Sat</span><span>10 am &ndash; 11 pm</span></li>
+          <li data-days="Su"><span>Sun</span><span>10 am &ndash; 9 pm</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Right now</h4>
+        <p><span class="open-status"><span class="dot" aria-hidden="true"></span><span class="txt">Opening hours above</span></span></p>
+      </div>
+    </div>
+    <p class="legal">This is a free preview website made for Brownstone Pancake Factory.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  var header=document.getElementById("header");
+  var burger=document.getElementById("burger");
+  var menu=document.getElementById("menu");
+  var pages=[].slice.call(document.querySelectorAll("[data-page]"));
+  var navLinks=[].slice.call(document.querySelectorAll("a[data-route]"));
+  var BIZ="Brownstone Pancake Factory";
+  var routes={"/":"home","/services":"services","/about":"about","/contact":"contact"};
+  var titles={home:"Home",services:"Menu",about:"About",contact:"Contact"};
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function currentRoute(){
+    var h=location.hash.replace(/^#/,"");
+    if(h.length>1&&h.charAt(h.length-1)==="/"){h=h.slice(0,-1);}
+    if(h===""){h="/";}
+    return routes.hasOwnProperty(h)?h:"/";
+  }
+
+  function closeMenu(returnFocus){
+    if(!menu.classList.contains("open")){return;}
+    menu.classList.remove("open");
+    burger.setAttribute("aria-expanded","false");
+    burger.setAttribute("aria-label","Open menu");
+    document.body.classList.remove("lock");
+    if(returnFocus){burger.focus();}
+  }
+  function openMenu(){
+    menu.classList.add("open");
+    burger.setAttribute("aria-expanded","true");
+    burger.setAttribute("aria-label","Close menu");
+    document.body.classList.add("lock");
+    var first=menu.querySelector("a");
+    if(first){setTimeout(function(){first.focus();},60);}
+  }
+  burger.addEventListener("click",function(){
+    if(menu.classList.contains("open")){closeMenu(true);}else{openMenu();}
+  });
+  document.addEventListener("keydown",function(e){
+    if(!menu.classList.contains("open")){return;}
+    if(e.key==="Escape"){closeMenu(true);return;}
+    if(e.key==="Tab"){
+      var f=[burger].concat([].slice.call(menu.querySelectorAll("a")));
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus();}
+      else if(!e.shiftKey&&(i===f.length-1)){e.preventDefault();f[0].focus();}
+    }
+  });
+
+  function show(){
+    var route=currentRoute();
+    var key=routes[route];
+    pages.forEach(function(p){
+      var on=p.getAttribute("data-page")===key;
+      p.classList.toggle("is-hidden",!on);
+      p.classList.remove("enter");
+      if(on){
+        void p.offsetWidth;
+        p.classList.add("enter");
+        var h=p.querySelector("h1");
+        if(h){h.focus({preventScroll:true});}
+      }
+    });
+    navLinks.forEach(function(a){
+      if(a.getAttribute("data-route")===route){a.setAttribute("aria-current","page");}
+      else{a.removeAttribute("aria-current");}
+    });
+    document.title=titles[key]+" | "+BIZ;
+    closeMenu(false);
+    window.scrollTo(0,0);
+    onScroll();
+    observeAll();
+  }
+
+  function onScroll(){
+    header.classList.toggle("scrolled",(window.pageYOffset||root.scrollTop)>24);
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("hashchange",show);
+
+  /* Scroll reveal */
+  var io=null;
+  if("IntersectionObserver" in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+      });
+    },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  }
+  function observeAll(){
+    var els=document.querySelectorAll(".reveal:not(.in)");
+    [].forEach.call(els,function(el){
+      if(io){io.observe(el);}else{el.classList.add("in");}
+    });
+  }
+
+  /* Opening hours: parsed from the OSM string */
+  var OSM="Mo-Fr 11:30-22:00; Sa 10:00-23:00; Su 10:00-21:00";
+  var ORDER=["Mo","Tu","We","Th","Fr","Sa","Su"];
+  var DAYN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  var SCHED=[null,null,null,null,null,null,null];
+  OSM.split(";").forEach(function(part){
+    var m=part.trim().match(/^([A-Za-z]{2})(?:-([A-Za-z]{2}))?\s+(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/);
+    if(!m){return;}
+    var a=ORDER.indexOf(m[1]);
+    var b=m[2]?ORDER.indexOf(m[2]):a;
+    if(a<0||b<0){return;}
+    var o=parseInt(m[3],10)*60+parseInt(m[4],10);
+    var c=parseInt(m[5],10)*60+parseInt(m[6],10);
+    if(c<=o){c+=1440;}
+    var d=a;
+    for(var n=0;n<8;n++){
+      SCHED[d]={o:o,c:c};
+      if(d===b){break;}
+      d=(d+1)%7;
+    }
+  });
+  function pad(n){return n<10?"0"+n:""+n;}
+  function fmt(min){
+    var h=Math.floor(min/60)%24,m=min%60;
+    var ap=h>=12?"pm":"am";
+    var h12=h%12||12;
+    return h12+":"+pad(m)+" "+ap;
+  }
+  function nowParts(){
+    try{
+      var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"});
+      var o={};
+      f.formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});
+      var wd=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(o.weekday);
+      if(wd<0){throw new Error("day");}
+      return {d:wd,m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+    }catch(err){
+      var n=new Date();
+      return {d:(n.getDay()+6)%7,m:n.getHours()*60+n.getMinutes()};
+    }
+  }
+  function status(){
+    var n=nowParts(),t=n.d,m=n.m;
+    var s=SCHED[t],y=SCHED[(t+6)%7];
+    if(s&&m>=s.o&&m<s.c){return {open:true,text:"Open now \u00B7 until "+fmt(s.c),day:t};}
+    if(y&&y.c>1440&&m<y.c-1440){return {open:true,text:"Open now \u00B7 until "+fmt(y.c-1440),day:t};}
+    for(var i=0;i<7;i++){
+      var d=(t+i)%7,x=SCHED[d];
+      if(!x){continue;}
+      if(i===0&&m>=x.o){continue;}
+      var when=i===0?"today":(i===1?"tomorrow":DAYN[d]);
+      return {open:false,text:"Closed now \u00B7 opens "+when+" at "+fmt(x.o),day:t};
+    }
+    return {open:false,text:"Closed now",day:t};
+  }
+  function updateHours(){
+    var st=status();
+    [].forEach.call(document.querySelectorAll(".open-status"),function(el){
+      el.classList.toggle("is-open",st.open);
+      el.classList.toggle("is-closed",!st.open);
+      var tx=el.querySelector(".txt");
+      if(tx){tx.textContent=st.text;}
+    });
+    var code=ORDER[st.day];
+    [].forEach.call(document.querySelectorAll(".hours li"),function(li){
+      var days=(li.getAttribute("data-days")||"").split(" ");
+      li.classList.toggle("today",days.indexOf(code)>-1);
+    });
+  }
+  updateHours();
+  setInterval(updateHours,60000);
+
+  /* Intro curtain */
+  var curtain=document.getElementById("curtain");
+  if(root.classList.contains("intro")&&!reduce){
+    setTimeout(function(){
+      curtain.classList.add("out");
+      setTimeout(function(){root.classList.remove("intro");},650);
+    },1000);
+  }else{
+    root.classList.remove("intro");
+  }
+
+  show();
+})();
+</script>
+</body>
+</html>
