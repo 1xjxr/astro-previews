@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empire 19 | Restaurant in the Bronx, NY 10463</title>
+<meta name="description" content="Empire 19 is a restaurant at 19 Knolls Crescent, Bronx, NY 10463. Egg rolls, wonton soup, chow mein and combo dinners. Open Tuesday to Sunday, 11 AM to 10 PM.">
+<meta name="theme-color" content="#2B1710">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7EEDD; --sand:#EBDCC2; --brown:#2B1710; --brown2:#3B2218; --red:#8C1D1D; --red2:#A52626; --amber:#E0A64B;
+  --ink:#2B1710; --muted:#6E5648; --line:rgba(43,23,16,.16); --lineL:rgba(247,238,221,.2);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1200px; --hh:80px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--amber);color:var(--brown);padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;transition:top .3s var(--ease)}
+.skip:focus{top:16px}
+.wrap{width:100%;max-width:calc(var(--wrap) + 64px);margin:0 auto;padding:0 32px}
+@media(max-width:600px){.wrap{padding:0 24px}}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* curtain */
+.curtain{position:fixed;inset:0;z-index:300;background:var(--red);color:var(--cream);display:grid;place-items:center;animation:curtain 1.1s var(--ease) forwards}
+.curtain span{font-family:var(--serif);font-size:clamp(40px,8vw,84px);font-weight:600;padding-bottom:12px;animation:cName 1.1s var(--ease) forwards}
+.curtain i{font-style:italic;color:var(--amber)}
+@keyframes curtain{0%,68%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes cName{0%{opacity:0;transform:translateY(16px)}30%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--hh);color:var(--cream);transition:background .4s var(--ease),backdrop-filter .4s,box-shadow .4s,height .4s var(--ease)}
+.hdr.scrolled{background:rgba(43,23,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--lineL);height:68px}
+.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.mark{font-family:var(--serif);font-weight:700;font-size:26px;text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1;padding-bottom:4px}
+.mark b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);border:1px solid var(--amber);font-size:14px;color:var(--cream);padding-bottom:1px}
+.nav{display:flex;gap:32px;align-items:center}
+.nav a{position:relative;text-decoration:none;font-weight:500;font-size:16px;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.hdr-r{display:flex;align-items:center;gap:16px}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--lineL);border-radius:50%;background:transparent;color:inherit;cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2px;background:currentColor;transition:transform .4s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:19px}.burger span:nth-child(2){top:28px}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:55;background:var(--brown);color:var(--cream);padding:112px 32px 40px;display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s;overflow-y:auto}
+.panel.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.panel nav{display:flex;flex-direction:column}
+.panel nav a{font-family:var(--serif);font-size:clamp(36px,10vw,56px);text-decoration:none;padding:8px 0 12px;border-bottom:1px solid var(--lineL)}
+.panel nav a[aria-current=page]{color:var(--amber);font-style:italic}
+.panel small{display:block;margin-top:24px;opacity:.75}
+@media(max-width:960px){.nav{display:none}.burger{display:block}}
+@media(max-width:720px){.hdr-r .btn{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:var(--sans);transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease),border-color .35s}
+.btn .ar{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(6px)}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:var(--cream)}.btn-red:hover{background:var(--red2)}
+.btn-amber{background:var(--amber);color:var(--brown)}.btn-amber:hover{background:#ECB964}
+.btn-ghost{border-color:currentColor;background:transparent}
+.btn-ghost:hover{background:var(--cream);color:var(--brown);border-color:var(--cream)}
+.btn-dark{background:var(--brown);color:var(--cream)}.btn-dark:hover{background:var(--brown2)}
+.btn-line{border-color:var(--brown);color:var(--brown);background:transparent}.btn-line:hover{background:var(--brown);color:var(--cream)}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+
+/* pages */
+.is-hidden{display:none!important}
+main[data-page]{display:block}
+main.enter{animation:rise .35s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+:focus:not(:focus-visible){outline:none}
+h1[tabindex="-1"]:focus{outline:none}
+
+.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+html.js .reveal{opacity:0;transform:translateY(26px)}
+html.js .reveal.in{opacity:1;transform:none}
+
+/* type helpers */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--amber)}
+.eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
+.eyebrow.dk{color:var(--red)}
+.h2{font-size:clamp(36px,5vw,60px);padding-bottom:8px}
+.h2 em,.h1 em,.ph h1 em{font-style:italic;font-weight:500;color:var(--amber)}
+.lead{font-size:19px;max-width:60ch}
+section{position:relative}
+.sec{padding:112px 0}
+@media(max-width:700px){.sec{padding:80px 0}}
+.dark{background:var(--brown);color:var(--cream)}
+.sand{background:var(--sand)}
+.red{background:var(--red);color:var(--cream)}
+
+/* hero */
+.hero{background:radial-gradient(900px 600px at 85% 30%,rgba(165,38,38,.55),transparent 65%),radial-gradient(600px 500px at 0% 100%,rgba(224,166,75,.12),transparent 60%),var(--brown);color:var(--cream);padding:calc(var(--hh) + 72px) 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.h1{font-size:clamp(56px,8.5vw,110px);line-height:1;padding-bottom:16px;margin:24px 0 24px;overflow-wrap:anywhere}
+.hero p.lead{color:rgba(247,238,221,.86);margin-bottom:40px}
+.art{position:relative;width:100%;max-width:500px;margin:0 auto}
+.art svg{width:100%;height:auto}
+.steam path{stroke-dasharray:6 10;animation:steam 5s linear infinite}
+.steam path:nth-child(2){animation-delay:-1.6s}.steam path:nth-child(3){animation-delay:-3.2s}
+@keyframes steam{to{stroke-dashoffset:-64}}
+.seal{position:absolute;left:-4%;bottom:-2%;width:34%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.art{max-width:360px;order:-1}.hero{padding-top:calc(var(--hh) + 32px)}}
+
+/* open pill */
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 12px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(247,238,221,.1);border:1px solid var(--lineL)}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--amber)}
+.pill.is-open i{background:#5FCB7A;box-shadow:0 0 0 0 rgba(95,203,122,.6);animation:pulse 2.4s infinite}
+.pill.is-closed i{background:#E26B5B}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(95,203,122,0)}100%{box-shadow:0 0 0 0 rgba(95,203,122,0)}}
+.pill.lt{background:var(--cream);border-color:var(--line);color:var(--brown)}
+
+/* facts */
+.facts{background:var(--sand);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:32px 32px 32px 0;display:flex;flex-direction:column;gap:4px}
+.fact+.fact{padding-left:32px;border-left:1px solid var(--line)}
+.fact small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--red)}
+.fact strong{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.3}
+.fact a{text-decoration:none}
+@media(max-width:800px){.facts .wrap{grid-template-columns:1fr}.fact,.fact+.fact{padding:20px 0;border-left:0}.fact+.fact{border-top:1px solid var(--line)}}
+
+/* head of sections */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.shead .h2{margin-top:16px}
+
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:1020px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+.card{background:var(--paper,#FFF9EE);border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:16px;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 48px -24px rgba(43,23,16,.35);border-color:var(--red)}
+.card .num{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--red);font-weight:600}
+.card h3{font-size:26px;padding-bottom:4px}
+.card p{color:var(--muted);font-size:16px}
+.card .dish-art{height:64px;width:64px;color:var(--red)}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:3px 12px;color:var(--red);white-space:nowrap}
+.card .tag{margin-top:auto}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--lineL)}
+.step{padding:40px 32px 8px 0}
+.step+.step{padding-left:32px;border-left:1px solid var(--lineL)}
+.step b{font-family:var(--serif);font-size:72px;font-weight:500;font-style:italic;color:var(--amber);line-height:1;display:block;padding-bottom:16px}
+.step h3{font-size:28px;padding-bottom:12px}
+.step p{opacity:.82;max-width:34ch}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.step,.step+.step{padding:32px 0;border-left:0}.step+.step{border-top:1px solid var(--lineL)}}
+
+/* cta band */
+.band{padding:96px 0;text-align:center;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 120%,transparent 0 40px,rgba(247,238,221,.07) 40px 41px);pointer-events:none}
+.band .wrap{position:relative}
+.band h2{font-size:clamp(40px,6vw,76px);padding-bottom:12px;margin-bottom:16px}
+.band p{max-width:52ch;margin:0 auto 36px;opacity:.9;font-size:19px}
+.band .row{justify-content:center}
+
+/* page head */
+.ph{background:radial-gradient(700px 400px at 90% 0%,rgba(165,38,38,.5),transparent 70%),var(--brown);color:var(--cream);padding:calc(var(--hh) + 72px) 0 80px;overflow:hidden}
+.ph h1{font-size:clamp(52px,8vw,100px);line-height:1;padding-bottom:16px;margin:20px 0 16px;overflow-wrap:anywhere}
+.ph p{max-width:58ch;font-size:19px;opacity:.88}
+
+/* menu */
+.msec{display:grid;grid-template-columns:320px 1fr;gap:56px;padding:64px 0;border-top:1px solid var(--line)}
+.msec:first-of-type{border-top:0}
+.msec .mh{align-self:start;position:sticky;top:104px}
+.msec h2{font-size:clamp(36px,4.5vw,52px);padding-bottom:8px}
+.msec .mh p{color:var(--muted);margin-top:8px;max-width:30ch;font-size:16px}
+.dish{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:start;padding:20px 12px 20px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease),background .4s}
+.dish:first-child{border-top:1px solid var(--line)}
+.dish:hover{padding-left:16px;background:rgba(140,29,29,.05)}
+.dish .no{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--red);font-size:18px;padding-top:2px}
+.dish h3{font-size:22px;padding-bottom:4px}
+.dish p{color:var(--muted);font-size:16px;max-width:52ch}
+.note{border:1.5px dashed var(--red);border-radius:20px;padding:32px;background:rgba(140,29,29,.04);display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.note p{font-size:18px;max-width:46ch}
+@media(max-width:900px){.msec{grid-template-columns:1fr;gap:24px;padding:48px 0}.msec .mh{position:static}}
+@media(max-width:520px){.dish{grid-template-columns:44px 1fr}.dish .tag{grid-column:2;margin-top:4px}}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.split p+p{margin-top:16px}
+.big{font-family:var(--serif);font-size:clamp(28px,3.4vw,42px);line-height:1.25;font-weight:500;padding-bottom:8px}
+.big em{color:var(--red)}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:32px}}
+.vcard svg{width:56px;height:56px;color:var(--red)}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:stretch}
+.visit{background:#FFF9EE;border:1px solid var(--line);border-radius:24px;padding:40px 32px;display:flex;flex-direction:column;gap:24px}
+.visit h2{font-size:36px;padding-bottom:4px}
+.visit dl{margin:0;display:grid;gap:20px}
+.visit dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--red);margin-bottom:4px}
+.visit dd{margin:0;font-size:18px}
+.visit dd a{text-decoration:none;border-bottom:1px solid var(--red)}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;font-size:17px}
+.hrs span:nth-child(even){text-align:right}
+.mapbox{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:460px;background:var(--sand)}
+.mapbox iframe{width:100%;height:100%;min-height:460px;border:0;display:block;filter:sepia(.25) saturate(.9)}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+
+/* footer */
+.ftr{background:var(--brown);color:var(--cream);padding:80px 0 32px;border-top:4px solid var(--red)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px}
+.ftr .mark{font-size:32px;margin-bottom:16px}
+.ftr h4{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;font-weight:600}
+.ftr p,.ftr li{opacity:.85;font-size:16px}
+.ftr li{margin-bottom:8px}
+.ftr a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.ftr a:hover{background-size:100% 1px}
+.fbot{border-top:1px solid var(--lineL);padding-top:24px;font-size:14px;opacity:.7}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .curtain{display:none}
+  html.js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="curtain" id="curtain" aria-hidden="true"><span>Empire <i>19</i></span></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#/" aria-label="Empire 19, home"><b aria-hidden="true">19</b>Empire 19</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-link="home">Home</a>
+      <a href="#/services" data-link="menu">Menu</a>
+      <a href="#/about" data-link="about">About</a>
+      <a href="#/contact" data-link="contact">Contact</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="btn btn-amber btn-sm" href="tel:+17187963338">Call to reserve <span class="ar" aria-hidden="true">&rarr;</span></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="panel" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="panel" id="panel" aria-label="Menu">
+  <nav aria-label="Mobile">
+    <a href="#/" data-link="home">Home</a>
+    <a href="#/services" data-link="menu">Menu</a>
+    <a href="#/about" data-link="about">About</a>
+    <a href="#/contact" data-link="contact">Contact</a>
+  </nav>
+  <div>
+    <a class="btn btn-amber" href="tel:+17187963338">Call to reserve <span class="ar" aria-hidden="true">&rarr;</span></a>
+    <small>19 Knolls Crescent, Bronx, NY 10463<br>Tuesday to Sunday, 11:00 AM &ndash; 10:00 PM</small>
+  </div>
+</div>
+
+<div id="content">
+
+<!-- HOME -->
+<main data-page="home" id="page-home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Restaurant &middot; Bronx, NY</span>
+        <h1 class="h1" tabindex="-1">Come hungry. <em>Eat well.</em></h1>
+        <p class="lead">Egg rolls, wonton soup, chow mein and combo dinners, cooked with quality ingredients and served Tuesday through Sunday on Knolls Crescent.</p>
+        <div class="row">
+          <a class="btn btn-amber" href="#/services">View the menu <span class="ar" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="tel:+17187963338">Call to reserve <span class="ar" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <p style="margin-top:32px"><span class="pill" data-open><i></i><b>See hours below</b></span></p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 480 480" fill="none">
+          <circle cx="240" cy="240" r="228" fill="#8C1D1D"/>
+          <circle cx="240" cy="240" r="228" stroke="#E0A64B" stroke-opacity=".5"/>
+          <circle cx="240" cy="240" r="196" stroke="#E0A64B" stroke-opacity=".3" stroke-dasharray="2 8"/>
+          <circle cx="240" cy="240" r="160" stroke="#F7EEDD" stroke-opacity=".12"/>
+          <g class="steam" stroke="#F7EEDD" stroke-opacity=".7" stroke-width="3" stroke-linecap="round">
+            <path d="M196 196 C176 164 214 146 194 108"/>
+            <path d="M240 190 C220 152 262 132 240 88"/>
+            <path d="M284 196 C264 164 302 146 282 108"/>
+          </g>
+          <path d="M96 236 H384 C384 322 324 376 240 376 C156 376 96 322 96 236Z" fill="#F7EEDD"/>
+          <path d="M112 280 H368" stroke="#8C1D1D" stroke-opacity=".35"/>
+          <path d="M126 306 H354" stroke="#8C1D1D" stroke-opacity=".2"/>
+          <ellipse cx="240" cy="236" rx="144" ry="24" fill="#E0A64B"/>
+          <ellipse cx="240" cy="234" rx="128" ry="16" fill="#C65A2E"/>
+          <path d="M134 232 C170 214 200 250 240 232 S310 214 346 232" stroke="#F7EEDD" stroke-width="4" stroke-linecap="round"/>
+          <path d="M150 238 C186 222 214 254 250 238 S316 224 336 238" stroke="#E0A64B" stroke-width="3" stroke-linecap="round"/>
+          <rect x="196" y="374" width="88" height="14" rx="5" fill="#F7EEDD"/>
+          <line x1="336" y1="64" x2="254" y2="228" stroke="#E0A64B" stroke-width="7" stroke-linecap="round"/>
+          <line x1="360" y1="78" x2="278" y2="234" stroke="#E0A64B" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <svg class="seal" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="58" fill="#E0A64B"/>
+          <path id="sealp" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/>
+          <text font-family="Figtree,sans-serif" font-size="10.5" font-weight="700" letter-spacing="3" fill="#2B1710"><textPath href="#sealp">EMPIRE 19 &#183; KNOLLS CRESCENT &#183; BRONX &#183;</textPath></text>
+          <text x="60" y="68" text-anchor="middle" font-family="Fraunces,serif" font-size="26" font-weight="700" fill="#8C1D1D">19</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Quick facts">
+    <div class="wrap">
+      <div class="fact"><small>Find us</small><strong>19 Knolls Crescent<br>Bronx, NY 10463</strong></div>
+      <div class="fact"><small>Open</small><strong>Tue&ndash;Sun, 11 AM &ndash; 10 PM</strong><span>Closed Monday</span></div>
+      <div class="fact"><small>Call</small><strong><a href="tel:+17187963338">(718) 796-3338</a></strong></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead">
+        <div><span class="eyebrow dk">From the menu</span><h2 class="h2">Dishes people <em style="color:var(--red)">come back for</em></h2></div>
+        <a class="btn btn-line" href="#/services">See the full menu <span class="ar" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid4">
+        <article class="card reveal"><span class="num">No. 2</span><svg class="dish-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="8" y="22" width="48" height="20" rx="10"/><path d="M20 22v20M44 22v20M32 22v20" opacity=".5"/></svg><h3>Home Made Egg Roll</h3><p>A crisp, golden starter to open the meal.</p><span class="tag">Ask in shop</span></article>
+        <article class="card reveal" style="--d:80ms"><span class="num">No. 23</span><svg class="dish-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M8 28h48c0 14-10 24-24 24S8 42 8 28z"/><path d="M24 20c-3-4 3-6 0-10M36 20c-3-4 3-6 0-10" opacity=".6"/></svg><h3>Wonton Soup</h3><p>A warm, comforting bowl, good any time of day.</p><span class="tag">Ask in shop</span></article>
+        <article class="card reveal" style="--d:160ms"><span class="num">No. 16</span><svg class="dish-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M8 40c0-14 10-24 24-24s24 10 24 24z"/><path d="M18 40v-6M28 40v-12M38 40v-12M48 40v-6" opacity=".5"/></svg><h3>Steamed Pork Dumpling (8)</h3><p>Eight steamed dumplings, made for sharing or not.</p><span class="tag">Ask in shop</span></article>
+        <article class="card reveal" style="--d:240ms"><span class="num">No. C28</span><svg class="dish-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="12" opacity=".5"/><path d="M26 30l4 4 8-8"/></svg><h3>General Tso&rsquo;s Chicken Dinner Combo</h3><p>A full dinner combo built around a house favorite.</p><span class="tag">Ask in shop</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <span class="eyebrow">What to expect</span>
+      <h2 class="h2" style="margin:16px 0 56px">Simple from <em>start to last bite</em></h2>
+      <div class="steps">
+        <div class="step reveal"><b>1</b><h3>Pick what you like</h3><p>Browse the menu: starters, soups, noodles and dinner combos.</p></div>
+        <div class="step reveal" style="--d:100ms"><b>2</b><h3>Call or stop by</h3><p>Ring ahead to reserve, or come to Knolls Crescent any day but Monday.</p></div>
+        <div class="step reveal" style="--d:200ms"><b>3</b><h3>Sit down and enjoy</h3><p>Good food, a warm room and no rush. That is the whole idea.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band red">
+    <div class="wrap reveal">
+      <h2>Save a seat <em style="color:var(--amber)">tonight</em></h2>
+      <p>One call is all it takes. We are open Tuesday to Sunday, 11 AM to 10 PM.</p>
+      <div class="row">
+        <a class="btn btn-amber" href="tel:+17187963338">Call to reserve <span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#/contact">Find us <span class="ar" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MENU -->
+<main data-page="menu" id="page-menu">
+  <section class="ph">
+    <div class="wrap">
+      <span class="eyebrow">Empire 19</span>
+      <h1 tabindex="-1">The <em>menu</em></h1>
+      <p>A look at what is on the table: starters, mains, lunch specials and more. For prices and the full list, ask in the restaurant or call us.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:48px">
+    <div class="wrap">
+      <div class="msec">
+        <div class="mh reveal"><h2>Starters</h2><p>Small plates to begin, soup included.</p></div>
+        <ul>
+          <li class="dish reveal"><span class="no">2</span><div><h3>Home Made Egg Roll</h3><p>Crisp and golden, a classic way to start.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">23</span><div><h3>Wonton Soup</h3><p>A warm bowl with wontons in broth.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">A1</span><div><h3>Fried Chicken Wings</h3><p>Fried until crisp, easy to share.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">16</span><div><h3>Steamed Pork Dumpling (8)</h3><p>Eight steamed dumplings per order.</p></div><span class="tag">Ask in shop</span></li>
+        </ul>
+      </div>
+
+      <div class="msec">
+        <div class="mh reveal"><h2>Mains</h2><p>Dinner combos and house plates.</p></div>
+        <ul>
+          <li class="dish reveal"><span class="no">76</span><div><h3>Chicken with Broccoli</h3><p>Tender chicken and broccoli in a savory sauce.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">C26</span><div><h3>Sesame Chicken Dinner Combo</h3><p>A full dinner combination plate.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">C28</span><div><h3>General Tso&rsquo;s Chicken Dinner Combo</h3><p>A full dinner combination plate.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">LC1</span><div><h3>Chicken Chow Mein</h3><p>Lunch special.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">LC1</span><div><h3>Roast Pork Chow Mein</h3><p>Lunch special.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">LC2</span><div><h3>Shrimp Chow Mein</h3><p>Lunch special.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">LC2</span><div><h3>Beef Chow Mein</h3><p>Lunch special.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">LC3</span><div><h3>Pork Lo Mein</h3><p>Lunch special.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">LC3</span><div><h3>Chicken Lo Mein</h3><p>Lunch special.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="dish reveal"><span class="no">LC4</span><div><h3>Shrimp Lo Mein</h3><p>Lunch special.</p></div><span class="tag">Ask in shop</span></li>
+        </ul>
+      </div>
+
+      <div class="msec">
+        <div class="mh reveal"><h2>Desserts</h2></div>
+        <div class="note reveal"><p>Our full dessert selection is available in the restaurant or by phone. Ask when you sit down, or give us a call.</p><a class="btn btn-red btn-sm" href="tel:+17187963338">Call (718) 796-3338 <span class="ar" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+
+      <div class="msec">
+        <div class="mh reveal"><h2>Drinks</h2></div>
+        <div class="note reveal"><p>Ask about drinks in the restaurant or by phone. We are happy to walk you through what is available.</p><a class="btn btn-red btn-sm" href="tel:+17187963338">Call (718) 796-3338 <span class="ar" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap reveal">
+      <h2>Know what you want? <em style="color:var(--amber)">Call us.</em></h2>
+      <p>Reserve a table or ask about the full menu. Open Tuesday to Sunday, 11 AM to 10 PM.</p>
+      <div class="row">
+        <a class="btn btn-amber" href="tel:+17187963338">Call to reserve <span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#/contact">Get directions <span class="ar" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main data-page="about" id="page-about">
+  <section class="ph">
+    <div class="wrap">
+      <span class="eyebrow">About Empire 19</span>
+      <h1 tabindex="-1">Good food, <em>close to home</em></h1>
+      <p>A neighborhood restaurant in the Bronx, focused on dishes people already love.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <p class="big reveal">Empire 19 is a restaurant at 19 Knolls Crescent in the Bronx, built around <em>quality ingredients</em> and dishes that feel familiar.</p>
+      <div class="reveal" style="--d:100ms">
+        <p>The kitchen cooks egg rolls, soups, dumplings, noodles and dinner combos. The menu includes lunch specials such as chow mein and lo mein, which come out of the kitchen quickly.</p>
+        <p>The staff cares about serving dishes made with the best ingredients available. Come in for lunch, dinner or something in between, Tuesday through Sunday.</p>
+        <p style="margin-top:32px"><a class="btn btn-line" href="#/services">See the menu <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sand">
+    <div class="wrap">
+      <span class="eyebrow dk">Our approach</span>
+      <h2 class="h2" style="margin:16px 0 56px">What you can <em style="color:var(--red)">count on</em></h2>
+      <div class="grid3">
+        <article class="card vcard reveal"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M28 48c-12-4-18-14-16-28 10 0 18 4 20 12 2 8-2 14-4 16z"/><path d="M28 48c0-12 4-18 12-24" opacity=".5"/></svg><h3>Quality ingredients</h3><p>Good cooking starts with good ingredients, and that is where we put our attention.</p></article>
+        <article class="card vcard reveal" style="--d:100ms"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="28" cy="30" r="18"/><path d="M28 18v12l8 5M22 6h12" /></svg><h3>Prompt at lunch</h3><p>Lunch specials are prepared quickly, so a midday break stays a break.</p></article>
+        <article class="card vcard reveal" style="--d:200ms"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M8 24h40c0 14-9 22-20 22S8 38 8 24z"/><path d="M20 14c-2-3 2-4 0-8M30 14c-2-3 2-4 0-8" opacity=".6"/></svg><h3>Plenty to choose from</h3><p>Starters, soups, noodles and dinner combos, so everyone at the table finds something.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band red">
+    <div class="wrap reveal">
+      <h2>Come see <em style="color:var(--amber)">for yourself</em></h2>
+      <p>Knolls Crescent, Bronx. Open Tuesday to Sunday.</p>
+      <div class="row">
+        <a class="btn btn-amber" href="tel:+17187963338">Call to reserve <span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#/contact">Find us <span class="ar" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main data-page="contact" id="page-contact">
+  <section class="ph">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1 tabindex="-1">Find <em>us</em></h1>
+      <p>Visit us on Knolls Crescent, or call to reserve a table.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:64px">
+    <div class="wrap cgrid">
+      <div class="visit reveal">
+        <div><h2>Visit Empire 19</h2><span class="pill lt" data-open><i></i><b>See hours below</b></span></div>
+        <dl>
+          <div><dt>Address</dt><dd>19 Knolls Crescent<br>Bronx, NY 10463</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+17187963338">(718) 796-3338</a></dd></div>
+          <div><dt>Hours</dt><dd><div class="hrs"><span>Monday</span><span>Closed</span><span>Tuesday &ndash; Sunday</span><span>11:00 AM &ndash; 10:00 PM</span></div></dd></div>
+        </dl>
+        <div class="row">
+          <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=19+Knolls+Crescent%2C+Bronx%2C+NY+10463" target="_blank" rel="noopener">Get directions <span class="ar" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="tel:+17187963338">Call to reserve <span class="ar" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="mapbox reveal" style="--d:100ms">
+        <iframe title="Map showing Empire 19 at 19 Knolls Crescent, Bronx" src="https://maps.google.com/maps?q=19+Knolls+Crescent%2C+Bronx%2C+NY+10463&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap reveal">
+      <h2>Hungry <em style="color:var(--amber)">yet?</em></h2>
+      <p>Take a look at the menu, then call or stop by.</p>
+      <div class="row">
+        <a class="btn btn-amber" href="#/services">View the menu <span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="tel:+17187963338">Call now <span class="ar" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="mark" href="#/" aria-label="Empire 19, home"><b aria-hidden="true">19</b>Empire 19</a>
+        <p>Restaurant in the Bronx.<br>19 Knolls Crescent, Bronx, NY 10463</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Tuesday &ndash; Sunday<br>11:00 AM &ndash; 10:00 PM<br>Closed Monday</p>
+      </div>
+      <div>
+        <h4>Call</h4>
+        <p><a href="tel:+17187963338">(718) 796-3338</a></p>
+        <p style="margin-top:12px"><span class="pill" data-open><i></i><b>See hours</b></span></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/services">Menu</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">This is a free preview website made for Empire 19.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add("js");
+  var pages=[].slice.call(document.querySelectorAll("[data-page]"));
+  var links=[].slice.call(document.querySelectorAll("[data-link]"));
+  var map={"":"home","/":"home","/services":"menu","/about":"about","/contact":"contact"};
+  var names={home:"Empire 19 | Restaurant in the Bronx, NY 10463",menu:"Menu | Empire 19",about:"About | Empire 19",contact:"Contact | Empire 19"};
+  var hdr=document.getElementById("hdr"),burger=document.getElementById("burger"),panel=document.getElementById("panel");
+  var first=true;
+
+  /* curtain */
+  var cur=document.getElementById("curtain");
+  try{
+    if(sessionStorage.getItem("e19seen")){cur.parentNode.removeChild(cur);}
+    else{sessionStorage.setItem("e19seen","1");setTimeout(function(){if(cur.parentNode)cur.parentNode.removeChild(cur);},1300);}
+  }catch(e){setTimeout(function(){if(cur.parentNode)cur.parentNode.removeChild(cur);},1300);}
+
+  /* menu */
+  function setMenu(open){
+    panel.classList.toggle("open",open);
+    burger.setAttribute("aria-expanded",open?"true":"false");
+    burger.setAttribute("aria-label",open?"Close menu":"Open menu");
+    document.body.style.overflow=open?"hidden":"";
+    if(open){var a=panel.querySelector("a");if(a)a.focus();}
+  }
+  burger.addEventListener("click",function(){setMenu(!panel.classList.contains("open"));});
+  document.addEventListener("keydown",function(e){
+    if(!panel.classList.contains("open"))return;
+    if(e.key==="Escape"){setMenu(false);burger.focus();return;}
+    if(e.key==="Tab"){
+      var f=[burger].concat([].slice.call(panel.querySelectorAll("a")));
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus();}
+      else if(!e.shiftKey&&(i===f.length-1)){e.preventDefault();f[0].focus();}
+    }
+  });
+
+  /* router */
+  function route(){
+    var h=(location.hash||"").replace(/^#/,"");
+    var key=map.hasOwnProperty(h)?map[h]:"home";
+    pages.forEach(function(p){
+      var on=p.getAttribute("data-page")===key;
+      p.classList.toggle("is-hidden",!on);
+      p.classList.remove("enter");
+      if(on){void p.offsetWidth;p.classList.add("enter");}
+    });
+    links.forEach(function(a){
+      if(a.getAttribute("data-link")===key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    document.title=names[key];
+    setMenu(false);
+    window.scrollTo(0,0);
+    var cp=document.querySelector('[data-page="'+key+'"]');
+    var hd=cp&&cp.querySelector("h1");
+    if(hd&&!first){hd.focus({preventScroll:true});}
+    first=false;
+    observe();
+  }
+  window.addEventListener("hashchange",route);
+
+  /* reveal */
+  var io=null;
+  if("IntersectionObserver" in window){
+    io=new IntersectionObserver(function(ents){
+      ents.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});
+    },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  }
+  function observe(){
+    var els=document.querySelectorAll(".reveal:not(.in)");
+    [].forEach.call(els,function(el){if(io)io.observe(el);else el.classList.add("in");});
+  }
+
+  /* header */
+  function onScroll(){hdr.classList.toggle("scrolled",window.scrollY>24);}
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* open now (New York time) */
+  var HRS={0:[660,1320],2:[660,1320],3:[660,1320],4:[660,1320],5:[660,1320],6:[660,1320]};
+  var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var ABBR=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function nyNow(){
+    try{
+      var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+      var o={};parts.forEach(function(p){o[p.type]=p.value;});
+      var d=ABBR.indexOf(o.weekday);
+      if(d<0)throw new Error("day");
+      return {d:d,m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+    }catch(e){var n=new Date();return {d:n.getDay(),m:n.getHours()*60+n.getMinutes()};}
+  }
+  function status(){
+    var t=nyNow(),h=HRS[t.d];
+    if(h&&t.m>=h[0]&&t.m<h[1])return {open:true,text:"Open now \u00b7 until 10:00 PM"};
+    for(var i=0;i<8;i++){
+      var day=(t.d+i)%7,x=HRS[day];
+      if(x&&(i>0||t.m<x[0])){
+        var when=i===0?"today":(i===1?"tomorrow":DAYS[day]);
+        return {open:false,text:"Closed now \u00b7 opens "+when+" at 11:00 AM"};
+      }
+    }
+    return {open:false,text:"Closed now"};
+  }
+  function paint(){
+    var s=status();
+    [].forEach.call(document.querySelectorAll("[data-open]"),function(el){
+      el.classList.toggle("is-open",s.open);el.classList.toggle("is-closed",!s.open);
+      var b=el.querySelector("b");if(b)b.textContent=s.text;
+    });
+  }
+  paint();setInterval(paint,60000);
+
+  route();
+})();
+</script>
+</body>
+</html>
