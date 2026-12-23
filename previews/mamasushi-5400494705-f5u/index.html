@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | MamaSushi</title>
+<meta name="description" content="MamaSushi is a sushi restaurant at 237 Dyckman Street, NY 10034. Open daily from 1:00 PM until late. Call to reserve a table.">
+<meta name="theme-color" content="#2B1810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7EDE0;--cream2:#EFDFCB;--paper:#FFF8EE;
+  --brown:#2B1810;--brown2:#4A2E22;--muted:#6B5042;
+  --red:#9E1B20;--red2:#7F1418;--terra:#C8643B;--sand:#E9C9A0;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--brown);background:var(--cream);overflow-x:hidden}
+body.lock{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 16px;max-width:65ch}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.08;letter-spacing:-.01em;padding-bottom:.12em}
+h1{font-size:clamp(3.5rem,8.5vw,6.5rem);line-height:1.02;letter-spacing:-.025em}
+h2{font-size:clamp(2.25rem,4.6vw,3.5rem)}
+h3{font-size:1.5rem;line-height:1.2}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--cream);color:var(--brown);padding:12px 20px;border-radius:4px;font-weight:700;transition:top .2s}
+.skip:focus{top:16px}
+
+/* curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:150;background:var(--red);color:var(--cream);place-items:center;transition:opacity .6s var(--ease),visibility .6s}
+.curtain.show{display:grid}
+.curtain.hide{opacity:0;visibility:hidden}
+.curtain span{font-family:var(--serif);font-size:clamp(2.5rem,8vw,5rem);font-weight:600;letter-spacing:-.02em;padding-bottom:.1em;animation:rise .8s var(--ease) both}
+
+/* header */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;color:var(--cream);transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.site-header.scrolled{background:rgba(43,24,16,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(247,237,224,.12)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.65rem;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;padding-bottom:2px}
+.brand svg{width:28px;height:28px;flex:none}
+.nav{display:flex;gap:32px;margin-left:auto}
+.nav a,.mpanel nav a{text-decoration:none;position:relative;font-weight:500;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.burger{display:none;width:48px;height:48px;border:1px solid rgba(247,237,224,.35);border-radius:50%;background:transparent;color:inherit;cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2px;background:currentColor;transition:transform .35s var(--ease),top .35s var(--ease)}
+.burger span:nth-child(1){top:19px}.burger span:nth-child(2){top:27px}
+.burger[aria-expanded=true] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){top:23px;transform:rotate(-45deg)}
+.mpanel{position:fixed;inset:0;z-index:55;background:var(--brown);color:var(--cream);padding:112px 24px 40px;display:flex;flex-direction:column;gap:32px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility .4s}
+.mpanel.open{visibility:visible;opacity:1;transform:none}
+.mpanel nav{display:flex;flex-direction:column}
+.mpanel nav a{font-family:var(--serif);font-size:2.5rem;padding:10px 0;border-bottom:1px solid rgba(247,237,224,.15);line-height:1.2}
+.mpanel nav a[aria-current=page]{color:var(--terra)}
+.mpanel .mhours{font-size:.95rem;color:var(--sand);margin:0}
+.site-header.menu-open{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--sans);font-size:1rem;line-height:1.2;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn:active{transform:scale(.98)}
+.btn-cream{background:var(--cream);color:var(--brown)}
+.btn-cream:hover{background:var(--sand)}
+.btn-terra{background:var(--terra);color:var(--brown)}
+.btn-terra:hover{background:#D9794F}
+.btn-line{border-color:rgba(247,237,224,.55);color:var(--cream)}
+.btn-line:hover{background:var(--cream);color:var(--brown)}
+.btn-red{background:var(--red);color:var(--cream)}
+.btn-red:hover{background:var(--red2)}
+.btn-ghost{border-color:var(--brown);color:var(--brown)}
+.btn-ghost:hover{background:var(--brown);color:var(--cream)}
+.btn-sm{min-height:46px;padding:10px 22px}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+
+/* pages */
+.page.is-hidden{display:none}
+.page.enter{animation:rise .35s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+section{position:relative}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.dark{background:var(--brown);color:var(--cream)}
+.redband{background:var(--red);color:var(--cream)}
+.alt{background:var(--cream2)}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin:0 0 20px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:32px;height:2px;background:currentColor}
+.redband .eyebrow{color:var(--sand)}
+.lead{font-size:1.2rem;line-height:1.6;max-width:56ch}
+.muted{color:var(--muted)}
+.dark .muted,.redband .muted{color:var(--sand)}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 20%,#5A2018 0%,#3A1A12 45%,var(--brown) 100%);color:var(--cream);padding:clamp(128px,16vw,190px) 0 clamp(72px,9vw,112px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;align-items:center}
+.hero .copy{grid-column:1 / span 7}
+.hero .art{grid-column:8 / span 5;animation:float 9s ease-in-out infinite}
+.hero h1{margin-bottom:24px}
+.hero .lead{color:var(--sand);margin-bottom:36px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:32px;font-weight:500;font-size:.98rem;padding:8px 18px 8px 14px;border-radius:999px;border:1px solid rgba(247,237,224,.25)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--sand);flex:none}
+.status.open .dot{background:#6FCF8E;box-shadow:0 0 0 0 rgba(111,207,142,.6);animation:pulse 2.4s infinite}
+.status.closed .dot{background:#E58A5C}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(111,207,142,0)}100%{box-shadow:0 0 0 0 rgba(111,207,142,0)}}
+.status.lightbg{border-color:rgba(43,24,16,.25)}
+
+/* facts */
+.facts{background:var(--cream2);border-bottom:1px solid rgba(43,24,16,.12)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:32px 24px;border-left:1px solid rgba(43,24,16,.14)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.fact span,.fact a{font-size:1.05rem}
+.fact a{text-decoration:none;font-weight:700}
+
+/* head row */
+.headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.link{font-weight:700;text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;padding-bottom:4px;transition:background-size .4s var(--ease);display:inline-flex;gap:10px}
+.link:hover{background-size:100% 2px}
+.link .arr{transition:transform .35s var(--ease)}
+.link:hover .arr{transform:translateX(6px)}
+
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--paper);border:1px solid rgba(43,24,16,.12);border-radius:8px;padding:32px 28px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(43,24,16,.4)}
+.card .num{font-family:var(--serif);color:var(--terra);font-size:1rem;font-weight:600;display:block;margin-bottom:40px}
+.card h3{margin-bottom:12px}
+.card p{margin:0;color:var(--muted)}
+.card .ico{width:44px;height:44px;margin-bottom:28px;color:var(--red)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(247,237,224,.2)}
+.step{padding:40px 32px 8px 0;border-right:1px solid rgba(247,237,224,.2);margin-right:32px}
+.step:last-child{border-right:0;margin-right:0}
+.step .big{font-family:var(--serif);font-size:4rem;line-height:1;color:var(--terra);padding-bottom:.15em;display:block}
+.step h3{margin-bottom:12px}
+.step p{color:var(--sand)}
+
+/* find us */
+.find{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;align-items:start}
+.find .a{grid-column:1 / span 6}
+.find .b{grid-column:8 / span 5}
+.addr{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;margin:0 0 28px;max-width:20ch}
+.hours{width:100%;border-collapse:collapse;font-size:1rem}
+.hours th,.hours td{text-align:left;padding:12px 0;border-bottom:1px solid rgba(43,24,16,.15);font-weight:400}
+.hours td{text-align:right}
+.hours tr.today th,.hours tr.today td{font-weight:700;color:var(--red)}
+.dark .hours th,.dark .hours td{border-color:rgba(247,237,224,.18)}
+.dark .hours tr.today th,.dark .hours tr.today td{color:var(--terra)}
+
+/* cta */
+.cta{text-align:left;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;opacity:.14;background-image:radial-gradient(circle at 50% 100%,transparent 0 22px,var(--cream) 22px 24px,transparent 24px 34px,var(--cream) 34px 36px,transparent 36px);background-size:72px 36px;pointer-events:none}
+.cta .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.cta h2{max-width:14ch}
+
+/* page head */
+.phead{background:radial-gradient(110% 120% at 90% 0%,#5A2018 0%,var(--brown) 70%);color:var(--cream);padding:clamp(136px,16vw,200px) 0 clamp(64px,8vw,104px);overflow:hidden}
+.phead h1{font-size:clamp(3.5rem,8vw,6rem);margin-bottom:20px}
+.phead .lead{color:var(--sand);margin:0}
+.phead .deco{position:absolute;right:-80px;top:50%;width:min(520px,70vw);transform:translateY(-50%);opacity:.18;pointer-events:none}
+
+/* menu groups */
+.mgroup{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;padding:56px 0;border-top:1px solid rgba(43,24,16,.18);align-items:start}
+.mgroup:first-child{border-top:0}
+.mgroup .l{grid-column:1 / span 5}
+.mgroup .l .num{font-family:var(--serif);color:var(--terra);font-weight:600;display:block;margin-bottom:12px}
+.mgroup .l p{color:var(--muted)}
+.mgroup .r{grid-column:7 / span 6}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mrow p{margin:0}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.mnote{display:flex;gap:16px;align-items:center;margin-top:20px}
+.mnote a{font-weight:700}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:32px}
+.about .a{grid-column:1 / span 6}
+.about .b{grid-column:8 / span 5;padding-top:8px}
+.about h2{max-width:14ch}
+
+/* contact */
+.visit{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;align-items:stretch}
+.visit .card{grid-column:1 / span 5;padding:40px 32px}
+.visit .card:hover{transform:none;box-shadow:none}
+.visit .map{grid-column:6 / span 7;min-height:440px;border-radius:8px;overflow:hidden;border:1px solid rgba(43,24,16,.15);background:var(--cream2)}
+.visit iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:sepia(.25) saturate(.9)}
+.visit h3{margin:0 0 6px;font-size:1.15rem}
+.visit .blk{margin-bottom:28px}
+.visit .blk p{margin:0}
+
+/* footer */
+footer{background:#1D0F09;color:var(--cream);padding:72px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(247,237,224,.15)}
+.fgrid h4{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin:0 0 16px;font-family:var(--sans)}
+.fgrid p,.fgrid li,.fgrid a{font-size:.97rem;color:var(--sand)}
+.fgrid ul{list-style:none;margin:0;padding:0}
+.fgrid li{padding:3px 0}
+.fgrid a{text-decoration:none}
+.fgrid a:hover{color:var(--cream);text-decoration:underline}
+.fbrand{font-family:var(--serif);font-size:2rem;font-weight:700;margin:0 0 12px;padding-bottom:.1em}
+.fsmall{padding-top:24px;font-size:.88rem;color:var(--sand);margin:0;max-width:none}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .hero .copy{grid-column:1 / -1}
+  .hero .art{grid-column:3 / span 8;grid-row:2}
+}
+@media (max-width:900px){
+  .nav,.hdr-cta{display:none}
+  .burger{display:block;margin-left:auto}
+  .grid3,.steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid rgba(247,237,224,.2);margin-right:0;padding:32px 0}
+  .step:last-child{border-bottom:0}
+  .find .a,.find .b,.about .a,.about .b,.mgroup .l,.mgroup .r,.visit .card,.visit .map{grid-column:1 / -1}
+  .facts .wrap{grid-template-columns:1fr}
+  .fact{border-left:0;border-top:1px solid rgba(43,24,16,.14);padding:20px 0}
+  .fact:first-child{border-top:0}
+  .mgroup{gap:20px;padding:40px 0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .grid4{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .hero .art{grid-column:2 / span 10}
+  .btn{width:100%;justify-content:center}
+  .btns{width:100%}
+  .cta .btn{width:100%}
+  .brand{font-size:1.45rem}
+  .mpanel nav a{font-size:2.1rem}
+  .phead .deco{opacity:.1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content" id="skip">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><span>MamaSushi</span></div>
+
+<header class="site-header" id="header">
+  <div class="wrap bar">
+    <a class="brand" href="#/" aria-label="MamaSushi, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#9E1B20"/><circle cx="14" cy="14" r="9" fill="#2B1810"/><circle cx="14" cy="14" r="7" fill="#F7EDE0"/><circle cx="14" cy="14" r="3.5" fill="#C8643B"/></svg>
+      MamaSushi
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/services" data-nav="services">Menu</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="btn btn-cream btn-sm hdr-cta" href="tel:+12125672450">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mpanel" id="mpanel" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/services" data-nav="services">Menu</a>
+    <a href="#/about" data-nav="about">About</a>
+    <a href="#/contact" data-nav="contact">Contact</a>
+  </nav>
+  <a class="btn btn-terra" href="tel:+12125672450">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+  <p class="mhours">237 Dyckman Street, NY, 10034<br>Open daily from 1:00 PM</p>
+</div>
+
+<div id="content">
+
+<!-- HOME -->
+<main class="page" data-page="home" data-title="Home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Sushi &middot; Dyckman Street</p>
+        <h1 id="h-home" tabindex="-1">Sushi on Dyckman Street, open late.</h1>
+        <p class="lead">Pull up a seat at 237 Dyckman Street, from 1:00 PM until the small hours. Call to reserve a table, or simply stop by.</p>
+        <div class="btns">
+          <a class="btn btn-terra" href="#/services">View the menu <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="tel:+12125672450">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="status" data-open aria-live="polite"><span class="dot"></span><span class="txt">Opening hours below</span></div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 500 500" role="presentation">
+          <defs>
+            <g id="maki">
+              <circle r="118" fill="#1A0D08"/>
+              <circle r="100" fill="#F7EDE0"/>
+              <circle r="88" fill="none" stroke="#2B1810" stroke-opacity=".28" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+              <circle r="62" fill="#C8643B"/>
+              <circle r="28" fill="#9E1B20"/>
+              <circle r="10" fill="#F7EDE0" fill-opacity=".85"/>
+            </g>
+          </defs>
+          <circle cx="250" cy="250" r="236" fill="#9E1B20"/>
+          <circle cx="250" cy="250" r="208" fill="none" stroke="#F7EDE0" stroke-opacity=".28"/>
+          <circle cx="250" cy="250" r="180" fill="none" stroke="#F7EDE0" stroke-opacity=".18"/>
+          <line x1="70" y1="70" x2="360" y2="450" stroke="#E9C9A0" stroke-width="6" stroke-linecap="round"/>
+          <line x1="104" y1="48" x2="398" y2="428" stroke="#E9C9A0" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+          <use href="#maki" transform="translate(252 236)"/>
+          <use href="#maki" transform="translate(108 384) scale(.5)"/>
+          <use href="#maki" transform="translate(402 372) scale(.44)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="At a glance">
+    <div class="wrap">
+      <div class="fact"><b>Find us</b><span>237 Dyckman Street, NY, 10034</span></div>
+      <div class="fact"><b>Hours</b><span>Open daily from 1:00 PM until late</span></div>
+      <div class="fact"><b>Reservations</b><a href="tel:+12125672450">(212) 567-2450</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="headrow reveal">
+        <div><p class="eyebrow">The menu</p><h2>Four ways to<br>shape your meal.</h2></div>
+        <a class="link" href="#/services">See the full menu <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid4">
+        <article class="card reveal"><span class="num">01</span><h3>Starters</h3><p>Small plates to open the meal, easy to share across the table.</p></article>
+        <article class="card reveal" style="--d:.08s"><span class="num">02</span><h3>Mains</h3><p>The centre of the meal. Ask what is available when you arrive.</p></article>
+        <article class="card reveal" style="--d:.16s"><span class="num">03</span><h3>Desserts</h3><p>Something sweet to close the evening.</p></article>
+        <article class="card reveal" style="--d:.24s"><span class="num">04</span><h3>Drinks</h3><p>Something to sip alongside your food.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom:56px"><p class="eyebrow">What to expect</p><h2>Simple from the<br>first call.</h2></div>
+      <div class="steps">
+        <div class="step reveal"><span class="big" aria-hidden="true">1</span><h3>Call or stop by</h3><p>Call to reserve a table, or come to 237 Dyckman Street.</p></div>
+        <div class="step reveal" style="--d:.1s"><span class="big" aria-hidden="true">2</span><h3>Ask for the menu</h3><p>The full menu is available in the restaurant or by phone.</p></div>
+        <div class="step reveal" style="--d:.2s"><span class="big" aria-hidden="true">3</span><h3>Settle in</h3><p>Order, take your time and enjoy the evening.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap find">
+      <div class="a reveal">
+        <p class="eyebrow">Find us</p>
+        <p class="addr">237 Dyckman Street,<br>NY, 10034</p>
+        <div class="btns">
+          <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=237+Dyckman+Street%2C+NY%2C+10034" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="tel:+12125672450">Call (212) 567-2450</a>
+        </div>
+      </div>
+      <div class="b reveal" style="--d:.1s">
+        <div class="status lightbg" data-open aria-live="polite" style="margin:0 0 16px"><span class="dot"></span><span class="txt">Opening hours below</span></div>
+        <table class="hours" data-hours>
+          <caption class="muted" style="text-align:left;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;padding-bottom:8px">Opening hours</caption>
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td>1:00 PM &ndash; 12:00 AM</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>1:00 PM &ndash; 1:00 AM</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>1:00 PM &ndash; 12:00 AM</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>1:00 PM &ndash; 1:00 AM</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>1:00 PM &ndash; 2:00 AM</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>1:00 PM &ndash; 2:00 AM</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>1:00 PM &ndash; 1:00 AM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec redband cta">
+    <div class="wrap">
+      <h2 class="reveal">Save a table for tonight.</h2>
+      <div class="btns reveal" style="--d:.1s">
+        <a class="btn btn-cream" href="tel:+12125672450">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-line" href="#/contact">Visit us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MENU -->
+<main class="page" data-page="services" data-title="Menu">
+  <section class="phead">
+    <svg class="deco" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#F7EDE0" stroke-width="2"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="30"/></g></svg>
+    <div class="wrap" style="position:relative">
+      <p class="eyebrow" style="color:var(--terra)">The menu</p>
+      <h1 id="h-services" tabindex="-1">Menu</h1>
+      <p class="lead">The full menu is available in the restaurant or by phone. Here is how it is laid out.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="mgroup reveal">
+        <div class="l"><span class="num">01</span><h2>Starters</h2><p>Small plates to open the meal, easy to share.</p></div>
+        <div class="r card" style="padding:28px">
+          <div class="mrow"><p>Ask for the starters list in the restaurant or by phone.</p><span class="tag">Ask in the restaurant</span></div>
+        </div>
+      </div>
+      <div class="mgroup reveal">
+        <div class="l"><span class="num">02</span><h2>Mains</h2><p>The centre of the meal. Ask what is available when you arrive.</p></div>
+        <div class="r card" style="padding:28px">
+          <div class="mrow"><p>Ask for the mains list in the restaurant or by phone.</p><span class="tag">Ask in the restaurant</span></div>
+        </div>
+      </div>
+      <div class="mgroup reveal">
+        <div class="l"><span class="num">03</span><h2>Desserts</h2><p>Something sweet to close the evening.</p></div>
+        <div class="r card" style="padding:28px">
+          <div class="mrow"><p>Ask for the dessert list in the restaurant or by phone.</p><span class="tag">Ask in the restaurant</span></div>
+        </div>
+      </div>
+      <div class="mgroup reveal">
+        <div class="l"><span class="num">04</span><h2>Drinks</h2><p>Something to sip alongside your food.</p></div>
+        <div class="r card" style="padding:28px">
+          <div class="mrow"><p>Ask for the drinks list in the restaurant or by phone.</p><span class="tag">Ask in the restaurant</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec redband cta">
+    <div class="wrap">
+      <h2 class="reveal">Ask us for the full menu.</h2>
+      <div class="btns reveal" style="--d:.1s">
+        <a class="btn btn-cream" href="tel:+12125672450">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=237+Dyckman+Street%2C+NY%2C+10034" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main class="page" data-page="about" data-title="About">
+  <section class="phead">
+    <svg class="deco" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#F7EDE0" stroke-width="2"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="30"/></g></svg>
+    <div class="wrap" style="position:relative">
+      <p class="eyebrow" style="color:var(--terra)">About</p>
+      <h1 id="h-about" tabindex="-1">A table on Dyckman Street.</h1>
+      <p class="lead">A sushi restaurant, open from the afternoon into the night.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap about">
+      <div class="a reveal"><h2>Food first, and room to enjoy it.</h2></div>
+      <div class="b reveal" style="--d:.1s">
+        <p class="lead">MamaSushi is a sushi restaurant at 237 Dyckman Street, NY, 10034.</p>
+        <p>The restaurant opens at 1:00 PM every day and stays open late into the night, until 2:00 AM on Fridays and Saturdays. Call to reserve a table, or stop by.</p>
+        <p>The full menu is available in the restaurant or by phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom:48px"><p class="eyebrow">Our approach</p><h2>What a good<br>restaurant offers.</h2></div>
+      <div class="grid3">
+        <article class="card reveal">
+          <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="10"/><circle cx="22" cy="22" r="3" fill="currentColor"/></svg>
+          <h3>Food first</h3><p>A good meal starts at the table: honest food, served with attention.</p>
+        </article>
+        <article class="card reveal" style="--d:.1s">
+          <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 30h32M10 30v8M34 30v8M8 30c0-8 6-12 14-12s14 4 14 12"/><path d="M22 18v-6"/></svg>
+          <h3>Room to settle in</h3><p>Somewhere to sit, share a meal and take your time.</p>
+        </article>
+        <article class="card reveal" style="--d:.2s">
+          <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M30 8a16 16 0 1 0 6 24A13 13 0 0 1 30 8z"/></svg>
+          <h3>Open late</h3><p>From the afternoon until the small hours, seven days a week.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec redband cta">
+    <div class="wrap">
+      <h2 class="reveal">Come hungry.</h2>
+      <div class="btns reveal" style="--d:.1s">
+        <a class="btn btn-cream" href="tel:+12125672450">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-line" href="#/services">View the menu</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main class="page" data-page="contact" data-title="Contact">
+  <section class="phead">
+    <svg class="deco" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#F7EDE0" stroke-width="2"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="30"/></g></svg>
+    <div class="wrap" style="position:relative">
+      <p class="eyebrow" style="color:var(--terra)">Contact</p>
+      <h1 id="h-contact" tabindex="-1">Find us.</h1>
+      <p class="lead">Call to reserve a table, or come by 237 Dyckman Street.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap visit">
+      <div class="card reveal">
+        <div class="blk"><h3>Address</h3><p>237 Dyckman Street<br>NY, 10034</p></div>
+        <div class="blk"><h3>Phone</h3><p><a href="tel:+12125672450" style="font-weight:700">(212) 567-2450</a></p></div>
+        <div class="blk">
+          <h3>Opening hours</h3>
+          <div class="status lightbg" data-open aria-live="polite" style="margin:8px 0 8px"><span class="dot"></span><span class="txt">Opening hours below</span></div>
+          <table class="hours" data-hours>
+            <tbody>
+              <tr data-day="1"><th scope="row">Monday</th><td>1:00 PM &ndash; 12:00 AM</td></tr>
+              <tr data-day="2"><th scope="row">Tuesday</th><td>1:00 PM &ndash; 1:00 AM</td></tr>
+              <tr data-day="3"><th scope="row">Wednesday</th><td>1:00 PM &ndash; 12:00 AM</td></tr>
+              <tr data-day="4"><th scope="row">Thursday</th><td>1:00 PM &ndash; 1:00 AM</td></tr>
+              <tr data-day="5"><th scope="row">Friday</th><td>1:00 PM &ndash; 2:00 AM</td></tr>
+              <tr data-day="6"><th scope="row">Saturday</th><td>1:00 PM &ndash; 2:00 AM</td></tr>
+              <tr data-day="0"><th scope="row">Sunday</th><td>1:00 PM &ndash; 1:00 AM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btns">
+          <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=237+Dyckman+Street%2C+NY%2C+10034" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="tel:+12125672450">Call to reserve</a>
+        </div>
+      </div>
+      <div class="map reveal" style="--d:.1s">
+        <iframe title="Map showing MamaSushi at 237 Dyckman Street, NY, 10034" src="https://maps.google.com/maps?q=237+Dyckman+Street%2C+NY%2C+10034&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec redband cta">
+    <div class="wrap">
+      <h2 class="reveal">See you at the table.</h2>
+      <div class="btns reveal" style="--d:.1s">
+        <a class="btn btn-cream" href="tel:+12125672450">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-line" href="#/services">View the menu</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <p class="fbrand">MamaSushi</p>
+        <p>237 Dyckman Street<br>NY, 10034</p>
+        <p><a href="tel:+12125672450">(212) 567-2450</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Mon, Wed: 1:00 PM &ndash; 12:00 AM</li>
+          <li>Tue, Thu, Sun: 1:00 PM &ndash; 1:00 AM</li>
+          <li>Fri, Sat: 1:00 PM &ndash; 2:00 AM</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/services">Menu</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=237+Dyckman+Street%2C+NY%2C+10034" target="_blank" rel="noopener">Get directions</a></li>
+          <li><a href="tel:+12125672450">Call to reserve</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fsmall">This is a free preview website made for MamaSushi.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var NAME = 'MamaSushi';
+  var routes = { '/': 'home', '/services': 'services', '/about': 'about', '/contact': 'contact' };
+  var titles = { home: 'Home', services: 'Menu', about: 'About', contact: 'Contact' };
+  var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var header = document.getElementById('header');
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('mpanel');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- menu ---------- */
+  function openMenu() {
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Close menu');
+    header.classList.add('menu-open');
+    document.body.classList.add('lock');
+    var first = panel.querySelector('a');
+    if (first) { setTimeout(function () { first.focus(); }, 50); }
+  }
+  function closeMenu(returnFocus) {
+    if (!panel.classList.contains('open')) { return; }
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open menu');
+    header.classList.remove('menu-open');
+    document.body.classList.remove('lock');
+    if (returnFocus) { burger.focus(); }
+  }
+  burger.addEventListener('click', function () {
+    if (panel.classList.contains('open')) { closeMenu(true); } else { openMenu(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!panel.classList.contains('open')) { return; }
+    if (e.key === 'Escape') { closeMenu(true); return; }
+    if (e.key === 'Tab') {
+      var items = Array.prototype.slice.call(panel.querySelectorAll('a')).concat([burger]);
+      var idx = items.indexOf(document.activeElement);
+      if (e.shiftKey && idx <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && idx === items.length - 1) { e.preventDefault(); items[0].focus(); }
+    }
+  });
+  panel.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) { closeMenu(false); }
+  });
+
+  /* ---------- router ---------- */
+  function currentKey() {
+    var h = location.hash.replace(/^#/, '');
+    if (h.length > 1 && h.charAt(h.length - 1) === '/') { h = h.slice(0, -1); }
+    return routes[h] || 'home';
+  }
+  function route() {
+    var key = currentKey();
+    var active = null;
+    pages.forEach(function (p) {
+      var on = p.getAttribute('data-page') === key;
+      p.classList.remove('enter');
+      p.classList.toggle('is-hidden', !on);
+      if (on) { active = p; }
+    });
+    if (active) {
+      void active.offsetWidth;
+      active.classList.add('enter');
+      var h1 = active.querySelector('h1');
+      window.scrollTo(0, 0);
+      if (h1) { h1.focus({ preventScroll: true }); }
+    }
+    document.title = titles[key] + ' | ' + NAME;
+    navLinks.forEach(function (a) {
+      if (a.getAttribute('data-nav') === key) { a.setAttribute('aria-current', 'page'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+    closeMenu(false);
+    onScroll();
+  }
+  window.addEventListener('hashchange', route);
+
+  document.getElementById('skip').addEventListener('click', function (e) {
+    e.preventDefault();
+    var h1 = document.querySelector('[data-page]:not(.is-hidden) h1');
+    if (h1) { h1.focus(); }
+  });
+
+  /* ---------- header scroll ---------- */
+  function onScroll() {
+    if (window.pageYOffset > 24) { header.classList.add('scrolled'); }
+    else { header.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- reveal ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- opening hours ---------- */
+  /* Mo, We 13:00-00:00; Tu, Th, Su 13:00-01:00; Fr, Sa 13:00-02:00 (minutes, close may pass midnight) */
+  var SCHED = { 0: [780, 1500], 1: [780, 1440], 2: [780, 1500], 3: [780, 1440], 4: [780, 1500], 5: [780, 1560], 6: [780, 1560] };
+  var DAYMAP = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  function nowNY() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return { d: DAYMAP[o.weekday], m: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+    } catch (err) {
+      var n = new Date();
+      return { d: n.getDay(), m: n.getHours() * 60 + n.getMinutes() };
+    }
+  }
+  function fmt(mins) {
+    mins = mins % 1440;
+    var h = Math.floor(mins / 60), mm = mins % 60;
+    var ap = h >= 12 ? 'PM' : 'AM';
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + ap;
+  }
+  function updateOpen() {
+    var n = nowNY();
+    var today = SCHED[n.d];
+    var prev = SCHED[(n.d + 6) % 7];
+    var text, isOpen = false;
+    if (n.m >= today[0] && n.m < today[1]) {
+      isOpen = true; text = 'Open now \u00B7 until ' + fmt(today[1]);
+    } else if (prev[1] > 1440 && n.m < prev[1] - 1440) {
+      isOpen = true; text = 'Open now \u00B7 until ' + fmt(prev[1]);
+    } else if (n.m < today[0]) {
+      text = 'Closed now \u00B7 opens today at ' + fmt(today[0]);
+    } else {
+      text = 'Closed now \u00B7 opens tomorrow at ' + fmt(SCHED[(n.d + 1) % 7][0]);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (el) {
+      el.classList.toggle('open', isOpen);
+      el.classList.toggle('closed', !isOpen);
+      var t = el.querySelector('.txt');
+      if (t) { t.textContent = text; }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hours] tr'), function (tr) {
+      tr.classList.toggle('today', parseInt(tr.getAttribute('data-day'), 10) === n.d);
+    });
+  }
+  updateOpen();
+  setInterval(updateOpen, 60000);
+
+  /* ---------- intro curtain ---------- */
+  var curtain = document.getElementById('curtain');
+  var seen = false;
+  try { seen = sessionStorage.getItem('ms-intro') === '1'; } catch (e1) { seen = false; }
+  if (!seen && !reduce) {
+    curtain.classList.add('show');
+    setTimeout(function () { curtain.classList.add('hide'); }, 1000);
+    setTimeout(function () { curtain.classList.remove('show'); }, 1700);
+    try { sessionStorage.setItem('ms-intro', '1'); } catch (e2) {}
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>
