@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Mamajuana Cafe</title>
+<meta name="description" content="Mamajuana Cafe is a restaurant at 247 Dyckman Street, New York, NY 10034. Open late every night. View the menu, check today's hours and call to reserve.">
+<meta name="theme-color" content="#2a1710">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#2a1710;--brown2:#3a2218;--red:#7d1f1a;--terra:#c4622d;--cream:#f7eddd;--cream2:#efdfc5;--amber:#f0a44b;
+  --e:cubic-bezier(.2,.8,.2,1);--max:1200px;--pad:clamp(20px,4vw,40px);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--brown);background:var(--cream);overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.015em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+h1:focus{outline:none}
+.grain{position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.09;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.skip{position:absolute;left:16px;top:-80px;z-index:400;background:var(--amber);color:var(--brown);padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:16px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* intro curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:300;background:var(--red);color:var(--cream);align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center}
+.intro .curtain{display:flex;animation:curtain 1.3s var(--e) forwards}
+.curtain b{font-family:var(--serif);font-size:clamp(36px,8vw,72px);font-weight:600;padding-bottom:8px;animation:rise .8s var(--e) both}
+.curtain span{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+@keyframes curtain{0%,62%{transform:none;visibility:visible}99%{transform:translateY(-100%);visibility:visible}100%{transform:translateY(-100%);visibility:hidden}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;color:var(--cream);transition:background .4s var(--e),box-shadow .4s var(--e),backdrop-filter .4s}
+.hdr.scrolled{background:rgba(42,23,16,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(247,237,221,.12)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.logo{text-decoration:none;font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;line-height:1.2;padding-bottom:2px}
+.logo small{font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);font-weight:500}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.lnk{position:relative;text-decoration:none;font-size:15px;font-weight:500;padding:8px 0;letter-spacing:.02em}
+.nav a.lnk::after,.ulink::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--e)}
+.nav a.lnk:hover::after,.nav a.lnk[aria-current=page]::after,.ulink:hover::after{transform:scaleX(1)}
+.burger{display:none;width:48px;height:48px;border:1px solid rgba(247,237,221,.3);border-radius:50%;background:transparent;color:inherit;cursor:pointer;position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:2px;background:currentColor;transition:transform .4s var(--e),top .4s var(--e),opacity .3s}
+.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:28px}
+.burger[aria-expanded=true] i:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){top:23px;transform:rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:90;background:var(--red);color:var(--cream);padding:112px var(--pad) 40px;display:flex;flex-direction:column;gap:8px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .4s var(--e),transform .4s var(--e),visibility 0s .4s;overflow-y:auto}
+.panel.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s var(--e),transform .4s var(--e)}
+.panel a.big{font-family:var(--serif);font-size:clamp(36px,10vw,56px);text-decoration:none;padding:6px 0;line-height:1.15;border-bottom:1px solid rgba(247,237,221,.16)}
+.panel a.big[aria-current=page]{color:var(--amber)}
+.panel .pfoot{margin-top:auto;padding-top:32px;display:grid;gap:16px;font-size:15px;color:var(--cream2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;letter-spacing:.02em;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .35s var(--e),color .35s var(--e),border-color .35s var(--e),transform .35s var(--e)}
+.btn .arr{display:inline-block;transition:transform .4s var(--e)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn:hover{transform:translateY(-2px)}
+.btn-amber{background:var(--amber);color:var(--brown)}
+.btn-amber:hover{background:#f7b966}
+.btn-ghost{border-color:rgba(247,237,221,.5);color:var(--cream)}
+.btn-ghost:hover{background:var(--cream);color:var(--brown)}
+.btn-red{background:var(--red);color:var(--cream)}
+.btn-red:hover{background:var(--brown)}
+.btn-line{border-color:var(--brown);color:var(--brown)}
+.btn-line:hover{background:var(--brown);color:var(--cream)}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+
+/* pages */
+.page{display:block}
+.page.is-hidden{display:none}
+.page.enter{animation:pageIn .35s var(--e)}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--e) var(--d,0s),transform .9s var(--e) var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.in.done{transition:transform .45s var(--e),box-shadow .45s var(--e),background .35s,border-color .35s}
+
+/* hero + dark sections */
+.dark{background:var(--brown);color:var(--cream)}
+.red{background:var(--red);color:var(--cream)}
+.hero{position:relative;overflow:hidden;padding:136px 0 96px;background:radial-gradient(900px 520px at 85% 30%,rgba(196,98,45,.38),transparent 70%),var(--brown);color:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:var(--amber);margin-bottom:24px}
+.eyebrow::before{content:"";width:40px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(56px,9vw,110px);padding-bottom:.12em;letter-spacing:-.03em;overflow-wrap:anywhere}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--amber)}
+.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:520px;margin:24px 0 40px;color:var(--cream2)}
+.art{width:100%;max-width:440px;justify-self:center}
+.art .spin{transform-origin:center;transform-box:fill-box;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art-float{animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.04em}
+.dot{width:10px;height:10px;border-radius:50%;background:#9a8a7c;display:inline-block;flex:none}
+.status.open .dot{background:#6fd08c;box-shadow:0 0 0 0 rgba(111,208,140,.6);animation:pulse 2s infinite}
+.status.closed .dot{background:#e0793a}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(111,208,140,0)}100%{box-shadow:0 0 0 0 rgba(111,208,140,0)}}
+
+/* facts strip */
+.facts{background:var(--cream2);border-bottom:1px solid rgba(42,23,16,.12)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:28px 24px;border-left:1px solid rgba(42,23,16,.16);display:grid;gap:4px}
+.fact:first-child{border-left:0;padding-left:0}
+.fact small{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700}
+.fact span,.fact a{font-size:17px;font-weight:500}
+.fact a{text-decoration:none}
+
+/* sections */
+.sec{padding:clamp(72px,10vw,128px) 0}
+.sec-head{max-width:700px;margin-bottom:56px}
+.kicker{font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:16px;display:block}
+.dark .kicker,.red .kicker{color:var(--amber)}
+h2.t{font-size:clamp(36px,5vw,60px);padding-bottom:.1em}
+.sec-head p{margin-top:20px;max-width:60ch;font-size:18px}
+.split{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.split .sec-head{margin-bottom:0}
+.ulink{position:relative;text-decoration:none;font-weight:700;padding:8px 0;display:inline-block}
+.ulink::after{background:var(--red);bottom:4px}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff8ec;border:1px solid rgba(42,23,16,.12);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.card.in:hover{transform:translateY(-8px);box-shadow:0 24px 40px -20px rgba(42,23,16,.35);border-color:var(--terra)}
+.card .no{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--terra)}
+.card h3{font-size:30px;padding-bottom:.08em}
+.card p{font-size:16px;flex:1}
+.tag{align-self:flex-start;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:999px;padding:6px 14px}
+.dark .card,.red .card{background:rgba(247,237,221,.06);border-color:rgba(247,237,221,.18)}
+.dark .card .tag{color:var(--amber)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(247,237,221,.2)}
+.step{padding:40px 32px 8px 0;display:grid;gap:16px;align-content:start}
+.step+.step{padding-left:32px;border-left:1px solid rgba(247,237,221,.2)}
+.step .n{font-family:var(--serif);font-size:72px;line-height:1;color:var(--amber);font-style:italic;padding-bottom:8px}
+.step h3{font-size:28px}
+.step p{color:var(--cream2);max-width:34ch}
+
+/* late band */
+.late{background:var(--terra);color:var(--brown);position:relative;overflow:hidden}
+.late .wrap{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:center}
+.late h2{font-size:clamp(44px,7vw,96px);padding-bottom:.1em;letter-spacing:-.03em}
+.late p{max-width:44ch;margin-top:16px;font-size:18px}
+
+.hours{width:100%;border-collapse:collapse;font-size:17px}
+.hours th,.hours td{padding:14px 0;text-align:left;border-bottom:1px solid rgba(42,23,16,.22);font-weight:500}
+.hours td{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{font-weight:700}
+.hours tr.today th::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:10px}
+.hours.light th,.hours.light td{border-color:rgba(247,237,221,.2)}
+.hours.sm{font-size:14px}.hours.sm th,.hours.sm td{padding:8px 0;border-color:rgba(247,237,221,.14);color:var(--cream2)}
+.note{font-size:14px;margin-top:16px;opacity:.85}
+
+/* cta band */
+.cta{background:var(--red);color:var(--cream);text-align:center;padding:clamp(72px,9vw,112px) 0;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(40px,6vw,76px);padding-bottom:.1em;max-width:16ch;margin:0 auto}
+.cta p{max-width:48ch;margin:20px auto 40px;color:var(--cream2);font-size:18px}
+.cta .btns{justify-content:center}
+.cta::before,.cta::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(240,164,75,.3);pointer-events:none}
+.cta::before{left:-160px;top:-160px}.cta::after{right:-160px;bottom:-200px;width:520px;height:520px}
+
+/* page header */
+.phead{background:radial-gradient(700px 400px at 90% 0%,rgba(196,98,45,.35),transparent 70%),var(--brown);color:var(--cream);padding:168px 0 88px}
+.phead h1{font-size:clamp(56px,9vw,110px);padding-bottom:.12em;letter-spacing:-.03em}
+.phead p{max-width:56ch;font-size:clamp(18px,2vw,21px);color:var(--cream2);margin-top:16px}
+
+/* menu rows */
+.mrow{display:grid;grid-template-columns:96px 1fr 1.2fr auto;gap:32px;align-items:center;padding:40px 0;border-top:1px solid rgba(42,23,16,.2);transition:padding .5s var(--e),background .4s}
+.mrow:last-of-type{border-bottom:1px solid rgba(42,23,16,.2)}
+.mrow:hover{padding-left:16px}
+.mrow .no{font-family:var(--serif);font-style:italic;font-size:32px;color:var(--terra)}
+.mrow h2{font-size:clamp(34px,4.5vw,56px);padding-bottom:.08em}
+.mrow p{font-size:17px;max-width:46ch}
+.callout{margin-top:64px;background:var(--brown);color:var(--cream);border-radius:24px;padding:clamp(32px,5vw,56px);display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.callout h3{font-size:clamp(28px,3.5vw,40px);padding-bottom:.08em}
+.callout p{margin-top:12px;color:var(--cream2)}
+.callout .btns{justify-content:flex-end}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.about-grid h2{font-size:clamp(34px,4.5vw,56px);padding-bottom:.1em}
+.about-grid .body{display:grid;gap:20px;font-size:18px;max-width:62ch}
+.quote-mark{font-family:var(--serif);font-size:120px;line-height:.6;color:var(--terra);display:block;height:56px}
+
+/* contact */
+.visit{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:stretch}
+.vcard{background:#fff8ec;border:1px solid rgba(42,23,16,.14);border-radius:24px;padding:clamp(28px,4vw,44px);display:grid;gap:28px;align-content:start}
+.vcard h2{font-size:34px;padding-bottom:.08em}
+.vblock{display:grid;gap:6px}
+.vblock small{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700}
+.vblock a.ph{font-family:var(--serif);font-size:30px;text-decoration:none;font-weight:600}
+.map{border-radius:24px;overflow:hidden;min-height:440px;border:1px solid rgba(42,23,16,.14);background:var(--cream2)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:sepia(.25) saturate(.9)}
+
+/* footer */
+.ftr{background:var(--brown);color:var(--cream);padding:80px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+.ftr h4{font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;font-weight:700}
+.ftr .brand{font-family:var(--serif);font-size:34px;font-weight:700;padding-bottom:6px}
+.ftr p,.ftr li{color:var(--cream2);font-size:15px}
+.ftr ul{display:grid;gap:8px}
+.ftr a{text-decoration:none}
+.ftr a:hover{color:var(--amber)}
+.fbot{margin-top:56px;padding-top:24px;border-top:1px solid rgba(247,237,221,.16);font-size:13px;color:var(--cream2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* responsive */
+@media (max-width:1000px){
+  .nav .lnk,.nav .btn{display:none}
+  .burger{display:block}
+  .hero .wrap,.late .wrap,.about-grid,.visit,.callout{grid-template-columns:1fr}
+  .art{max-width:320px;order:-1;margin-bottom:8px}
+  .hero{padding-top:112px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .callout .btns{justify-content:flex-start}
+  .mrow{grid-template-columns:64px 1fr;gap:12px 24px}
+  .mrow p,.mrow .tag{grid-column:2}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .grid3,.grid4,.steps{grid-template-columns:1fr}
+  .facts .wrap{grid-template-columns:1fr}
+  .fact{border-left:0;padding:20px 0;border-top:1px solid rgba(42,23,16,.16)}
+  .fact:first-child{border-top:0}
+  .step,.step+.step{padding:32px 0 8px;border-left:0;border-top:1px solid rgba(247,237,221,.2)}
+  .steps{border-top:0}
+  .step:first-child{border-top:0}
+  .fgrid{grid-template-columns:1fr}
+  .phead{padding:136px 0 64px}
+  .btn{width:100%;justify-content:space-between}
+  .btns{width:100%}
+  .cta .btns .btn{justify-content:center;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .intro .curtain{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="curtain" aria-hidden="true"><b>Mamajuana Cafe</b><span>Dyckman Street</span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="Mamajuana Cafe, home">Mamajuana <small>Cafe</small></a>
+    <nav class="nav" aria-label="Main">
+      <a class="lnk" data-nav href="#/">Home</a>
+      <a class="lnk" data-nav href="#/services">Menu</a>
+      <a class="lnk" data-nav href="#/about">About</a>
+      <a class="lnk" data-nav href="#/contact">Contact</a>
+      <a class="btn btn-amber btn-sm" href="tel:+12123040140">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="panel" id="panel" aria-label="Menu">
+  <a class="big" data-nav href="#/">Home</a>
+  <a class="big" data-nav href="#/services">Menu</a>
+  <a class="big" data-nav href="#/about">About</a>
+  <a class="big" data-nav href="#/contact">Contact</a>
+  <div class="pfoot">
+    <p>247 Dyckman Street<br>New York, NY 10034</p>
+    <a class="btn btn-amber" href="tel:+12123040140">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+  </div>
+</div>
+
+<div id="content">
+
+<!-- HOME -->
+<main class="page" data-page="home" data-title="Home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Dyckman Street, New York</span>
+        <h1 tabindex="-1">Come hungry. <em>Stay late.</em></h1>
+        <p class="lead">Mamajuana Cafe is a restaurant at 247 Dyckman Street. Good food, good company and a kitchen that keeps the night going.</p>
+        <div class="btns">
+          <a class="btn btn-amber" href="#/services">View the menu <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="tel:+12123040140">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <p style="margin-top:32px"><span class="status" data-status><i class="dot"></i><span data-status-text>See hours below</span></span></p>
+      </div>
+      <svg class="art art-float" viewBox="0 0 480 560" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0793a"/><stop offset="1" stop-color="#7d1f1a"/></linearGradient>
+        </defs>
+        <path d="M40 540V230a200 200 0 0 1 400 0v310z" fill="url(#g1)"/>
+        <path d="M84 540V234a156 156 0 0 1 312 0v306z" fill="#2a1710" opacity=".55"/>
+        <circle class="spin" cx="240" cy="270" r="122" fill="none" stroke="#f7eddd" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 10"/>
+        <circle cx="240" cy="270" r="92" fill="#f0a44b"/>
+        <g stroke="#f0a44b" stroke-width="3" stroke-linecap="round">
+          <line x1="240" y1="136" x2="240" y2="112" transform="rotate(-75 240 270)"/>
+          <line x1="240" y1="136" x2="240" y2="112" transform="rotate(-45 240 270)"/>
+          <line x1="240" y1="136" x2="240" y2="112" transform="rotate(-15 240 270)"/>
+          <line x1="240" y1="136" x2="240" y2="112" transform="rotate(15 240 270)"/>
+          <line x1="240" y1="136" x2="240" y2="112" transform="rotate(45 240 270)"/>
+          <line x1="240" y1="136" x2="240" y2="112" transform="rotate(75 240 270)"/>
+        </g>
+        <path d="M64 540C40 470 70 410 140 386C150 450 128 510 64 540z" fill="#4a5a2b"/>
+        <path d="M416 540C444 480 420 420 352 398C340 456 360 512 416 540z" fill="#4a5a2b" opacity=".9"/>
+        <path d="M64 540C86 494 104 450 140 386" fill="none" stroke="#2a1710" stroke-opacity=".5" stroke-width="2"/>
+        <ellipse cx="240" cy="486" rx="160" ry="30" fill="#f7eddd"/>
+        <ellipse cx="240" cy="482" rx="116" ry="18" fill="none" stroke="#c4622d" stroke-width="2"/>
+        <circle cx="240" cy="372" r="3" fill="#f7eddd"/>
+        <circle cx="160" cy="330" r="2.5" fill="#f7eddd" opacity=".7"/>
+        <circle cx="320" cy="338" r="2.5" fill="#f7eddd" opacity=".7"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="At a glance">
+    <div class="wrap">
+      <div class="fact"><small>Find us</small><span>247 Dyckman Street, New York, NY 10034</span></div>
+      <div class="fact"><small>Today</small><span data-status-sub>Open late every night</span></div>
+      <div class="fact"><small>Call</small><a class="ulink" href="tel:+12123040140">212-304-0140</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="split">
+        <div class="sec-head reveal"><span class="kicker">The menu</span><h2 class="t">Four ways to eat well.</h2></div>
+        <a class="ulink reveal" href="#/services">See the full menu page &rarr;</a>
+      </div>
+      <div class="grid4" data-stagger>
+        <article class="card reveal"><span class="no">01</span><h3>Starters</h3><p>Something to begin with, easy to share across the table.</p><span class="tag">Ask in restaurant</span></article>
+        <article class="card reveal"><span class="no">02</span><h3>Mains</h3><p>The heart of the meal, plated for a proper sit-down dinner.</p><span class="tag">Ask in restaurant</span></article>
+        <article class="card reveal"><span class="no">03</span><h3>Desserts</h3><p>A sweet finish, because the night is not over yet.</p><span class="tag">Ask in restaurant</span></article>
+        <article class="card reveal"><span class="no">04</span><h3>Drinks</h3><p>Something to sip with the food or long after it.</p><span class="tag">Ask in restaurant</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="late">
+    <div class="wrap sec">
+      <div class="reveal">
+        <span class="kicker" style="color:var(--brown)">Hours</span>
+        <h2>Open late. Every night.</h2>
+        <p>The doors open in the afternoon and stay open well past midnight. On weekends, the kitchen of the evening runs into the early morning.</p>
+        <p style="margin-top:24px"><span class="status" data-status><i class="dot"></i><span data-status-text>See hours below</span></span></p>
+      </div>
+      <div class="reveal">
+        <table class="hours" data-hours>
+          <caption class="note" style="text-align:left;caption-side:bottom">Hours after midnight run into the next morning.</caption>
+          <tbody>
+            <tr data-days="1,2,3,4"><th scope="row">Mon &ndash; Thu</th><td>3:00 PM &ndash; 1:00 AM</td></tr>
+            <tr data-days="5"><th scope="row">Friday</th><td>3:00 PM &ndash; 4:00 AM</td></tr>
+            <tr data-days="6"><th scope="row">Saturday</th><td>11:00 AM &ndash; 4:00 AM</td></tr>
+            <tr data-days="0"><th scope="row">Sunday</th><td>11:00 AM &ndash; 2:00 AM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="kicker">What to expect</span><h2 class="t">Simple from start to finish.</h2></div>
+      <div class="steps" data-stagger>
+        <div class="step reveal"><span class="n">1</span><h3>Walk in or call ahead</h3><p>Stop by Dyckman Street, or call to reserve a table before you head over.</p></div>
+        <div class="step reveal"><span class="n">2</span><h3>Settle in and order</h3><p>Take a look at the menu, ask the team what you want to know, and take your time.</p></div>
+        <div class="step reveal"><span class="n">3</span><h3>Stay as long as you like</h3><p>Finish with dessert, one more drink or another round of conversation. We are open late.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap visit" style="align-items:center">
+      <div class="reveal">
+        <span class="kicker">Find us</span>
+        <h2 class="t">247 Dyckman Street.</h2>
+        <p style="margin:20px 0 32px;font-size:18px;max-width:46ch">New York, NY 10034. Come by for dinner, or call ahead to hold a table.</p>
+        <div class="btns">
+          <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=247+Dyckman+Street%2C+New+York%2C+NY+10034" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="#/contact">Visit details <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <svg class="reveal" viewBox="0 0 400 260" aria-hidden="true" focusable="false" style="width:100%">
+        <rect width="400" height="260" rx="24" fill="#efdfc5"/>
+        <g stroke="#c4622d" stroke-opacity=".35" stroke-width="10" fill="none" stroke-linecap="round">
+          <path d="M-10 190L410 120"/><path d="M80 -10L140 270"/><path d="M250 -10L300 270"/><path d="M-10 60L410 40"/>
+        </g>
+        <g stroke="#7d1f1a" stroke-opacity=".25" stroke-width="3" fill="none"><path d="M-10 230L410 160"/><path d="M190 -10L215 270"/></g>
+        <path d="M200 72c-26 0-44 18-44 42 0 32 44 76 44 76s44-44 44-76c0-24-18-42-44-42z" fill="#7d1f1a"/>
+        <circle cx="200" cy="114" r="16" fill="#f7eddd"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <h2>Your table is waiting.</h2>
+      <p>Call to reserve, or just walk in. Either way, we will be open.</p>
+      <div class="btns">
+        <a class="btn btn-amber" href="tel:+12123040140">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#/services">View the menu <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MENU -->
+<main class="page" data-page="services" data-title="Menu">
+  <section class="phead">
+    <div class="wrap">
+      <span class="eyebrow">The menu</span>
+      <h1 tabindex="-1">Menu</h1>
+      <p>Starters, mains, desserts and drinks. The full menu is available in the restaurant or by phone.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="mrow reveal"><span class="no">01</span><h2>Starters</h2><p>Something to begin with and share while you decide on the rest.</p><span class="tag">Ask in restaurant</span></div>
+      <div class="mrow reveal"><span class="no">02</span><h2>Mains</h2><p>The main event, for a proper sit-down meal at any hour we are open.</p><span class="tag">Ask in restaurant</span></div>
+      <div class="mrow reveal"><span class="no">03</span><h2>Desserts</h2><p>Something sweet to finish, or to split on the way out.</p><span class="tag">Ask in restaurant</span></div>
+      <div class="mrow reveal"><span class="no">04</span><h2>Drinks</h2><p>Drinks to go with your food or to linger over afterward.</p><span class="tag">Ask in restaurant</span></div>
+
+      <div class="callout reveal">
+        <div>
+          <h3>Want the full menu?</h3>
+          <p>It is available in the restaurant or by phone. Call us and we will go through it with you.</p>
+        </div>
+        <div class="btns">
+          <a class="btn btn-amber" href="tel:+12123040140">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=247+Dyckman+Street%2C+New+York%2C+NY+10034" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap reveal">
+      <h2>Come hungry.</h2>
+      <p>Open late every night at 247 Dyckman Street.</p>
+      <div class="btns"><a class="btn btn-amber" href="tel:+12123040140">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main class="page" data-page="about" data-title="About">
+  <section class="phead">
+    <div class="wrap">
+      <span class="eyebrow">About</span>
+      <h1 tabindex="-1">A table on Dyckman Street.</h1>
+      <p>A restaurant for good meals and long evenings.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap about-grid">
+      <div class="reveal"><span class="quote-mark" aria-hidden="true">&ldquo;</span><h2>Food, drinks and a place to stay a while.</h2></div>
+      <div class="body reveal">
+        <p>Mamajuana Cafe is a restaurant at 247 Dyckman Street in New York, NY 10034. It is a place to sit down, eat, and enjoy the company you came with.</p>
+        <p>We keep late hours. Doors open in the afternoon, and on most nights the evening runs well past midnight, so dinner never has to be rushed.</p>
+        <p>The menu is built around starters, mains, desserts and drinks. Ask the team in the restaurant, or call, and they will walk you through it.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="kicker">Our approach</span><h2 class="t">What a good restaurant gives you.</h2></div>
+      <div class="grid3" data-stagger>
+        <article class="card reveal"><span class="no">i.</span><h3>Honest food</h3><p>A real meal, served properly, with a menu you can ask questions about.</p></article>
+        <article class="card reveal"><span class="no">ii.</span><h3>Room to linger</h3><p>No rush to leave. Order another round, split a dessert, keep talking.</p></article>
+        <article class="card reveal"><span class="no">iii.</span><h3>Open when you are hungry</h3><p>Afternoons, evenings and late into the night, seven days a week.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap reveal">
+      <h2>Join us for dinner.</h2>
+      <p>Call to reserve a table, or come find us on Dyckman Street.</p>
+      <div class="btns">
+        <a class="btn btn-amber" href="tel:+12123040140">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#/contact">Hours and directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main class="page" data-page="contact" data-title="Contact">
+  <section class="phead">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1 tabindex="-1">Find us.</h1>
+      <p>247 Dyckman Street, New York. Call to reserve, or walk right in.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap visit">
+      <div class="vcard reveal">
+        <h2>Visit Mamajuana Cafe</h2>
+        <p><span class="status" style="color:var(--brown)" data-status><i class="dot"></i><span data-status-text>See hours below</span></span></p>
+        <div class="vblock"><small>Address</small><address style="font-style:normal;font-size:18px">247 Dyckman Street<br>New York, NY 10034</address></div>
+        <div class="vblock"><small>Phone</small><a class="ph" href="tel:+12123040140">212-304-0140</a></div>
+        <div class="vblock">
+          <small>Hours</small>
+          <table class="hours" data-hours>
+            <tbody>
+              <tr data-days="1,2,3,4"><th scope="row">Mon &ndash; Thu</th><td>3:00 PM &ndash; 1:00 AM</td></tr>
+              <tr data-days="5"><th scope="row">Friday</th><td>3:00 PM &ndash; 4:00 AM</td></tr>
+              <tr data-days="6"><th scope="row">Saturday</th><td>11:00 AM &ndash; 4:00 AM</td></tr>
+              <tr data-days="0"><th scope="row">Sunday</th><td>11:00 AM &ndash; 2:00 AM</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Hours after midnight run into the next morning.</p>
+        </div>
+        <div class="btns">
+          <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=247+Dyckman+Street%2C+New+York%2C+NY+10034" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line" href="tel:+12123040140">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe title="Map showing Mamajuana Cafe at 247 Dyckman Street, New York" src="https://maps.google.com/maps?q=247+Dyckman+Street%2C+New+York%2C+NY+10034&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap reveal">
+      <h2>See you tonight.</h2>
+      <p>Take a look at the menu before you come, or call and ask us anything.</p>
+      <div class="btns">
+        <a class="btn btn-amber" href="tel:+12123040140">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#/services">View the menu <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="brand">Mamajuana Cafe</div>
+        <p>247 Dyckman Street<br>New York, NY 10034</p>
+        <p style="margin-top:12px"><a class="ulink" href="tel:+12123040140">212-304-0140</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/services">Menu</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=247+Dyckman+Street%2C+New+York%2C+NY+10034" target="_blank" rel="noopener">Get directions</a></li>
+          <li><a href="tel:+12123040140">Call to reserve</a></li>
+          <li><span class="status" data-status style="font-size:14px"><i class="dot"></i><span data-status-text>See hours</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <table class="hours sm" data-hours>
+          <tbody>
+            <tr data-days="1,2,3,4"><th scope="row">Mon &ndash; Thu</th><td>3 PM &ndash; 1 AM</td></tr>
+            <tr data-days="5"><th scope="row">Fri</th><td>3 PM &ndash; 4 AM</td></tr>
+            <tr data-days="6"><th scope="row">Sat</th><td>11 AM &ndash; 4 AM</td></tr>
+            <tr data-days="0"><th scope="row">Sun</th><td>11 AM &ndash; 2 AM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; Mamajuana Cafe</span>
+      <span>This is a free preview website made for Mamajuana Cafe.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+
+  /* intro curtain, once per visit */
+  try{
+    if(!sessionStorage.getItem('mj-intro')){
+      root.classList.add('intro');
+      sessionStorage.setItem('mj-intro','1');
+      setTimeout(function(){root.classList.remove('intro');},1400);
+    }
+  }catch(e){}
+
+  /* router */
+  var NAME='Mamajuana Cafe';
+  var routes={'':'home','services':'services','about':'about','contact':'contact'};
+  var pages=[].slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
+  var first=true;
+  function current(){
+    var h=location.hash.replace(/^#\/?/,'').replace(/\/$/,'');
+    return routes.hasOwnProperty(h)?routes[h]:'home';
+  }
+  function route(){
+    var key=current(),active=null;
+    pages.forEach(function(p){
+      var on=p.getAttribute('data-page')===key;
+      p.classList.toggle('is-hidden',!on);
+      p.classList.remove('enter');
+      if(on)active=p;
+    });
+    if(!active)return;
+    void active.offsetWidth;
+    active.classList.add('enter');
+    document.title=active.getAttribute('data-title')+' | '+NAME;
+    var target=key==='home'?'#/':'#/'+key;
+    navLinks.forEach(function(a){
+      if(a.getAttribute('href')===target)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    closeMenu(true);
+    window.scrollTo(0,0);
+    var h1=active.querySelector('h1');
+    if(h1&&!first){try{h1.focus({preventScroll:true});}catch(e){h1.focus();}}
+    first=false;
+    observe();
+  }
+  window.addEventListener('hashchange',route);
+
+  /* header scroll */
+  var hdr=document.getElementById('hdr');
+  function onScroll(){hdr.classList.toggle('scrolled',window.scrollY>24);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* mobile menu */
+  var burger=document.getElementById('burger'),panel=document.getElementById('panel');
+  function openMenu(){
+    panel.classList.add('open');burger.setAttribute('aria-expanded','true');burger.setAttribute('aria-label','Close menu');
+    document.body.style.overflow='hidden';
+    var f=panel.querySelector('a');if(f)setTimeout(function(){f.focus();},50);
+  }
+  function closeMenu(silent){
+    if(!panel.classList.contains('open'))return;
+    panel.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu');
+    document.body.style.overflow='';
+    if(silent!==true)burger.focus();
+  }
+  burger.addEventListener('click',function(){panel.classList.contains('open')?closeMenu():openMenu();});
+  document.addEventListener('keydown',function(e){
+    if(!panel.classList.contains('open'))return;
+    if(e.key==='Escape'){closeMenu();return;}
+    if(e.key==='Tab'){
+      var items=[burger].concat([].slice.call(panel.querySelectorAll('a')));
+      var i=items.indexOf(document.activeElement);
+      if(e.shiftKey&&(i<=0)){e.preventDefault();items[items.length-1].focus();}
+      else if(!e.shiftKey&&i===items.length-1){e.preventDefault();items[0].focus();}
+    }
+  });
+  window.addEventListener('resize',function(){if(window.innerWidth>1000)closeMenu(true);});
+
+  /* scroll reveal */
+  [].forEach.call(document.querySelectorAll('[data-stagger]'),function(g){
+    [].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i*0.09)+'s');});
+  });
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var el=en.target;el.classList.add('in');io.unobserve(el);
+          setTimeout(function(){el.classList.add('done');},1300);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  }
+  function observe(){
+    var els=document.querySelectorAll('.reveal:not(.in)');
+    [].forEach.call(els,function(el){
+      if(io)io.observe(el);else el.classList.add('in','done');
+    });
+  }
+
+  /* opening hours and open-now indicator (New York time) */
+  var SCHED={0:[660,1560],1:[900,1500],2:[900,1500],3:[900,1500],4:[900,1500],5:[900,1680],6:[660,1680]};
+  var DAYMAP={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  function fmt(min){
+    min=((min%1440)+1440)%1440;
+    var h=Math.floor(min/60),m=min%60,ap=h>=12?'PM':'AM',h12=h%12===0?12:h%12;
+    return h12+':'+(m<10?'0':'')+m+' '+ap;
+  }
+  function nyNow(){
+    try{
+      var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var o={};parts.forEach(function(p){o[p.type]=p.value;});
+      return{d:DAYMAP[o.weekday],m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+    }catch(e){
+      var n=new Date();return{d:n.getDay(),m:n.getHours()*60+n.getMinutes()};
+    }
+  }
+  function status(){
+    var n=nyNow(),t=SCHED[n.d],prev=SCHED[(n.d+6)%7];
+    if(n.m>=t[0]&&n.m<t[1])return{open:true,text:'Open now',sub:'Open now \u00b7 closes at '+fmt(t[1])};
+    if(prev[1]>1440&&n.m+1440<prev[1])return{open:true,text:'Open now',sub:'Open now \u00b7 closes at '+fmt(prev[1])};
+    if(n.m<t[0])return{open:false,text:'Closed now',sub:'Closed now \u00b7 opens today at '+fmt(t[0])};
+    var nx=SCHED[(n.d+1)%7];
+    return{open:false,text:'Closed now',sub:'Closed now \u00b7 opens tomorrow at '+fmt(nx[0])};
+  }
+  function updateStatus(){
+    var s=status();
+    [].forEach.call(document.querySelectorAll('[data-status]'),function(el){
+      el.classList.toggle('open',s.open);el.classList.toggle('closed',!s.open);
+      var t=el.querySelector('[data-status-text]');
+      if(t)t.textContent=s.sub;
+    });
+    [].forEach.call(document.querySelectorAll('[data-status-sub]'),function(el){el.textContent=s.sub;});
+    var d=nyNow().d;
+    [].forEach.call(document.querySelectorAll('[data-hours] tr'),function(tr){
+      var days=(tr.getAttribute('data-days')||'').split(',');
+      tr.classList.toggle('today',days.indexOf(String(d))>-1);
+    });
+  }
+  updateStatus();
+  setInterval(updateStatus,60000);
+
+  route();
+})();
+</script>
+</body>
+</html>
