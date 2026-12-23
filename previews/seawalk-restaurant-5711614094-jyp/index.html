@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seawalk Restaurant | Modern Seafood on Dyckman Street</title>
+<meta name="description" content="Seawalk Restaurant, modern seafood at 261 Dyckman Street. Lunch and dinner seven days a week. Call to reserve.">
+<meta name="theme-color" content="#2a1810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2a1810;--brown:#3a2218;--red:#7b1e22;--red2:#651819;--terra:#c8643b;--terra-d:#a2431f;
+  --cream:#f6ecdc;--cream2:#ecdcc2;--paper:#fbf5ea;--glow:#f0b36a;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+body.no-scroll{overflow:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid #e0782f;outline-offset:3px;border-radius:4px}
+h1[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:16px;top:-80px;z-index:400;background:var(--cream);color:var(--ink);padding:12px 20px;border-radius:8px;font-weight:600;transition:top .2s}
+.skip:focus{top:16px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.dark{background:var(--brown);color:var(--cream)}
+.red{background:var(--red);color:var(--cream)}
+.cream{background:var(--cream)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-d);margin-bottom:16px}
+.dark .eyebrow,.red .eyebrow,.hero .eyebrow,.phead .eyebrow{color:var(--glow)}
+.h2{font-size:clamp(36px,5vw,60px);padding-bottom:.12em}
+.h2 em,h1 em{font-style:italic;color:var(--terra)}
+.red .h2 em{color:var(--glow)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:60ch;opacity:.88}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 28px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:var(--red);color:var(--cream);transition:transform .35s var(--ease),background .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(0,0,0,.5);background:var(--red2)}
+.btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn--light{background:var(--terra);color:var(--ink)}
+.btn--light:hover{background:#d8774d}
+.btn--ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn--ghost:hover{background:rgba(246,236,220,.12)}
+.btn--sm{min-height:44px;padding:12px 22px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.link{position:relative;text-decoration:none;font-weight:600;padding-bottom:4px}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(.25);transform-origin:left;transition:transform .4s var(--ease)}
+.link:hover::after{transform:scaleX(1)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:100;color:var(--cream);transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+.hdr.scrolled{background:rgba(42,24,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(246,236,220,.1)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.mark{text-decoration:none;font-family:var(--serif);font-size:26px;font-weight:500;line-height:1;display:flex;flex-direction:column;gap:4px}
+.mark small{font:600 10px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--glow)}
+.nav{display:flex;gap:32px;align-items:center}
+.nav a{position:relative;text-decoration:none;font-weight:500;font-size:16px;padding:8px 0}
+.nav a::after,.foot a.fl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--glow);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.hcta{display:flex;align-items:center;gap:16px}
+.burger{display:none;width:48px;height:48px;border:0;background:transparent;color:inherit;cursor:pointer;position:relative;border-radius:50%}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger span:nth-child(1){top:19px}.burger span:nth-child(2){top:27px}
+.burger[aria-expanded=true] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){top:23px;transform:rotate(-45deg)}
+.mpanel{position:fixed;inset:0;z-index:90;background:var(--red);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:104px 32px 40px;gap:8px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+.mpanel.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.mpanel a.ml{font-family:var(--serif);font-size:clamp(36px,10vw,56px);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(246,236,220,.18);line-height:1.15}
+.mpanel a[aria-current=page]{color:var(--glow);font-style:italic}
+.mpanel .btn{margin-top:24px;align-self:flex-start}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:128px 0 72px;color:var(--cream);overflow:hidden;background:radial-gradient(900px 600px at 80% 30%,rgba(200,100,59,.28),transparent 60%),linear-gradient(160deg,#4a1a1a 0%,var(--brown) 55%,#22130c 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(56px,7.6vw,104px);padding-bottom:.14em;font-weight:500;line-height:1.02}
+.hero .lead{margin:24px 0 40px;color:var(--cream)}
+.art{width:100%;max-width:480px;justify-self:end}
+.sway{transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.sway:nth-of-type(2){animation-duration:9s;animation-delay:-3s}
+.sway:nth-of-type(3){animation-duration:8s;animation-delay:-5s}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;background:rgba(246,236,220,.1);border:1px solid rgba(246,236,220,.22);margin-bottom:24px}
+.status .dot{width:9px;height:9px;border-radius:50%;background:#9a8a7c}
+.status.is-open .dot{background:#6fd08c;box-shadow:0 0 0 0 rgba(111,208,140,.6);animation:pulse 2.4s infinite}
+.status.is-closed .dot{background:#e0782f}
+.status.light{background:var(--cream);border-color:var(--cream2);color:var(--ink)}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(111,208,140,0)}100%{box-shadow:0 0 0 0 rgba(111,208,140,0)}}
+
+/* facts */
+.facts{background:var(--cream2);border-bottom:1px solid rgba(42,24,16,.12)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:32px 24px;border-left:1px solid rgba(42,24,16,.14);display:flex;flex-direction:column;gap:4px}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-d)}
+.fact span,.fact a{font-family:var(--serif);font-size:22px;line-height:1.3}
+.fact a{text-decoration:none}
+
+/* room */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,96px);align-items:start}
+.split p+p{margin-top:16px}
+.mats{list-style:none;margin:0;padding:0;counter-reset:m}
+.mats li{counter-increment:m;display:flex;align-items:baseline;gap:24px;padding:20px 0;border-top:1px solid rgba(42,24,16,.2);font-family:var(--serif);font-size:clamp(24px,3vw,34px);transition:padding .4s var(--ease),color .3s}
+.mats li:last-child{border-bottom:1px solid rgba(42,24,16,.2)}
+.mats li::before{content:"0" counter(m);font:600 13px var(--sans);letter-spacing:.14em;color:var(--terra-d)}
+.mats li:hover{padding-left:12px;color:var(--red)}
+
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.card{background:var(--cream);border:1px solid rgba(42,24,16,.12);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(42,24,16,.4);border-color:var(--terra)}
+.card .n{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--terra-d)}
+.card h3{font-size:30px;padding-bottom:.08em}
+.card p{opacity:.85;font-size:16px}
+.tag{align-self:flex-start;margin-top:auto;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid currentColor;color:var(--terra-d)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid rgba(246,236,220,.25)}
+.step{padding:32px 32px 8px 0}
+.step+.step{padding-left:32px;border-left:1px solid rgba(246,236,220,.25)}
+.step i{font:italic 500 56px/1 var(--serif);color:var(--terra);display:block;margin-bottom:16px}
+.step h3{font-size:28px;margin-bottom:12px;padding-bottom:.08em}
+.step p{opacity:.85;max-width:34ch}
+
+/* cta band */
+.band{text-align:center;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 120%,transparent 0 46px,rgba(246,236,220,.06) 47px 48px);pointer-events:none}
+.band .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
+.band .btns{justify-content:center}
+
+/* page header */
+.phead{position:relative;padding:176px 0 88px;color:var(--cream);background:radial-gradient(700px 400px at 85% 20%,rgba(200,100,59,.25),transparent 60%),linear-gradient(160deg,#4a1a1a,var(--brown) 70%)}
+.phead h1{font-size:clamp(56px,9vw,110px);padding-bottom:.14em;line-height:1.02}
+.phead .lead{margin-top:16px}
+
+/* menu rows */
+.mrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:24px;align-items:center;padding:40px 0;border-top:1px solid rgba(42,24,16,.2);transition:padding .45s var(--ease)}
+.mrow:last-of-type{border-bottom:1px solid rgba(42,24,16,.2)}
+.mrow:hover{padding-left:16px}
+.mrow .num{font:italic 500 48px/1 var(--serif);color:var(--terra)}
+.mrow h2{font-size:clamp(34px,4.4vw,52px);padding-bottom:.12em}
+.mrow p{max-width:52ch;opacity:.85}
+.note{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:40px;border-radius:24px;background:var(--red);color:var(--cream)}
+.note h3{font-size:clamp(26px,3vw,36px);padding-bottom:.1em}
+.note p{opacity:.88;margin-top:8px;max-width:56ch}
+.extra{margin-top:24px;padding:32px 40px;border-radius:24px;border:1px dashed rgba(42,24,16,.35)}
+.extra h3{font-size:28px;padding-bottom:.08em}
+.extra p{margin-top:8px;max-width:62ch;opacity:.88}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.vcard{background:var(--cream);border:1px solid rgba(42,24,16,.12);border-radius:24px;padding:40px}
+.vcard h2{font-size:34px;margin-bottom:24px;padding-bottom:.1em}
+.vcard .big{font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.2;text-decoration:none;display:block;margin-bottom:8px}
+.vcard .btns{margin-top:32px}
+.vcard .lab{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--terra-d);display:block;margin:24px 0 4px}
+.vcard .lab:first-of-type{margin-top:0}
+table.hours{width:100%;border-collapse:collapse;font-size:17px}
+table.hours th,table.hours td{padding:12px 0;border-bottom:1px solid rgba(42,24,16,.14);text-align:left;font-weight:400}
+table.hours td{text-align:right}
+table.hours tr.today th,table.hours tr.today td{font-weight:600;color:var(--red)}
+.map{margin-top:24px;border-radius:24px;overflow:hidden;border:1px solid rgba(42,24,16,.15);background:var(--cream2);height:min(460px,70vw);min-height:300px}
+.map iframe{width:100%;height:100%;border:0;display:block;filter:sepia(.25) saturate(.9)}
+
+/* footer */
+.foot{background:#22130c;color:var(--cream);padding:80px 0 32px}
+.foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:40px}
+.foot h4{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--glow);margin-bottom:16px}
+.foot p,.foot li,.foot a{font-size:16px;opacity:.88}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none}
+.foot a.fl{position:relative;display:inline-block;padding:4px 0}
+.foot .brand{font-family:var(--serif);font-size:30px;line-height:1.1;margin-bottom:12px;opacity:1}
+.foot .fine{margin-top:56px;padding-top:24px;border-top:1px solid rgba(246,236,220,.16);font-size:14px;opacity:.7}
+
+/* curtain */
+.curtain{position:fixed;inset:0;z-index:500;background:var(--red);color:var(--cream);display:none;place-items:center;text-align:center}
+.curtain.on{display:grid}
+.curtain.out{transform:translateY(-100%);transition:transform .7s var(--ease)}
+.curtain b{font:italic 500 clamp(40px,8vw,80px)/1.1 var(--serif);animation:rise .7s var(--ease) both;padding-bottom:.1em;display:block}
+.curtain span{display:block;font:600 12px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--glow);animation:rise .7s .15s var(--ease) both}
+
+/* motion */
+.is-hidden{display:none}
+.page-enter{animation:rise .35s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1020px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .foot .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav,.hcta .btn{display:none}
+  .burger{display:block}
+  .hero{min-height:0;padding-top:120px}
+  .hero .wrap,.split,.cgrid{grid-template-columns:1fr}
+  .art{justify-self:center;max-width:340px;margin-top:8px}
+  .grid3,.steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:32px 0 8px;border-left:0}
+  .step+.step{border-top:1px solid rgba(246,236,220,.25);margin-top:24px}
+  .facts .wrap{grid-template-columns:1fr}
+  .fact,.fact:first-child{border-left:0;padding:20px 0;border-top:1px solid rgba(42,24,16,.14)}
+  .fact:first-child{border-top:0}
+  .mrow{grid-template-columns:56px minmax(0,1fr);gap:16px}
+  .mrow .num{font-size:36px}
+  .mrow .tag{grid-column:2;margin-top:0}
+  .note{grid-template-columns:1fr;padding:32px 24px}
+  .vcard{padding:32px 24px}
+}
+@media (max-width:560px){
+  .grid4{grid-template-columns:1fr}
+  .foot .cols{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  .extra{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js [data-r]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content" id="skip">Skip to content</a>
+
+<div class="curtain" id="curtain" aria-hidden="true"><div><b>Seawalk</b><span>Modern seafood</span></div></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#/" data-route="home" aria-label="Seawalk Restaurant, home">Seawalk<small>Restaurant</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-route="home">Home</a>
+      <a href="#/services" data-route="services">Menu</a>
+      <a href="#/about" data-route="about">About</a>
+      <a href="#/contact" data-route="contact">Contact</a>
+    </nav>
+    <div class="hcta">
+      <a class="btn btn--light btn--sm" href="tel:+12125689014">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mpanel" id="menu" role="dialog" aria-label="Menu">
+  <a class="ml" href="#/" data-route="home">Home</a>
+  <a class="ml" href="#/services" data-route="services">Menu</a>
+  <a class="ml" href="#/about" data-route="about">About</a>
+  <a class="ml" href="#/contact" data-route="contact">Contact</a>
+  <a class="btn btn--light" href="tel:+12125689014">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div>
+
+<div id="content">
+
+<!-- HOME -->
+<main data-page="home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="status" data-status hidden><i class="dot"></i><span class="st-text"></span></span>
+        <p class="eyebrow" data-r>Modern seafood &middot; 261 Dyckman Street</p>
+        <h1 tabindex="-1" data-r style="--d:.08s">Modern seafood, made to <em>linger.</em></h1>
+        <p class="lead" data-r style="--d:.16s">Lunch and dinner, seven days a week, in a dining room of birch, oak and lantern light.</p>
+        <div class="btns" data-r style="--d:.24s">
+          <a class="btn btn--light" href="#/services">View the menu <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--ghost" href="tel:+12125689014">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true" data-r style="--d:.3s">
+        <svg viewBox="0 0 520 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="glow"><stop offset="0" stop-color="#f0b36a" stop-opacity=".6"/><stop offset="1" stop-color="#f0b36a" stop-opacity="0"/></radialGradient></defs>
+          <g class="sway"><line x1="110" y1="0" x2="110" y2="96" stroke="#f6ecdc" stroke-opacity=".5"/><circle cx="110" cy="140" r="62" fill="url(#glow)"/><path d="M96 96h28l14 52H82z" fill="#c8643b"/><path d="M90 148h40l-6 14H96z" fill="#f0b36a"/></g>
+          <g class="sway"><line x1="260" y1="0" x2="260" y2="40" stroke="#f6ecdc" stroke-opacity=".5"/><circle cx="260" cy="84" r="62" fill="url(#glow)"/><path d="M246 40h28l14 52h-56z" fill="#c8643b"/><path d="M240 92h40l-6 14h-28z" fill="#f0b36a"/></g>
+          <g class="sway"><line x1="410" y1="0" x2="410" y2="120" stroke="#f6ecdc" stroke-opacity=".5"/><circle cx="410" cy="164" r="62" fill="url(#glow)"/><path d="M396 120h28l14 52h-56z" fill="#c8643b"/><path d="M390 172h40l-6 14h-28z" fill="#f0b36a"/></g>
+          <circle cx="260" cy="380" r="170" fill="#7b1e22"/>
+          <circle cx="260" cy="380" r="170" stroke="#f6ecdc" stroke-opacity=".35"/>
+          <circle cx="260" cy="380" r="138" stroke="#f6ecdc" stroke-opacity=".25"/>
+          <circle cx="260" cy="380" r="104" stroke="#f6ecdc" stroke-opacity=".18"/>
+          <g stroke="#f6ecdc" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round">
+            <path d="M150 440q27-18 55 0t55 0t55 0t55 0"/>
+            <path d="M170 470q22-14 45 0t45 0t45 0t45 0" stroke-opacity=".3"/>
+            <path d="M190 498q18-12 35 0t35 0t35 0t35 0" stroke-opacity=".2"/>
+          </g>
+          <g stroke="#f0b36a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M178 372C214 318 292 318 332 372C292 426 214 426 178 372Z"/>
+            <path d="M332 372l42-34v68z"/>
+            <path d="M230 346q-14 26 0 52M262 340q-12 32 0 64M294 346q-10 26 0 52" stroke-opacity=".55" stroke-width="1.4"/>
+          </g>
+          <circle cx="212" cy="364" r="4" fill="#f0b36a"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="At a glance">
+    <div class="wrap">
+      <div class="fact" data-r><b>Find us</b><span>261 Dyckman Street</span></div>
+      <div class="fact" data-r style="--d:.08s"><b>Open</b><span>Lunch &amp; dinner, daily</span></div>
+      <div class="fact" data-r style="--d:.16s"><b>Call</b><a class="link" href="tel:+12125689014">+1 212 568 9014</a></div>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap split">
+      <div data-r>
+        <p class="eyebrow">The room</p>
+        <h2 class="h2">A surrealist take on <em>the sea.</em></h2>
+        <p class="lead" style="margin-top:24px">The dining room speaks in balance: modern lighting and pelagic imagery throughout, warm woods against soft ivory and dark accents.</p>
+      </div>
+      <ul class="mats" data-r style="--d:.12s">
+        <li>Birch floors</li>
+        <li>Tufted ivory banquettes</li>
+        <li>Oak and cast iron tables</li>
+        <li>Ebony accents</li>
+        <li>Maritime pendant lanterns</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head-row" data-r>
+        <div><p class="eyebrow">The menu</p><h2 class="h2">Four courses of <em>the evening.</em></h2></div>
+        <a class="link" href="#/services">See the menu <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid4">
+        <article class="card" data-r><span class="n">01</span><h3>Starters</h3><p>Small plates to open the meal.</p><span class="tag">Ask in the restaurant</span></article>
+        <article class="card" data-r style="--d:.08s"><span class="n">02</span><h3>Mains</h3><p>Modern seafood for lunch and dinner.</p><span class="tag">Ask in the restaurant</span></article>
+        <article class="card" data-r style="--d:.16s"><span class="n">03</span><h3>Desserts</h3><p>A sweet finish to the table.</p><span class="tag">Ask in the restaurant</span></article>
+        <article class="card" data-r style="--d:.24s"><span class="n">04</span><h3>Drinks</h3><p>Something to pair with the meal.</p><span class="tag">Ask in the restaurant</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div data-r><p class="eyebrow">What to expect</p><h2 class="h2">Three easy steps to <em>your table.</em></h2></div>
+      <div class="steps">
+        <div class="step" data-r><i>1</i><h3>Call or walk in</h3><p>Phone ahead to reserve, or simply stop by during opening hours.</p></div>
+        <div class="step" data-r style="--d:.1s"><i>2</i><h3>Settle in</h3><p>Find your seat in a room made for unhurried meals.</p></div>
+        <div class="step" data-r style="--d:.2s"><i>3</i><h3>Take your time</h3><p>Order from the lunch or dinner menu and stay as long as you like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec red band">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Open every day</p>
+      <h2 class="h2" data-r style="--d:.08s">Your table is <em>waiting.</em></h2>
+      <p class="lead" data-r style="--d:.12s">Call to reserve, or come find us at 261 Dyckman Street.</p>
+      <div class="btns" data-r style="--d:.18s">
+        <a class="btn btn--light" href="tel:+12125689014">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="#/contact">Find us <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MENU -->
+<main data-page="services">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Lunch &amp; dinner, seven days a week</p>
+      <h1 tabindex="-1">Menu</h1>
+      <p class="lead">Modern seafood, served from noon until late. Here is how the menu is organized.</p>
+    </div>
+  </section>
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="mrow" data-r><span class="num">01</span><div><h2>Starters</h2><p>Small plates to open the meal and share across the table.</p></div><span class="tag">Ask in the restaurant</span></div>
+      <div class="mrow" data-r><span class="num">02</span><div><h2>Mains</h2><p>The heart of the menu: modern seafood for lunch and dinner.</p></div><span class="tag">Ask in the restaurant</span></div>
+      <div class="mrow" data-r><span class="num">03</span><div><h2>Desserts</h2><p>A sweet way to finish the evening.</p></div><span class="tag">Ask in the restaurant</span></div>
+      <div class="mrow" data-r><span class="num">04</span><div><h2>Drinks</h2><p>Something to pair with the meal, from the first round to the last.</p></div><span class="tag">Ask in the restaurant</span></div>
+
+      <div class="note" data-r>
+        <div><h3>The full menu is available in the restaurant or by phone.</h3><p>Dishes and prices are shared when you visit or call, so you always see the current menu.</p></div>
+        <a class="btn btn--light" href="tel:+12125689014">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="extra" data-r>
+        <h3>Brunch and the patio</h3>
+        <p>Ask us about weekend brunch and al-fresco dining on the sunny outdoor patio. Call to check the current schedule.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec red band">
+    <div class="wrap">
+      <h2 class="h2" data-r>Hungry? <em>Come in.</em></h2>
+      <div class="btns" data-r style="--d:.1s">
+        <a class="btn btn--light" href="tel:+12125689014">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="#/contact">Hours &amp; directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main data-page="about">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">About Seawalk</p>
+      <h1 tabindex="-1">A table <em style="color:var(--terra)">by design.</em></h1>
+      <p class="lead">A modern seafood restaurant at 261 Dyckman Street, serving lunch and dinner seven days a week.</p>
+    </div>
+  </section>
+  <section class="sec cream">
+    <div class="wrap split">
+      <div data-r><p class="eyebrow">The restaurant</p><h2 class="h2">Food, room and <em>balance.</em></h2></div>
+      <div data-r style="--d:.1s">
+        <p class="lead">Seawalk is a place to sit down for a good seafood meal, any day of the week. The look is surrealist and calm: modern lighting and pelagic imagery, birch floors and tufted ivory banquettes, sleek oak and cast iron tables, ebony accents and maritime pendant lanterns.</p>
+        <p class="lead">Ask about weekend brunch and al-fresco dining on the outdoor patio.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div data-r><p class="eyebrow">Our approach</p><h2 class="h2">What a good restaurant <em>owes you.</em></h2></div>
+      <div class="grid3">
+        <article class="card" data-r><span class="n">01</span><h3>Food at the center</h3><p>Seafood prepared with care and served the way a good kitchen should: simply, and on time.</p></article>
+        <article class="card" data-r style="--d:.1s"><span class="n">02</span><h3>A room to settle into</h3><p>Warm materials and soft light, so a quick lunch or a long dinner both feel right.</p></article>
+        <article class="card" data-r style="--d:.2s"><span class="n">03</span><h3>Open every day</h3><p>Lunch and dinner, seven days a week, with late hours at the end of the week.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="sec dark band">
+    <div class="wrap">
+      <h2 class="h2" data-r>Come and <em>see for yourself.</em></h2>
+      <div class="btns" data-r style="--d:.1s">
+        <a class="btn btn--light" href="tel:+12125689014">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="#/services">View the menu <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main data-page="contact">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Visit Seawalk</p>
+      <h1 tabindex="-1">Find us</h1>
+      <p class="lead">Call to reserve, or stop by during opening hours.</p>
+    </div>
+  </section>
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="cgrid">
+        <div class="vcard" data-r>
+          <h2>Visit</h2>
+          <span class="status light" data-status hidden style="margin-bottom:24px"><i class="dot"></i><span class="st-text"></span></span>
+          <span class="lab">Address</span>
+          <span class="big">261 Dyckman Street</span>
+          <span class="lab">Phone</span>
+          <a class="big link" href="tel:+12125689014" style="display:inline-block">+1 212 568 9014</a>
+          <div class="btns">
+            <a class="btn" href="tel:+12125689014">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=261%20Dyckman%20Street%20New%20York" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="vcard" data-r style="--d:.1s">
+          <h2>Hours</h2>
+          <table class="hours">
+            <caption class="lab" style="text-align:left;position:absolute;left:-9999px">Opening hours</caption>
+            <tbody>
+              <tr data-d="1"><th scope="row">Monday</th><td>12:00 pm &ndash; 12:00 am</td></tr>
+              <tr data-d="2"><th scope="row">Tuesday</th><td>12:00 pm &ndash; 12:00 am</td></tr>
+              <tr data-d="3"><th scope="row">Wednesday</th><td>12:00 pm &ndash; 12:00 am</td></tr>
+              <tr data-d="4"><th scope="row">Thursday</th><td>12:00 pm &ndash; 2:00 am</td></tr>
+              <tr data-d="5"><th scope="row">Friday</th><td>12:00 pm &ndash; 2:00 am</td></tr>
+              <tr data-d="6"><th scope="row">Saturday</th><td>12:00 pm &ndash; 2:00 am</td></tr>
+              <tr data-d="0"><th scope="row">Sunday</th><td>12:00 pm &ndash; 12:00 am</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="map" data-r>
+        <iframe title="Map showing Seawalk Restaurant, 261 Dyckman Street" src="https://maps.google.com/maps?q=261+Dyckman+Street+New+York&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="sec red band">
+    <div class="wrap">
+      <h2 class="h2" data-r>See you at <em>the table.</em></h2>
+      <div class="btns" data-r style="--d:.1s">
+        <a class="btn btn--light" href="tel:+12125689014">Call to reserve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="#/services">View the menu <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="brand">Seawalk Restaurant</p>
+        <p>Modern seafood. Lunch and dinner, seven days a week.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>261 Dyckman Street</li>
+          <li><a class="fl" href="tel:+12125689014">+1 212 568 9014</a></li>
+          <li><a class="fl" href="https://www.google.com/maps/dir/?api=1&amp;destination=261%20Dyckman%20Street%20New%20York" target="_blank" rel="noopener">Get directions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Sun &ndash; Wed: 12:00 pm &ndash; 12:00 am</li>
+          <li>Thu &ndash; Sat: 12:00 pm &ndash; 2:00 am</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a class="fl" href="#/" data-route="home">Home</a></li>
+          <li><a class="fl" href="#/services" data-route="services">Menu</a></li>
+          <li><a class="fl" href="#/about" data-route="about">About</a></li>
+          <li><a class="fl" href="#/contact" data-route="contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">This is a free preview website made for Seawalk Restaurant.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var pages=[].slice.call(document.querySelectorAll('[data-page]'));
+  var routeLinks=[].slice.call(document.querySelectorAll('[data-route]'));
+  var titles={home:'Seawalk Restaurant | Modern Seafood on Dyckman Street',services:'Menu | Seawalk Restaurant',about:'About | Seawalk Restaurant',contact:'Contact | Seawalk Restaurant'};
+  var burger=document.getElementById('burger');
+  var panel=document.getElementById('menu');
+  var hdr=document.getElementById('hdr');
+
+  function routeFromHash(){
+    var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/$/,'');
+    if(!h){return 'home';}
+    return titles.hasOwnProperty(h)?h:'home';
+  }
+
+  function openMenu(){
+    panel.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    burger.setAttribute('aria-label','Close menu');
+    document.body.classList.add('no-scroll');
+    var first=panel.querySelector('a');
+    if(first){first.focus();}
+  }
+  function closeMenu(silent){
+    var wasOpen=panel.classList.contains('open');
+    panel.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Open menu');
+    document.body.classList.remove('no-scroll');
+    if(wasOpen&&!silent){burger.focus();}
+  }
+  burger.addEventListener('click',function(){
+    if(panel.classList.contains('open')){closeMenu();}else{openMenu();}
+  });
+  document.addEventListener('keydown',function(e){
+    if(!panel.classList.contains('open')){return;}
+    if(e.key==='Escape'){closeMenu();return;}
+    if(e.key==='Tab'){
+      var list=[burger].concat([].slice.call(panel.querySelectorAll('a')));
+      var i=list.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();list[list.length-1].focus();}
+      else if(!e.shiftKey&&i===list.length-1){e.preventDefault();list[0].focus();}
+    }
+  });
+
+  function show(){
+    var r=routeFromHash();
+    pages.forEach(function(p){
+      var on=p.getAttribute('data-page')===r;
+      p.classList.toggle('is-hidden',!on);
+      p.classList.remove('page-enter');
+      if(on){void p.offsetWidth;p.classList.add('page-enter');}
+    });
+    document.title=titles[r];
+    routeLinks.forEach(function(a){
+      if(a.getAttribute('data-route')===r){a.setAttribute('aria-current','page');}
+      else{a.removeAttribute('aria-current');}
+    });
+    closeMenu(true);
+    window.scrollTo(0,0);
+    var cur=document.querySelector('[data-page="'+r+'"] h1');
+    if(cur){try{cur.focus({preventScroll:true});}catch(e){cur.focus();}}
+    setTimeout(checkReveal,60);
+  }
+  window.addEventListener('hashchange',show);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#/"]'):null;
+    if(!a){return;}
+    var href=a.getAttribute('href');
+    if(href===location.hash||(href==='#/'&&!location.hash)){e.preventDefault();show();}
+  });
+  document.getElementById('skip').addEventListener('click',function(e){
+    e.preventDefault();
+    var cur=document.querySelector('[data-page]:not(.is-hidden) h1');
+    if(cur){cur.focus();}
+  });
+
+  /* header scroll */
+  function onScroll(){hdr.classList.toggle('scrolled',window.scrollY>20);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* reveal */
+  var items=[].slice.call(document.querySelectorAll('[data-r]'));
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){io.observe(el);});
+  }else{
+    items.forEach(function(el){el.classList.add('in');});
+  }
+  function checkReveal(){
+    items.forEach(function(el){
+      if(el.classList.contains('in')||!el.offsetParent){return;}
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight*.94&&r.bottom>0){el.classList.add('in');}
+    });
+  }
+
+  /* open now (restaurant time zone) */
+  function nowParts(){
+    var d=new Date(),day,h,m;
+    try{
+      var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      var o={};
+      f.formatToParts(d).forEach(function(p){o[p.type]=p.value;});
+      day={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+      h=parseInt(o.hour,10)%24;
+      m=parseInt(o.minute,10);
+      if(isNaN(day)||isNaN(h)||isNaN(m)){throw new Error('x');}
+    }catch(e){day=d.getDay();h=d.getHours();m=d.getMinutes();}
+    return {day:day,min:h*60+m};
+  }
+  function closeOf(day){return (day>=4&&day<=6)?1560:1440;}
+  function updateStatus(){
+    var t=nowParts(),open=false,until='';
+    if(t.min>=720&&t.min<closeOf(t.day)){
+      open=true;until=closeOf(t.day)===1560?'2:00 am':'midnight';
+    }else{
+      var py=(t.day+6)%7;
+      if(closeOf(py)>1440&&t.min<closeOf(py)-1440){open=true;until='2:00 am';}
+    }
+    [].forEach.call(document.querySelectorAll('[data-status]'),function(el){
+      el.hidden=false;
+      el.classList.toggle('is-open',open);
+      el.classList.toggle('is-closed',!open);
+      el.querySelector('.st-text').textContent=open?('Open now \u00B7 until '+until):'Closed now \u00B7 opens today at 12:00 pm';
+    });
+    [].forEach.call(document.querySelectorAll('table.hours tr'),function(tr){
+      var on=parseInt(tr.getAttribute('data-d'),10)===t.day;
+      tr.classList.toggle('today',on);
+      if(on){tr.setAttribute('aria-current','date');}else{tr.removeAttribute('aria-current');}
+    });
+  }
+  updateStatus();
+  setInterval(updateStatus,60000);
+
+  /* intro curtain, once per visit */
+  var seen=false;
+  try{seen=sessionStorage.getItem('sw_intro')==='1';sessionStorage.setItem('sw_intro','1');}catch(e){}
+  var cur=document.getElementById('curtain');
+  if(!seen&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    cur.classList.add('on');
+    setTimeout(function(){cur.classList.add('out');},1000);
+    setTimeout(function(){cur.classList.remove('on');cur.classList.remove('out');},1750);
+  }
+
+  show();
+})();
+</script>
+</body>
+</html>
