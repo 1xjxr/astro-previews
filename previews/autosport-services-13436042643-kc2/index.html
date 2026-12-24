@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autosport Services | Auto repair in Englewood, NJ</title>
+<meta name="description" content="Autosport Services is an auto repair shop at 311 West Forest Avenue in Englewood, NJ. Brakes, diagnostics, tires, A/C, inspections and scheduled maintenance. Call (201) 816-0911.">
+<meta name="theme-color" content="#0d0f11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0d0f11;--s900:#14171a;--s800:#1d2126;--s700:#2a2f36;--s600:#4a525c;--s400:#8a939d;--s300:#b4bcc4;--s100:#e6e9ec;--paper:#f3f4f5;--white:#fff;
+  --or:#ff5a1f;--or-d:#d9430c;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --disp:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --body:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --max:1200px;--pad:clamp(20px,4vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.65 var(--body);color:var(--s900);background:var(--paper);overflow-x:hidden}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+img,svg{max-width:100%}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--or);color:var(--black);padding:12px 18px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.dark{background:var(--black);color:var(--s100)}
+.steel{background:var(--s800);color:var(--s100)}
+.white{background:var(--white)}
+.eyebrow{font:600 14px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--or-d);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow::before{content:"";width:32px;height:3px;background:currentColor}
+.dark .eyebrow,.steel .eyebrow,.hero .eyebrow,.pagehead .eyebrow{color:var(--or)}
+h1,h2,h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.005em;font-weight:800}
+h1{font-size:clamp(56px,10vw,110px);line-height:.95;padding-bottom:.08em}
+.pagehead h1{font-size:clamp(52px,8.5vw,96px)}
+h2{font-size:clamp(40px,5.6vw,68px);line-height:1;padding-bottom:.08em}
+h3{font-size:26px;line-height:1.1;font-weight:700;padding-bottom:.04em}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.6;max-width:60ch;color:var(--s300)}
+.muted{color:var(--s600)}
+.dark .muted,.steel .muted{color:var(--s300)}
+p{max-width:65ch}
+.accent{color:var(--or)}
+.hazard{height:12px;background:repeating-linear-gradient(-45deg,var(--or) 0 14px,var(--black) 14px 28px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;font:700 18px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(6px)}
+.btn-pri{background:var(--or);color:var(--black)}
+.btn-pri:hover{background:#ff7340;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:var(--white)}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.06);transform:translateY(-2px)}
+.btn-dark{background:var(--black);color:var(--white)}
+.btn-dark:hover{background:var(--s700);transform:translateY(-2px)}
+.btn-line{border-color:var(--s900);color:var(--s900)}
+.btn-line:hover{background:var(--s900);color:var(--white);transform:translateY(-2px)}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.tlink{display:inline-flex;align-items:center;gap:10px;font:700 18px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 0;position:relative}
+.tlink::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--or);transform:scaleX(.3);transform-origin:left;transition:transform .35s var(--ease)}
+.tlink:hover::after{transform:scaleX(1)}
+.tlink svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.tlink:hover svg{transform:translateX(5px)}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:60;color:var(--white);transition:background .35s var(--ease),box-shadow .35s var(--ease)}
+.hdr.scrolled{background:rgba(13,15,17,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hdr-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mark{font:800 26px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;padding:8px 0}
+.mark i{display:inline-block;width:14px;height:26px;background:var(--or);transform:skewX(-18deg)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{position:relative;font:600 16px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:16px 14px}
+.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover::after,.nav-links a[aria-current=page]::after{transform:scaleX(1)}
+.hdr-cta{display:flex;align-items:center;gap:12px}
+.hdr .btn{min-height:46px;padding:10px 20px;font-size:17px}
+.burger{display:none;width:48px;height:48px;background:none;border:2px solid rgba(255,255,255,.3);color:inherit;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.burger span{display:block;width:22px;height:2px;background:currentColor;transition:transform .3s var(--ease),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:70;background:var(--black);color:var(--white);padding:100px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s;overflow-y:auto}
+.menu.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.menu nav a{display:block;font:800 clamp(44px,13vw,72px)/1.05 var(--disp);text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.menu nav a[aria-current=page]{color:var(--or)}
+.menu-foot{display:grid;gap:12px;margin-top:32px}
+.menu-foot .btn{justify-content:space-between}
+.hdr.menu-open{z-index:80;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* hero */
+.hero{position:relative;background:var(--black);color:var(--white);padding:148px 0 clamp(72px,9vw,112px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 40%,rgba(255,90,31,.16),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{margin-bottom:24px}
+.hero .lead{margin-bottom:36px}
+.hero-art{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.hero-art svg{width:100%;height:100%;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.spin{transform-origin:200px 200px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-tag{position:absolute;left:0;bottom:6%;background:var(--s800);border-left:4px solid var(--or);padding:12px 18px;font:700 16px/1.2 var(--disp);letter-spacing:.12em;text-transform:uppercase}
+.pagehead{position:relative;background:var(--black);color:var(--white);padding:148px 0 clamp(56px,7vw,88px);overflow:hidden}
+.pagehead::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 90% 10%,rgba(255,90,31,.14),transparent 70%)}
+.pagehead .wrap{position:relative}
+.pagehead h1{margin-bottom:20px}
+.pagehead-art{position:absolute;right:-60px;bottom:-90px;width:340px;opacity:.9}
+
+/* facts */
+.facts{background:var(--s800);color:var(--white);border-top:1px solid rgba(255,255,255,.08)}
+.facts-g{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:28px 28px 28px 0;display:flex;gap:16px;align-items:flex-start}
+.fact+.fact{padding-left:28px;border-left:1px solid rgba(255,255,255,.12)}
+.fact svg{width:26px;height:26px;flex:none;color:var(--or);margin-top:3px}
+.fact small{display:block;font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--s400);margin-bottom:8px}
+.fact a{text-decoration:none}
+.fact strong{font-weight:500;font-size:18px;line-height:1.4}
+
+/* cards */
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--white);border:1px solid var(--s100);border-top:4px solid var(--s900);padding:32px 26px 28px;display:flex;flex-direction:column;gap:14px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-top-color .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 40px -18px rgba(13,15,17,.3);border-top-color:var(--or)}
+.card .ic{width:48px;height:48px;color:var(--or-d)}
+.card p{color:var(--s600);font-size:16px;flex:1}
+.tag{display:inline-block;font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border:1px solid var(--s300);color:var(--s600);white-space:nowrap;align-self:flex-start}
+.dark .tag,.steel .tag{border-color:var(--s600);color:var(--s300)}
+
+/* convenience */
+.conv{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);margin-top:48px}
+.conv>div{background:var(--s800);padding:28px 24px;transition:background .3s}
+.conv>div:hover{background:var(--s700)}
+.conv svg{width:32px;height:32px;color:var(--or);margin-bottom:16px}
+.conv h3{font-size:24px;margin-bottom:6px}
+.conv p{font-size:16px;color:var(--s300)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:2px solid var(--s900)}
+.step{padding:32px 32px 8px 0}
+.step+.step{padding-left:32px;border-left:1px solid var(--s100)}
+.step b{display:block;font:800 72px/1 var(--disp);color:var(--or-d);margin-bottom:12px;padding-bottom:.06em}
+.step h3{margin-bottom:10px}
+.step p{color:var(--s600)}
+
+/* quote */
+.quote-g{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.check{margin:28px 0 0;display:grid;gap:12px}
+.check li{display:flex;gap:14px;align-items:flex-start;color:var(--s100)}
+.check svg{width:22px;height:22px;flex:none;color:var(--or);margin-top:3px}
+.qcard{background:var(--s800);border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--or);padding:36px 32px}
+.qcard small{font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--s400)}
+.qcard .big{display:block;font:800 clamp(38px,5vw,54px)/1.05 var(--disp);color:var(--white);text-decoration:none;margin:12px 0 20px;padding-bottom:.06em;transition:color .3s}
+.qcard .big:hover{color:var(--or)}
+.qcard .btns{margin-top:24px}
+.qcard p{color:var(--s300);font-size:16px}
+
+/* services page */
+.group{margin-bottom:72px}
+.group:last-of-type{margin-bottom:0}
+.group-h{display:flex;align-items:baseline;gap:20px;border-bottom:2px solid var(--s900);padding-bottom:12px;margin-bottom:8px;flex-wrap:wrap}
+.group-h span{font:800 28px/1 var(--disp);color:var(--or-d)}
+.group-h h2{font-size:clamp(32px,4vw,46px);padding:0}
+.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:22px 0;border-bottom:1px solid var(--s300);transition:padding .35s var(--ease),background .35s}
+.row:hover{padding-left:12px}
+.row h3{font-size:24px;margin-bottom:4px}
+.row p{font-size:16px;color:var(--s600)}
+.note{margin-top:20px;font-size:16px;color:var(--s600);padding-left:16px;border-left:3px solid var(--or)}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.big-s{font:700 clamp(30px,3.8vw,48px)/1.1 var(--disp);text-transform:uppercase;padding-bottom:.08em}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.val{background:var(--s800);border-top:4px solid var(--or);padding:32px 28px;transition:transform .4s var(--ease),background .3s}
+.val:hover{transform:translateY(-8px);background:var(--s700)}
+.val b{font:800 18px/1 var(--disp);letter-spacing:.14em;color:var(--or);display:block;margin-bottom:16px}
+.val h3{margin-bottom:10px;color:var(--white)}
+.val p{color:var(--s300);font-size:16px}
+
+/* contact */
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;box-shadow:0 30px 60px -30px rgba(13,15,17,.5)}
+.vcard{background:var(--black);color:var(--white);padding:clamp(28px,4vw,48px);border-top:4px solid var(--or)}
+.vcard dl{display:grid;gap:24px;margin:28px 0}
+.vcard dt{font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--s400);margin-bottom:8px}
+.vcard dd{font-size:18px;line-height:1.5}
+.vcard dd a{text-decoration:none;font:800 34px/1.1 var(--disp);letter-spacing:.02em}
+.vcard dd a:hover{color:var(--or)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;max-width:340px}
+.hours span:nth-child(even){text-align:right}
+.map{min-height:420px;background:var(--s700)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:grayscale(.6) contrast(1.05)}
+.follow{margin-top:28px}
+.follow small{display:block;font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--s400);margin-bottom:12px}
+.soc{display:flex;gap:12px}
+.soc a{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);color:var(--white);transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.soc a:hover{transform:translateY(-4px);background:var(--or);border-color:var(--or);color:var(--black)}
+.soc svg{width:22px;height:22px}
+
+/* cta band */
+.band{background:var(--or);color:var(--black);padding:clamp(56px,7vw,88px) 0}
+.band-in{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.band h2{font-size:clamp(36px,5vw,60px);max-width:16ch}
+.band p{max-width:46ch;margin-top:8px;font-weight:500}
+
+/* footer */
+.foot{background:var(--black);color:var(--s300);padding:72px 0 32px;font-size:16px}
+.foot-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot .mark{color:var(--white);margin-bottom:12px;padding-left:0}
+.foot h4{margin:0 0 16px;font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--s400)}
+.foot ul{display:grid;gap:4px}
+.foot a{text-decoration:none}
+.foot ul a{display:inline-block;padding:6px 0;background:linear-gradient(var(--or),var(--or)) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease),color .3s}
+.foot ul a:hover{background-size:100% 2px;color:var(--white)}
+.foot .hours{font-size:16px;max-width:280px}
+.foot-bot{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:var(--s400)}
+
+/* mobile call bar */
+.callbar{display:none}
+
+/* curtain */
+.curtain{display:none}
+.curtain.show{position:fixed;inset:0;z-index:300;background:var(--black);display:grid;place-items:center;color:var(--white);transition:transform .7s var(--ease) ,opacity .4s}
+.curtain.show span{font:800 clamp(36px,8vw,72px)/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:14px;animation:cin .6s var(--ease) both}
+.curtain.show i{width:.35em;height:.8em;background:var(--or);transform:skewX(-18deg);display:inline-block}
+.curtain.show.out{transform:translateY(-100%)}
+@keyframes cin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* routing + reveal */
+.js [data-page]:not(.is-active){display:none}
+.page-in{animation:pin .35s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.js .card.reveal.in:hover{transform:translateY(-8px)}
+
+@media(max-width:1020px){
+  .cards,.conv{grid-template-columns:repeat(2,1fr)}
+  .foot-g{grid-template-columns:1fr 1fr}
+  .quote-g,.split,.visit{grid-template-columns:1fr}
+  .quote-g{gap:40px}
+  .rows{grid-template-columns:1fr}
+  .pagehead-art{opacity:.35}
+}
+@media(max-width:900px){
+  .js .nav-links,.js .hdr .btn-call{display:none}
+  .js .burger{display:flex}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:340px;order:-1;justify-self:start;margin-bottom:8px}
+  .hero{padding-top:116px}
+  .facts-g{grid-template-columns:1fr}
+  .fact,.fact+.fact{padding:20px 0;border-left:0}
+  .fact+.fact{border-top:1px solid rgba(255,255,255,.12)}
+  .steps,.vals{grid-template-columns:1fr}
+  .step,.step+.step{padding:28px 0;border-left:0}
+  .step+.step{border-top:1px solid var(--s100)}
+  .callbar{display:grid;grid-template-columns:1.4fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--black);border-top:3px solid var(--or);padding:10px;gap:10px}
+  .callbar .btn{justify-content:center;min-height:52px;padding:12px 14px}
+  body{padding-bottom:78px}
+  .pagehead{padding-top:116px}
+}
+@media(max-width:600px){
+  .cards,.conv,.foot-g{grid-template-columns:1fr}
+  .hdr-in{min-height:68px}
+  .row{flex-direction:column;gap:10px}
+  .btns .btn{width:100%;justify-content:space-between}
+  .band-in .btn{width:100%;justify-content:space-between}
+  .hero-tag{display:none}
+  .pagehead-art{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .curtain.show{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.2 15.8 2 14.7 2 12.4 2 10.8 3.4 10.8 6v2.5H8v3.4h2.8V22H14V11.9h2.6l.4-3.4H14z" fill="currentColor"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.3" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.5 11.5L21 2M17 6l3 3M14 9l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 15V12l2.2-4.6A2 2 0 0 1 7 6h10a2 2 0 0 1 1.8 1.4L21 12v3M3 15h18M3 15v3h3v-3M18 15v3h3v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="12.5" r="1" fill="currentColor"/><circle cx="16.5" cy="12.5" r="1" fill="currentColor"/></symbol>
+</svg>
+
+<a class="skip" href="#content" id="skip">Skip to content</a>
+
+<div class="curtain" id="curtain" aria-hidden="true"><span><i></i>Autosport Services</span></div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="mark" href="#/" aria-label="Autosport Services, home"><i aria-hidden="true"></i>Autosport</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/services" data-nav="services">Services</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn btn-pri btn-call" href="tel:+12018160911">Call now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <nav aria-label="Mobile">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/services" data-nav="services">Services</a>
+    <a href="#/about" data-nav="about">About</a>
+    <a href="#/contact" data-nav="contact">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-pri" href="tel:+12018160911">Call (201) 816-0911 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=311+West+Forest+Avenue+Englewood+NJ+07631" target="_blank" rel="noopener noreferrer">Get directions <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p class="muted" style="font-size:15px">311 West Forest Avenue, Englewood, NJ 07631</p>
+  </div>
+</div>
+
+<div id="content">
+
+<!-- ============ HOME ============ -->
+<main data-page="home" class="is-active">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow reveal">Auto repair &middot; Englewood, NJ</p>
+        <h1 tabindex="-1" class="reveal" style="--d:.08s">Fixed right.<br><span class="accent">Back on the road.</span></h1>
+        <p class="lead reveal" style="--d:.16s">Brakes, diagnostics, tires, A/C and scheduled maintenance for Asian, American and European vehicles, on West Forest Avenue.</p>
+        <div class="btns reveal" style="--d:.24s">
+          <a class="btn btn-pri" href="tel:+12018160911">Call now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#/services">View services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-art reveal" style="--d:.2s" aria-hidden="true">
+        <svg viewBox="0 0 400 400" focusable="false">
+          <defs>
+            <radialGradient id="rg" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#4a525c"/><stop offset=".6" stop-color="#262b31"/><stop offset="1" stop-color="#14171a"/></radialGradient>
+          </defs>
+          <g class="spin">
+            <circle cx="200" cy="200" r="182" fill="#0d0f11" stroke="#3a4047" stroke-width="2"/>
+            <circle cx="200" cy="200" r="174" fill="url(#rg)"/>
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#0d0f11" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 21.99"/>
+            <circle cx="200" cy="200" r="124" fill="none" stroke="#0d0f11" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 19.47"/>
+            <circle cx="200" cy="200" r="100" fill="none" stroke="#3a4047" stroke-width="2"/>
+            <circle cx="200" cy="200" r="74" fill="#1d2126" stroke="#4a525c" stroke-width="2"/>
+            <g fill="#0d0f11" stroke="#4a525c" stroke-width="1.5">
+              <circle cx="200" cy="155" r="8"/><circle cx="242.8" cy="186.1" r="8"/><circle cx="226.4" cy="236.4" r="8"/><circle cx="173.6" cy="236.4" r="8"/><circle cx="157.2" cy="186.1" r="8"/>
+            </g>
+            <circle cx="200" cy="200" r="20" fill="#0d0f11" stroke="#4a525c" stroke-width="2"/>
+          </g>
+          <path d="M335.2 105.4A165 165 0 0 1 335.2 294.6" fill="none" stroke="#ff5a1f" stroke-width="46"/>
+          <path d="M335.2 105.4A165 165 0 0 1 335.2 294.6" fill="none" stroke="#0d0f11" stroke-opacity=".25" stroke-width="46" stroke-dasharray="2 14"/>
+          <circle cx="358" cy="150" r="5" fill="#0d0f11"/><circle cx="358" cy="250" r="5" fill="#0d0f11"/>
+        </svg>
+        <div class="hero-tag">311 W Forest Ave</div>
+      </div>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+
+  <section class="facts" aria-label="Shop details">
+    <div class="wrap facts-g">
+      <div class="fact"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><small>Visit the shop</small><strong>311 West Forest Avenue<br>Englewood, NJ 07631</strong></div></div>
+      <div class="fact"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><small>Opening hours</small><strong>Mon&ndash;Fri 8:00 am &ndash; 5:30 pm<br>Sat 9:00 am &ndash; 2:00 pm</strong></div></div>
+      <div class="fact"><svg aria-hidden="true"><use href="#i-phone"/></svg><div><small>Call the shop</small><strong><a href="tel:+12018160911">(201) 816-0911</a></strong></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow reveal">What we do</p>
+          <h2 class="reveal" style="--d:.08s">Repairs that<br>matter most</h2>
+        </div>
+        <a class="tlink reveal" href="#/services">All services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="6"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6"/></svg>
+          <h3>Brake service</h3>
+          <p>Complete brake service, from inspection to repair, because stopping matters most.</p>
+          <span class="tag">Ask in shop</span>
+        </article>
+        <article class="card reveal" style="--d:.08s">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M24 6s13 14 13 24a13 13 0 0 1-26 0C11 20 24 6 24 6z"/><path d="M17 31a7 7 0 0 0 7 7"/></svg>
+          <h3>Oil change &amp; maintenance</h3>
+          <p>Oil changes and manufacturer-recommended maintenance, kept on schedule.</p>
+          <span class="tag">Ask in shop</span>
+        </article>
+        <article class="card reveal" style="--d:.16s">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="8"/><path d="M24 6v10M24 32v10M6 24h10M32 24h10"/></svg>
+          <h3>Tires &amp; wheels</h3>
+          <p>Mounting, balancing and rotation, including low-profile tires.</p>
+          <span class="tag">Ask in shop</span>
+        </article>
+        <article class="card reveal" style="--d:.24s">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 25h10l4-12 8 24 5-12h11"/></svg>
+          <h3>Diagnostics</h3>
+          <p>Computer diagnostics and programming to find the cause, not just the symptom.</p>
+          <span class="tag">Ask in shop</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec steel">
+    <div class="wrap">
+      <p class="eyebrow reveal">Good to know</p>
+      <h2 class="reveal" style="--d:.08s">A one-stop shop,<br>built around your day</h2>
+      <div class="conv">
+        <div class="reveal"><svg aria-hidden="true"><use href="#i-car"/></svg><h3>All makes</h3><p>Asian, American and European vehicles.</p></div>
+        <div class="reveal" style="--d:.08s"><svg aria-hidden="true"><use href="#i-wifi"/></svg><h3>Free WiFi</h3><p>Available in the waiting area.</p></div>
+        <div class="reveal" style="--d:.16s"><svg aria-hidden="true"><use href="#i-moon"/></svg><h3>Overnight drop-off</h3><p>Leave your vehicle with us after hours. Ask how it works.</p></div>
+        <div class="reveal" style="--d:.24s"><svg aria-hidden="true"><use href="#i-key"/></svg><h3>Pick-up service</h3><p>Pick-up service is available. Ask when you call.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec white">
+    <div class="wrap">
+      <p class="eyebrow reveal">What to expect</p>
+      <h2 class="reveal" style="--d:.08s">Three simple steps</h2>
+      <div class="steps">
+        <div class="step reveal"><b>01</b><h3>Tell us what's up</h3><p>Call or stop by. Describe the symptoms, warning lights or maintenance you need.</p></div>
+        <div class="step reveal" style="--d:.1s"><b>02</b><h3>We inspect &amp; explain</h3><p>Your vehicle gets a proper look, and the findings are explained in plain language along with a quote.</p></div>
+        <div class="step reveal" style="--d:.2s"><b>03</b><h3>You decide, we fix</h3><p>Approve the work you want. Then the repair is done and your vehicle is ready to go.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="quote">
+    <div class="wrap quote-g">
+      <div>
+        <p class="eyebrow reveal">Request a quote</p>
+        <h2 class="reveal" style="--d:.08s">Tell us about<br>your vehicle</h2>
+        <p class="lead reveal" style="--d:.16s;margin-top:20px">Call or stop by and we'll talk through what it needs. A few details help us quote faster.</p>
+        <ul class="check reveal" style="--d:.24s">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Make, model and year</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>What you see, hear or feel</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Any warning lights on the dash</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mileage, if you know it</li>
+        </ul>
+      </div>
+      <aside class="qcard reveal" style="--d:.15s">
+        <small>Call the shop</small>
+        <a class="big" href="tel:+12018160911">(201) 816-0911</a>
+        <p>Mon&ndash;Fri 8:00 am &ndash; 5:30 pm<br>Sat 9:00 am &ndash; 2:00 pm</p>
+        <div class="btns">
+          <a class="btn btn-pri" href="tel:+12018160911">Call now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#/contact">Hours &amp; directions <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- ============ SERVICES ============ -->
+<main data-page="services">
+  <section class="pagehead">
+    <svg class="pagehead-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="#2a2f36" stroke-width="3"><circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="140" stroke-dasharray="3 14"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="30"/></g><path d="M335 105A165 165 0 0 1 335 295" fill="none" stroke="#ff5a1f" stroke-width="30" opacity=".8"/></svg>
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1 tabindex="-1">Everything under<br>one roof</h1>
+      <p class="lead">From routine maintenance to engine and transmission work, one shop for the whole vehicle. Pricing depends on the vehicle and the job, so ask in shop.</p>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="group">
+        <div class="group-h reveal"><span>01</span><h2>Maintenance &amp; inspections</h2></div>
+        <ul class="rows">
+          <li class="row reveal"><div><h3>Oil change services</h3><p>Fresh oil and filter to keep the engine running smoothly.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Scheduled maintenance</h3><p>Manufacturer-recommended services, including 20/30/40/60/80/90k intervals.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Preventative maintenance</h3><p>Catch wear early, before it turns into a breakdown.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Tune-up</h3><p>Help your engine run smoothly and efficiently again.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Safety inspection</h3><p>A check of the systems that keep you safe on the road.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Comprehensive inspection</h3><p>A thorough look over the vehicle, top to bottom.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Pre-purchase inspection</h3><p>Know the condition of a used vehicle before you buy it.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Track tech inspection</h3><p>Checks to get your vehicle ready for track use.</p></div><span class="tag">Ask in shop</span></li>
+        </ul>
+        <p class="note reveal">Fluids are checked and topped off, and tire pressure is checked, with any service.</p>
+      </div>
+
+      <div class="group">
+        <div class="group-h reveal"><span>02</span><h2>Brakes, steering &amp; tires</h2></div>
+        <ul class="rows">
+          <li class="row reveal"><div><h3>Complete brake service</h3><p>Inspection and repair of the whole braking system.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Shocks &amp; struts</h3><p>Restore ride comfort, control and stability.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Steering &amp; suspension repair</h3><p>Diagnosis and repair for a vehicle that tracks straight and rides well.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Front end service</h3><p>Repairs to the parts that connect your wheels to the road.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Tire &amp; wheel service</h3><p>Mounting and balancing, including low-profile tires.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Wheel balance &amp; rotation</h3><p>Even tire wear and a smoother ride.</p></div><span class="tag">Ask in shop</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group-h reveal"><span>03</span><h2>Engine, drivetrain &amp; electrical</h2></div>
+        <ul class="rows">
+          <li class="row reveal"><div><h3>Computer diagnostics</h3><p>Diagnostics and programming to find the real cause.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Engine repair &amp; replacement</h3><p>From targeted repairs to full engine replacement.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Timing belts &amp; chains</h3><p>Replacement and service to protect the engine.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Transmission service</h3><p>Routine service to keep shifting smooth.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Transmission &amp; clutch repair</h3><p>Diagnosis and repair when shifting or engagement feels off.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Differential repair</h3><p>Repair and replacement of differential components.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Driveline service</h3><p>Service for the parts that carry power to the wheels.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Cooling system</h3><p>Water pump, radiator and cooling repairs to prevent overheating.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Electrical service &amp; wiring</h3><p>Tracing and fixing electrical faults.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Batteries, starters, alternators</h3><p>Testing and replacement when starting or charging fails.</p></div><span class="tag">Ask in shop</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group-h reveal"><span>04</span><h2>Climate, exhaust &amp; glass</h2></div>
+        <ul class="rows">
+          <li class="row reveal"><div><h3>Air conditioning &amp; heater</h3><p>Repair and service, including R134A and R1234YF systems.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Mufflers &amp; exhaust</h3><p>Repair and replacement of exhaust system parts.</p></div><span class="tag">Ask in shop</span></li>
+          <li class="row reveal"><div><h3>Window repair &amp; replacement</h3><p>Get your windows working and sealed again.</p></div><span class="tag">Ask in shop</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-in">
+      <div><h2>Not sure what it needs?</h2><p>Describe what you're noticing and we'll point you in the right direction.</p></div>
+      <a class="btn btn-dark" href="tel:+12018160911">Call (201) 816-0911 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ ABOUT ============ -->
+<main data-page="about">
+  <section class="pagehead">
+    <svg class="pagehead-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="#2a2f36" stroke-width="3"><path d="M40 300A180 180 0 0 1 360 300"/><path d="M80 300A140 140 0 0 1 320 300" stroke-dasharray="3 12"/></g><path d="M200 300L290 190" stroke="#ff5a1f" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="300" r="16" fill="#ff5a1f"/></svg>
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1 tabindex="-1">The shop on<br>West Forest</h1>
+      <p class="lead">A neighborhood auto repair shop in Englewood, New Jersey.</p>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+
+  <section class="sec">
+    <div class="wrap split">
+      <h2 class="big-s reveal" style="font-size:clamp(34px,4.4vw,56px)">Autosport Services is an auto repair shop at 311 West Forest Avenue.</h2>
+      <div class="reveal" style="--d:.1s">
+        <p style="margin-bottom:20px">We repair and maintain Asian, American and European vehicles, from oil changes and inspections to brakes, diagnostics, engine and transmission work.</p>
+        <p style="margin-bottom:28px" class="muted">It's a one-stop shop for keeping a vehicle safe and reliable, with a waiting area, free WiFi, overnight drop-off and pick-up service to fit around your schedule.</p>
+        <a class="tlink" href="#/services">Browse services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <p class="eyebrow reveal">Our approach</p>
+      <h2 class="reveal" style="--d:.08s">What a good repair<br>shop looks like</h2>
+      <div class="vals">
+        <div class="val reveal"><b>01</b><h3>Clear communication</h3><p>Plain-language explanations and a quote you understand before you decide.</p></div>
+        <div class="val reveal" style="--d:.1s"><b>02</b><h3>Careful work</h3><p>Good repairs start with a proper inspection and the right diagnosis.</p></div>
+        <div class="val reveal" style="--d:.2s"><b>03</b><h3>Respect for your time</h3><p>Straightforward scheduling, with options like overnight drop-off and pick-up service.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-in">
+      <div><h2>Come see the shop</h2><p>Stop by during opening hours or call to talk about your vehicle.</p></div>
+      <a class="btn btn-dark" href="tel:+12018160911">Call now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<main data-page="contact">
+  <section class="pagehead">
+    <svg class="pagehead-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="#2a2f36" stroke-width="3"><circle cx="200" cy="200" r="170"/><circle cx="200" cy="200" r="110" stroke-dasharray="3 12"/></g><path d="M200 60v280M60 200h280" stroke="#ff5a1f" stroke-width="3" opacity=".7"/></svg>
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 tabindex="-1">Visit or call<br>the shop</h1>
+      <p class="lead">Call for a quote, or stop by during opening hours.</p>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="visit reveal">
+        <div class="vcard">
+          <p class="eyebrow">Visit card</p>
+          <h2 style="font-size:clamp(34px,4vw,48px);color:var(--white)">Autosport Services</h2>
+          <dl>
+            <div><dt>Address</dt><dd>311 West Forest Avenue<br>Englewood, NJ 07631</dd></div>
+            <div><dt>Opening hours</dt><dd><div class="hours"><span>Mon&ndash;Fri</span><span>8:00 am &ndash; 5:30 pm</span><span>Saturday</span><span>9:00 am &ndash; 2:00 pm</span><span>Sunday</span><span>Closed</span></div></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+12018160911">(201) 816-0911</a></dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn btn-pri" href="tel:+12018160911">Call now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=311+West+Forest+Avenue+Englewood+NJ+07631" target="_blank" rel="noopener noreferrer">Get directions <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="follow">
+            <small>Follow us</small>
+            <div class="soc">
+              <a href="https://www.facebook.com/AutosportServices" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+              <a href="https://www.instagram.com/autosportservices" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="Map showing Autosport Services at 311 West Forest Avenue, Englewood, NJ" src="https://maps.google.com/maps?q=311%20West%20Forest%20Avenue%2C%20Englewood%2C%20NJ%2007631&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" style="padding-top:clamp(64px,8vw,96px);padding-bottom:clamp(64px,8vw,96px)">
+    <div class="wrap quote-g">
+      <div>
+        <p class="eyebrow reveal">Request a quote</p>
+        <h2 class="reveal" style="--d:.08s">Have this ready<br>when you call</h2>
+        <ul class="check reveal" style="--d:.16s">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Make, model and year</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>What you see, hear or feel</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Any warning lights on the dash</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mileage, if you know it</li>
+        </ul>
+      </div>
+      <aside class="qcard reveal" style="--d:.15s">
+        <small>Call the shop</small>
+        <a class="big" href="tel:+12018160911">(201) 816-0911</a>
+        <p>Overnight drop-off and pick-up service are available. Ask when you call.</p>
+        <div class="btns"><a class="btn btn-pri" href="tel:+12018160911">Call now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <a class="mark" href="#/"><i aria-hidden="true"></i>Autosport</a>
+        <p style="margin-bottom:6px;color:var(--white)">Autosport Services</p>
+        <p>311 West Forest Avenue<br>Englewood, NJ 07631</p>
+        <p style="margin-top:10px"><a href="tel:+12018160911" style="color:var(--white)">(201) 816-0911</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/services">Services</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <div class="hours"><span>Mon&ndash;Fri</span><span>8:00 am &ndash; 5:30 pm</span><span>Saturday</span><span>9:00 am &ndash; 2:00 pm</span><span>Sunday</span><span>Closed</span></div>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="soc">
+          <a href="https://www.facebook.com/AutosportServices" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/autosportservices" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-bot">This is a free preview website made for Autosport Services.</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-pri" href="tel:+12018160911">Call now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=311+West+Forest+Avenue+Englewood+NJ+07631" target="_blank" rel="noopener noreferrer">Directions</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var NAME='Autosport Services';
+  var titles={home:NAME+' | Auto repair in Englewood, NJ',services:'Services | '+NAME,about:'About | '+NAME,contact:'Contact | '+NAME};
+  var pages=[].slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
+  var hdr=document.getElementById('hdr');
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('menu');
+  var lastFocus=null;
+
+  function setMenu(open){
+    menu.classList.toggle('open',open);
+    hdr.classList.toggle('menu-open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    document.body.style.overflow=open?'hidden':'';
+    if(open){
+      lastFocus=document.activeElement;
+      var f=menu.querySelector('a');
+      if(f){setTimeout(function(){f.focus();},60);}
+    }else if(lastFocus&&lastFocus===burger){burger.focus();}
+  }
+  burger.addEventListener('click',function(){
+    var open=!menu.classList.contains('open');
+    if(open){lastFocus=burger;}
+    setMenu(open);
+  });
+  document.addEventListener('keydown',function(e){
+    if(!menu.classList.contains('open'))return;
+    if(e.key==='Escape'){setMenu(false);burger.focus();return;}
+    if(e.key==='Tab'){
+      var items=[].slice.call(menu.querySelectorAll('a')).concat([burger]);
+      var first=items[0],last=items[items.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+
+  function route(){
+    var raw=(location.hash||'').replace(/^#\/?/,'').split('?')[0].replace(/\/+$/,'');
+    var key=raw===''?'home':raw;
+    if(!titles[key]){key='home';}
+    var active=null;
+    pages.forEach(function(p){
+      var on=p.getAttribute('data-page')===key;
+      p.classList.toggle('is-active',on);
+      if(on){active=p;}
+    });
+    navLinks.forEach(function(a){
+      if(a.getAttribute('data-nav')===key){a.setAttribute('aria-current','page');}
+      else{a.removeAttribute('aria-current');}
+    });
+    document.title=titles[key];
+    if(menu.classList.contains('open')){setMenu(false);}
+    window.scrollTo(0,0);
+    if(active){
+      active.classList.remove('page-in');
+      void active.offsetWidth;
+      active.classList.add('page-in');
+      var h=active.querySelector('h1');
+      if(h){try{h.focus({preventScroll:true});}catch(err){h.focus();}}
+      watchReveal(active);
+    }
+  }
+
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  }
+  function watchReveal(scope){
+    var els=(scope||document).querySelectorAll('.reveal:not(.in)');
+    for(var i=0;i<els.length;i++){
+      if(io){io.observe(els[i]);}else{els[i].classList.add('in');}
+    }
+  }
+
+  window.addEventListener('hashchange',route);
+  route();
+
+  document.getElementById('skip').addEventListener('click',function(e){
+    e.preventDefault();
+    var a=document.querySelector('[data-page].is-active');
+    var h=a&&a.querySelector('h1');
+    if(h){h.focus();}
+  });
+
+  function onScroll(){hdr.classList.toggle('scrolled',window.scrollY>24);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  var curtain=document.getElementById('curtain');
+  var seen=false;
+  try{seen=sessionStorage.getItem('as_intro')==='1';}catch(e){}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!seen&&!reduce){
+    curtain.classList.add('show');
+    setTimeout(function(){curtain.classList.add('out');},1000);
+    setTimeout(function(){curtain.classList.remove('show','out');},1700);
+    try{sessionStorage.setItem('as_intro','1');}catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
