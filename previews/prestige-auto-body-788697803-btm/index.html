@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestige Auto Body | Auto body repair in Fort Lee, NJ</title>
+<meta name="description" content="Prestige Auto Body in Fort Lee, NJ: collision and body repair for European, domestic and classic cars. Call 201-944-0101 or stop by on Route 4 East.">
+<meta name="theme-color" content="#0e0f11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0f11;--steel:#181b1f;--steel2:#252a30;--line:#363c44;--mid:#9aa2ab;
+  --paper:#f1f2f3;--white:#fff;--accent:#ff5a1f;--accent2:#ff7a47;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--ink);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--accent);color:var(--ink);padding:12px 20px;font-weight:600;transition:top .25s var(--ease)}
+.skip:focus{top:16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:300;background:var(--ink);align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:opacity .5s var(--ease),visibility .5s}
+.js .curtain.show{display:flex}
+.curtain.done{opacity:0;visibility:hidden}
+.curtain b{font-family:var(--display);font-weight:800;font-size:clamp(40px,9vw,84px);letter-spacing:.06em;text-transform:uppercase;line-height:1.1;padding-bottom:.08em;animation:rise .7s var(--ease) both}
+.curtain i{display:block;height:3px;width:120px;background:var(--accent);transform-origin:left;animation:grow .9s var(--ease) both}
+.curtain small{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;color:var(--white);transition:background .35s var(--ease),box-shadow .35s var(--ease)}
+.hdr.scrolled{background:rgba(14,15,17,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.mark{display:flex;flex-direction:column;line-height:1;font-family:var(--display);text-transform:uppercase}
+.mark b{font-weight:800;font-size:30px;letter-spacing:.07em}
+.mark span{font-weight:600;font-size:13px;letter-spacing:.42em;color:var(--accent);margin-top:3px}
+.nav{display:flex;gap:36px}
+.nav a,.link{position:relative;font-weight:500;font-size:16px;letter-spacing:.02em;padding:8px 0}
+.nav a::after,.link::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a:hover::after,.nav a[aria-current=page]::after,.link:hover::after{transform:scaleX(1)}
+.hdr-cta{display:flex;align-items:center;gap:16px}
+.burger{display:none;width:48px;height:48px;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.burger span{display:block;width:26px;height:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:95;background:var(--ink);color:var(--white);display:flex;flex-direction:column;justify-content:center;padding:100px 32px 120px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
+.panel.open{visibility:visible;opacity:1;transform:none}
+.panel a.pl{display:block;font-family:var(--display);font-weight:700;font-size:clamp(44px,13vw,72px);text-transform:uppercase;line-height:1.15;padding:4px 0;border-bottom:1px solid var(--line)}
+.panel a.pl[aria-current=page]{color:var(--accent)}
+.panel p{margin-top:28px;color:var(--mid);font-size:15px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 28px;font-weight:600;font-size:16px;letter-spacing:.03em;text-transform:uppercase;background:var(--accent);color:var(--ink);border:2px solid var(--accent);transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease),border-color .3s}
+.btn svg{width:20px;height:20px;transition:transform .35s var(--ease)}
+.btn:hover{background:var(--white);border-color:var(--white)}
+.btn:hover svg{transform:translateX(6px)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
+.btn.dark{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn.dark:hover{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.btn.sm{min-height:44px;padding:10px 20px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+
+/* pages */
+.is-hidden{display:none!important}
+main{display:block}
+main.enter{animation:pageIn .35s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal{opacity:0;transform:translateY(26px)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* type */
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:1;font-weight:800;letter-spacing:.01em}
+h1{font-size:clamp(56px,9vw,110px);padding-bottom:.12em}
+h1 em{font-style:normal;color:var(--accent);display:block}
+h2{font-size:clamp(40px,6vw,68px);padding-bottom:.1em}
+h3{font-size:28px;font-weight:700;padding-bottom:.08em}
+h1:focus{outline:none}
+.eyebrow{display:flex;align-items:center;gap:14px;font-weight:600;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.eyebrow::before{content:"";width:36px;height:2px;background:var(--accent)}
+.lead{font-size:clamp(18px,2vw,21px);max-width:60ch;color:inherit}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.light{background:var(--paper);color:var(--ink)}
+.dark{background:var(--steel);color:var(--white)}
+.black{background:var(--ink);color:var(--white)}
+.muted{color:var(--mid)}
+.light .muted{color:#555d66}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head p{max-width:52ch}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:var(--white);padding:150px 0 0;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px}
+.hero::before{content:"";position:absolute;right:-10%;top:-20%;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(255,90,31,.22),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr;gap:40px;align-items:center;padding-bottom:72px}
+.hero .lead{margin:28px 0 36px;color:#d3d8dd}
+.art{width:100%;max-width:680px;justify-self:center}
+.art .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s var(--ease) .3s forwards}
+.art .draw2{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--ease) 1.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.art .spin{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.strip{background:var(--steel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.strip .wrap{display:grid;grid-template-columns:1fr;gap:0}
+.fact{padding:24px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact small{display:block;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:4px}
+.fact span,.fact a{font-size:18px;font-weight:500}
+.fact a:hover{color:var(--accent)}
+
+/* cards */
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:1fr}
+.g3{grid-template-columns:1fr}
+.card{position:relative;background:var(--white);border:1px solid #d8dce0;padding:32px 28px 28px;display:flex;flex-direction:column;gap:14px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
+.card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:4px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 48px -24px rgba(14,15,17,.35);border-color:var(--ink)}
+.card:hover::before{transform:scaleX(1)}
+.num{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.14em;color:var(--accent)}
+.card p{color:#4b535c;font-size:16px}
+.tag{align-self:flex-start;margin-top:auto;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1px solid currentColor;padding:4px 12px;color:#4b535c}
+.dark .card,.black .card{background:var(--steel2);border-color:var(--line)}
+.dark .card p{color:#c1c7cd}
+.ico{width:48px;height:48px;color:var(--accent)}
+
+/* steps */
+.steps{counter-reset:s}
+.step{position:relative;padding:32px 0 0;border-top:2px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-weight:800;font-size:72px;line-height:1;color:var(--accent);display:block;padding-bottom:12px}
+.step h3{margin-bottom:10px}
+.step p{color:#c1c7cd;max-width:40ch}
+.light .step{border-color:#c9ced3}
+.light .step p{color:#4b535c}
+
+/* perks */
+.perks{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+.perks li{display:flex;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.03em;transition:padding-left .4s var(--ease),color .3s}
+.perks li::before{content:"";width:12px;height:12px;background:var(--accent);flex:none;transform:rotate(45deg)}
+.perks li:hover{padding-left:12px;color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr;gap:48px;align-items:start}
+
+/* quote */
+.quote{position:relative;background:var(--accent);color:var(--ink);overflow:hidden}
+.quote::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(14,15,17,.07) 0 2px,transparent 2px 22px);pointer-events:none}
+.quote .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+.quote h2{font-size:clamp(44px,7vw,84px)}
+.ready{background:var(--ink);color:var(--white);padding:32px 28px}
+.ready h3{font-size:24px;margin-bottom:16px;color:var(--accent)}
+.ready li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.ready li:last-child{border-bottom:0}
+.ready li::before{content:"";width:8px;height:8px;margin-top:9px;background:var(--accent);flex:none}
+
+/* page head */
+.phead{background:var(--ink);color:var(--white);padding:170px 0 80px;position:relative;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px}
+.phead::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:120px;background:var(--accent)}
+.phead .lead{margin-top:24px;color:#d3d8dd}
+
+/* service rows */
+.group{display:grid;grid-template-columns:1fr;gap:24px;padding:48px 0;border-top:1px solid #c9ced3}
+.group:first-of-type{border-top:0;padding-top:0}
+.group h2{font-size:clamp(36px,4.5vw,52px)}
+.group .k{font-size:15px;color:#555d66;margin-top:8px;max-width:30ch}
+.rows li{display:grid;grid-template-columns:1fr;gap:8px;padding:22px 0;border-bottom:1px solid #d3d7db;transition:padding-left .4s var(--ease),background .3s}
+.rows li:first-child{padding-top:0}
+.rows li:hover{padding-left:14px}
+.rows h3{font-size:26px}
+.rows p{color:#4b535c;font-size:16px;max-width:52ch}
+.rows .tag{margin:4px 0 0}
+
+/* about */
+.statement{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:.01em;padding-bottom:.1em}
+.statement em{font-style:normal;color:var(--accent)}
+
+/* contact */
+.visit{background:var(--steel);color:var(--white);padding:36px 28px;border-top:4px solid var(--accent)}
+.visit dl{display:grid;gap:22px;margin:24px 0 32px}
+.visit dt{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:2px}
+.visit dd{font-size:19px}
+.visit dd a:hover{color:var(--accent)}
+.map{width:100%;height:100%;min-height:360px;border:0;filter:grayscale(1) contrast(1.05);background:var(--steel2)}
+.mapbox{border:1px solid var(--line);min-height:360px}
+
+/* footer */
+.ftr{background:var(--ink);color:var(--white);padding:72px 0 32px;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:1fr;gap:40px;padding-bottom:48px}
+.ftr h4{font-family:var(--display);text-transform:uppercase;letter-spacing:.2em;font-size:14px;color:var(--accent);margin-bottom:14px;font-weight:700}
+.ftr li,.ftr p{color:#c1c7cd;font-size:16px;padding:3px 0}
+.ftr a:hover{color:var(--accent)}
+.fine{border-top:1px solid var(--line);padding-top:24px;font-size:14px;color:var(--mid)}
+
+/* mobile call bar */
+.callbar{display:none}
+@media (min-width:640px){
+  .g4,.g3{grid-template-columns:repeat(2,1fr)}
+  .strip .wrap{grid-template-columns:repeat(3,1fr)}
+  .fact{border-bottom:0;border-right:1px solid var(--line);padding:28px 28px 28px 0}
+  .fact+.fact{padding-left:28px}
+  .fact:last-child{border-right:0}
+  .perks{grid-template-columns:repeat(2,1fr);column-gap:48px}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:980px){
+  .hero .wrap{grid-template-columns:1.05fr 1fr;min-height:640px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .steps.g3{gap:48px}
+  .two{grid-template-columns:5fr 7fr;gap:72px}
+  .two.even{grid-template-columns:1fr 1fr}
+  .quote .wrap{grid-template-columns:7fr 5fr;gap:64px}
+  .group{grid-template-columns:4fr 8fr;gap:48px}
+  .rows li{grid-template-columns:1fr auto;align-items:start;column-gap:32px}
+  .rows li p{grid-column:1}
+  .rows li .tag{grid-column:2;grid-row:1}
+  .fgrid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+}
+@media (max-width:859px){
+  .nav,.hdr-cta .btn{display:none}
+  .burger{display:flex}
+  .hdr .wrap{height:72px}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:98;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(14,15,17,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .callbar .btn{width:100%;justify-content:center;min-height:56px;font-size:18px}
+  body{padding-bottom:78px}
+  .hero{padding-top:120px}
+  .phead{padding-top:132px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .art .draw,.art .draw2{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content" id="skip">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><b>Prestige Auto Body</b><i></i><small>Fort Lee, NJ</small></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#/" aria-label="Prestige Auto Body, home"><b>Prestige</b><span>Auto Body</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/services" data-nav="services">Services</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn sm" href="tel:+12019440101">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="panel" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Menu">
+  <a class="pl" href="#/" data-nav="home">Home</a>
+  <a class="pl" href="#/services" data-nav="services">Services</a>
+  <a class="pl" href="#/about" data-nav="about">About</a>
+  <a class="pl" href="#/contact" data-nav="contact">Contact</a>
+  <p>2207 State Route 4 East, Fort Lee, NJ 07024<br>201-944-0101</p>
+</div>
+
+<div class="callbar"><a class="btn" href="tel:+12019440101">Call now: 201-944-0101</a></div>
+
+<div id="content">
+
+<!-- HOME -->
+<main data-page="home" id="page-home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Auto body repair &middot; Fort Lee, NJ</div>
+        <h1 tabindex="-1">Made straight.<em>Finished clean.</em></h1>
+        <p class="lead">European car specialists on Route 4 East. We also repair domestic and classic vehicles, from structure to final paint.</p>
+        <div class="btns">
+          <a class="btn" href="tel:+12019440101">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
+          <a class="btn ghost" href="#/services">See services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <svg class="art" viewBox="0 0 640 320" fill="none" aria-hidden="true">
+        <g stroke="#ff5a1f" stroke-width="1.5" stroke-dasharray="6 8" opacity=".8">
+          <line x1="10" y1="150" x2="630" y2="150"/>
+          <line x1="320" y1="30" x2="320" y2="290"/>
+        </g>
+        <g stroke="#ff5a1f" stroke-width="2">
+          <path d="M60 282V268M584 282V268M60 275H584"/>
+          <path d="M20 40h30M20 40v30M620 40h-30M620 40v30"/>
+        </g>
+        <path class="draw" pathLength="1" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M60 220 L60 190 Q60 172 80 168 L150 156 L210 104 Q222 92 240 92 L400 92 Q420 92 434 104 L486 154 L560 164 Q584 168 584 192 L584 220 L520 220 A44 44 0 0 0 432 220 L212 220 A44 44 0 0 0 124 220 Z"/>
+        <path class="draw2" pathLength="1" stroke="#9aa2ab" stroke-width="2" stroke-linejoin="round" d="M170 152 L222 106 Q228 100 240 100 L300 100 L300 152 Z M312 100 L400 100 Q410 100 416 106 L458 152 L312 152 Z"/>
+        <path class="draw2" pathLength="1" stroke="#9aa2ab" stroke-width="2" d="M60 190 L584 190 M306 100 L306 190"/>
+        <g stroke="#fff" stroke-width="3"><circle cx="168" cy="220" r="34" fill="#0e0f11"/><circle cx="476" cy="220" r="34" fill="#0e0f11"/></g>
+        <g stroke="#ff5a1f" stroke-width="3">
+          <g class="spin"><circle cx="168" cy="220" r="16" stroke-dasharray="10 8"/></g>
+          <g class="spin"><circle cx="476" cy="220" r="16" stroke-dasharray="10 8"/></g>
+        </g>
+        <circle cx="320" cy="150" r="7" fill="#ff5a1f"/>
+      </svg>
+    </div>
+    <div class="strip">
+      <div class="wrap">
+        <div class="fact"><small>Visit</small><span>2207 State Route 4 East<br>Fort Lee, NJ 07024</span></div>
+        <div class="fact"><small>Hours</small><span>Mon to Fri 8:00 am &ndash; 5:30 pm<br>Sat 8:00 am &ndash; 12:00 pm</span></div>
+        <div class="fact"><small>Call</small><a href="tel:+12019440101">201-944-0101</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">What we repair</div><h2>Structure to<br>surface</h2></div>
+        <p class="muted">Body, frame, paint and finish under one roof. A few of the repairs we handle most.</p>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 34h40M8 34l4-12h24l4 12M14 22l4-8h12l4 8"/><circle cx="14" cy="38" r="3"/><circle cx="34" cy="38" r="3"/></svg><span class="num">01</span><h3>Frame &amp; chassis repair</h3><p>Straightening that brings the structure back to where it belongs.</p><span class="tag">Ask in shop</span></article>
+        <article class="card reveal"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 14h36v20H6zM6 24h36M24 14v20"/></svg><span class="num">02</span><h3>Unibody repair</h3><p>Careful measuring and correction of modern unibody construction.</p><span class="tag">Ask in shop</span></article>
+        <article class="card reveal"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 38V22l14-14 14 14v16zM18 38V28h12v10"/></svg><span class="num">03</span><h3>Painting &amp; color matching</h3><p>Full paint and spot paint, blended to match the rest of the car.</p><span class="tag">Ask in shop</span></article>
+        <article class="card reveal"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 32c6-14 26-14 32 0M14 32c4-8 16-8 20 0M20 32c2-3 6-3 8 0"/></svg><span class="num">04</span><h3>Paintless dent repair</h3><p>Smoothing out dents without repainting, where the panel allows.</p><span class="tag">Ask in shop</span></article>
+      </div>
+      <div class="reveal" style="margin-top:48px"><a class="btn dark" href="#/services">All services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="sec black">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow">What to expect</div><h2>Three steps,<br>no guesswork</h2></div></div>
+      <div class="grid g3 steps">
+        <div class="step reveal"><h3>Call or stop by</h3><p>Tell us about the car and the damage. Photos help if you are calling ahead.</p></div>
+        <div class="step reveal"><h3>Get a clear estimate</h3><p>We look at the damage and explain what the repair involves, in plain language.</p></div>
+        <div class="step reveal"><h3>Repair and return</h3><p>The work is done, the finish is checked, and your car comes back to you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap two">
+      <div class="reveal"><div class="eyebrow">Customer accommodations</div><h2>Built around<br>your day</h2><p class="lead muted" style="margin-top:20px">Getting a car repaired should not take over your week.</p></div>
+      <ul class="perks reveal">
+        <li>24 hour emergency towing</li>
+        <li>Early bird drop off</li>
+        <li>Pick up &amp; delivery</li>
+        <li>Rental available</li>
+        <li>Customer Wi-Fi &amp; TV lounge</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="quote" aria-labelledby="q-home">
+    <div class="sec" style="padding:clamp(72px,9vw,112px) 0">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="eyebrow" style="color:var(--ink)">Request a quote</div>
+          <h2 id="q-home">Tell us what<br>happened.</h2>
+          <p class="lead" style="margin:20px 0 32px">Call or stop by and we will take a look. A few details make the first conversation faster.</p>
+          <div class="btns"><a class="btn dark" href="tel:+12019440101">Call 201-944-0101 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a><a class="btn ghost" href="#/contact">Hours &amp; directions</a></div>
+        </div>
+        <div class="ready reveal"><h3>Have ready</h3><ul><li>Year, make and model of the car</li><li>Where the damage is and how it happened</li><li>A few photos of the damage, if you have them</li><li>Insurance details, if this is a claim</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main data-page="services" id="page-services">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Services</div>
+      <h1 tabindex="-1">Full-service<br>body shop</h1>
+      <p class="lead">European car specialists, and we also repair domestic and classic vehicles. Ask in shop for pricing on any repair.</p>
+    </div>
+  </section>
+  <section class="sec light">
+    <div class="wrap">
+      <div class="group reveal">
+        <div><h2>Structure</h2><p class="k">The foundation of a proper repair.</p></div>
+        <ul class="rows">
+          <li><h3>Frame straightening &amp; chassis repair</h3><p>Measured pulls to return the frame and chassis to specification after a hard hit.</p><span class="tag">Ask in shop</span></li>
+          <li><h3>Unibody repair</h3><p>Correction of unibody damage so panels, doors and glass line up as they should.</p><span class="tag">Ask in shop</span></li>
+          <li><h3>Alignments</h3><p>Wheel alignment to get the car tracking straight again after structural or suspension work.</p><span class="tag">Ask in shop</span></li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <div><h2>Paint &amp; finish</h2><p class="k">Color, gloss and detail.</p></div>
+        <ul class="rows">
+          <li><h3>Full painting &amp; color matching</h3><p>Complete refinishing with color matched to your vehicle.</p><span class="tag">Ask in shop</span></li>
+          <li><h3>Spot painting</h3><p>Targeted paint repair for a single panel or area, blended to the surrounding finish.</p><span class="tag">Ask in shop</span></li>
+          <li><h3>Pin striping</h3><p>Fine hand-finished lines for classic and custom looks.</p><span class="tag">Ask in shop</span></li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <div><h2>Dents &amp; glass</h2><p class="k">Everyday damage, handled.</p></div>
+        <ul class="rows">
+          <li><h3>Paintless dent repair</h3><p>Dents worked out from behind the panel, keeping the original paint where possible.</p><span class="tag">Ask in shop</span></li>
+          <li><h3>Dents &amp; scratches</h3><p>Parking-lot dings, door marks and surface scratches repaired and refinished.</p><span class="tag">Ask in shop</span></li>
+          <li><h3>Windshield repairs</h3><p>Repair for windshield damage. Ask us what suits your car.</p><span class="tag">Ask in shop</span></li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <div><h2>Aluminum &amp; wheels</h2><p class="k">Specialist materials, specialist care.</p></div>
+        <ul class="rows">
+          <li><h3>Aluminum repair</h3><p>Repair of aluminum body panels and structures, which call for different methods than steel.</p><span class="tag">Ask in shop</span></li>
+          <li><h3>Aluminum wheel repair</h3><p>Curb rash and surface damage on alloy wheels, restored.</p><span class="tag">Ask in shop</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec dark">
+    <div class="wrap two">
+      <div class="reveal"><div class="eyebrow">Customer accommodations</div><h2>Less hassle</h2></div>
+      <ul class="perks reveal">
+        <li>24 hour emergency towing</li>
+        <li>Early bird drop off</li>
+        <li>Pick up &amp; delivery</li>
+        <li>Rental available</li>
+        <li>Customer Wi-Fi &amp; TV lounge</li>
+      </ul>
+    </div>
+  </section>
+  <section class="quote" aria-labelledby="q-serv">
+    <div style="padding:clamp(64px,8vw,96px) 0">
+      <div class="wrap">
+        <div class="reveal"><div class="eyebrow" style="color:var(--ink)">Request a quote</div><h2 id="q-serv">Not sure what<br>you need?</h2><p class="lead" style="margin:20px 0 32px">Describe the damage and we will point you in the right direction.</p><a class="btn dark" href="tel:+12019440101">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a></div>
+        <div class="ready reveal"><h3>Have ready</h3><ul><li>Year, make and model</li><li>Photos of the damage, if you have them</li><li>Insurance details, if this is a claim</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main data-page="about" id="page-about">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h1 tabindex="-1">Body work,<br>taken seriously</h1>
+      <p class="lead">Prestige Auto Body is an auto body shop at 2207 State Route 4 East in Fort Lee, New Jersey.</p>
+    </div>
+  </section>
+  <section class="sec light">
+    <div class="wrap two even">
+      <p class="statement reveal">European cars are our <em>specialty.</em> Domestic and classic vehicles are welcome too.</p>
+      <div class="reveal">
+        <p class="lead">We repair collision damage, restore finishes and straighten structure. Prestige is family owned and operated, and we aim to treat every car, and every customer, with care.</p>
+        <p class="lead" style="margin-top:20px">From frame and unibody work to paint, dents and aluminum, the goal is the same: a repair you do not have to think about again.</p>
+        <div class="btns" style="margin-top:32px"><a class="btn dark" href="#/services">View services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec black">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow">Our approach</div><h2>What you<br>can expect</h2></div></div>
+      <div class="grid g3">
+        <article class="card reveal"><span class="num">01</span><h3>Clear communication</h3><p>You should understand what is wrong with your car, what the repair involves and what happens next.</p></article>
+        <article class="card reveal"><span class="num">02</span><h3>Careful workmanship</h3><p>Good body work is measured, patient and checked. Fit and finish matter as much as the fix.</p></article>
+        <article class="card reveal"><span class="num">03</span><h3>Respect for your car</h3><p>Whether it is a daily driver or a classic, it is treated like something that matters to you.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="quote" aria-labelledby="q-about">
+    <div style="padding:clamp(64px,8vw,96px) 0">
+      <div class="wrap">
+        <div class="reveal"><div class="eyebrow" style="color:var(--ink)">Get started</div><h2 id="q-about">Bring it in.<br>We will look.</h2><p class="lead" style="margin:20px 0 32px">Call ahead or stop by during opening hours.</p><div class="btns"><a class="btn dark" href="tel:+12019440101">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a><a class="btn ghost" href="#/contact">Directions</a></div></div>
+        <div class="ready reveal"><h3>Find us</h3><ul><li>2207 State Route 4 East</li><li>Fort Lee, NJ 07024</li><li>201-944-0101</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main data-page="contact" id="page-contact">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h1 tabindex="-1">Visit the shop</h1>
+      <p class="lead">Call for a quote, or bring the car by during opening hours.</p>
+    </div>
+  </section>
+  <section class="sec light">
+    <div class="wrap two even">
+      <div class="visit reveal">
+        <h3 style="font-size:36px">Prestige Auto Body</h3>
+        <dl>
+          <div><dt>Address</dt><dd>2207 State Route 4 East<br>Fort Lee, NJ 07024</dd></div>
+          <div><dt>Hours</dt><dd>Monday to Friday: 8:00 am &ndash; 5:30 pm<br>Saturday: 8:00 am &ndash; 12:00 pm</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+12019440101">201-944-0101</a></dd></div>
+        </dl>
+        <div class="btns">
+          <a class="btn" href="tel:+12019440101">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
+          <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=2207%20State%20Route%204%20East%2C%20Fort%20Lee%2C%20NJ%2007024" target="_blank" rel="noopener">Get directions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="mapbox reveal"><iframe class="map" title="Map showing Prestige Auto Body, 2207 State Route 4 East, Fort Lee, NJ" src="https://maps.google.com/maps?q=2207%20State%20Route%204%20East%2C%20Fort%20Lee%2C%20NJ%2007024&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+  <section class="quote" aria-labelledby="q-contact">
+    <div style="padding:clamp(64px,8vw,96px) 0">
+      <div class="wrap">
+        <div class="reveal"><div class="eyebrow" style="color:var(--ink)">Request a quote</div><h2 id="q-contact">Start with<br>a call.</h2><p class="lead" style="margin:20px 0 32px">Describe the damage, and we will tell you what to bring in.</p><a class="btn dark" href="tel:+12019440101">Call 201-944-0101 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a></div>
+        <div class="ready reveal"><h3>Have ready</h3><ul><li>Year, make and model of the car</li><li>Where the damage is</li><li>Photos, if you have them</li><li>Insurance details, if this is a claim</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="mark" href="#/" style="margin-bottom:16px" aria-label="Prestige Auto Body, home"><b>Prestige</b><span>Auto Body</span></a>
+        <p>European car specialists. Domestic and classic vehicles too.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>2207 State Route 4 East<br>Fort Lee, NJ 07024</p>
+        <p><a href="tel:+12019440101">201-944-0101</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Mon to Fri: 8:00 am &ndash; 5:30 pm<br>Saturday: 8:00 am &ndash; 12:00 pm</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/services">Services</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">This is a free preview website made for Prestige Auto Body.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BRAND = 'Prestige Auto Body';
+  var routes = {'/':'home','/services':'services','/about':'about','/contact':'contact'};
+  var titles = {home:BRAND+' | Auto body repair in Fort Lee, NJ',services:'Services | '+BRAND,about:'About | '+BRAND,contact:'Contact | '+BRAND};
+  var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var hdr = document.getElementById('hdr');
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('panel');
+  var menuOpen = false;
+  var lastFocus = null;
+
+  /* intro curtain */
+  var curtain = document.getElementById('curtain');
+  try {
+    if (!reduce && !sessionStorage.getItem('pab_intro')) {
+      sessionStorage.setItem('pab_intro','1');
+      curtain.classList.add('show');
+      setTimeout(function(){ curtain.classList.add('done'); }, 1000);
+      setTimeout(function(){ curtain.classList.remove('show'); }, 1600);
+    }
+  } catch (e) {}
+
+  /* header on scroll */
+  function onScroll(){ hdr.classList.toggle('scrolled', window.scrollY > 20); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* reveal */
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+  }
+  function setupReveal(page){
+    var items = page.querySelectorAll('.reveal');
+    Array.prototype.forEach.call(items, function(el){
+      if (el.classList.contains('in')) return;
+      var idx = 0, sib = el.previousElementSibling;
+      while (sib) { if (sib.classList.contains('reveal')) idx++; sib = sib.previousElementSibling; }
+      el.style.setProperty('--d', (Math.min(idx,5) * 0.09) + 's');
+      if (io) io.observe(el); else el.classList.add('in');
+    });
+  }
+
+  /* menu */
+  function setMenu(open){
+    menuOpen = open;
+    panel.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      lastFocus = document.activeElement;
+      var first = panel.querySelector('a');
+      if (first) setTimeout(function(){ first.focus(); }, 50);
+    }
+  }
+  burger.addEventListener('click', function(){ setMenu(!menuOpen); if (!menuOpen) burger.focus(); });
+  document.addEventListener('keydown', function(e){
+    if (!menuOpen) return;
+    if (e.key === 'Escape') { setMenu(false); burger.focus(); return; }
+    if (e.key === 'Tab') {
+      var f = Array.prototype.slice.call(panel.querySelectorAll('a')).concat([burger]);
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length-1].focus(); }
+      else if (!e.shiftKey && i === f.length-1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* router */
+  function currentKey(){
+    var h = location.hash.replace(/^#/, '');
+    if (!h) h = '/';
+    return routes[h] || 'home';
+  }
+  function route(){
+    var h = location.hash.replace(/^#/, '');
+    if (h === 'content') return;
+    var key = currentKey();
+    var active = null;
+    pages.forEach(function(p){
+      var on = p.getAttribute('data-page') === key;
+      p.classList.toggle('is-hidden', !on);
+      p.classList.remove('enter');
+      if (on) active = p;
+    });
+    if (!active) return;
+    if (!reduce) { void active.offsetWidth; active.classList.add('enter'); }
+    document.title = titles[key];
+    navLinks.forEach(function(a){
+      if (a.getAttribute('data-nav') === key) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    setMenu(false);
+    window.scrollTo(0,0);
+    var h1 = active.querySelector('h1');
+    if (h1) { try { h1.focus({preventScroll:true}); } catch (e) { h1.focus(); } }
+    setupReveal(active);
+  }
+  window.addEventListener('hashchange', route);
+
+  document.getElementById('skip').addEventListener('click', function(e){
+    e.preventDefault();
+    var key = currentKey();
+    var p = document.querySelector('[data-page="'+key+'"]');
+    var h1 = p && p.querySelector('h1');
+    if (h1) h1.focus();
+  });
+
+  /* same-page nav clicks still reset scroll */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+    if (!a) return;
+    var target = a.getAttribute('href').replace(/^#/, '');
+    if (target === (location.hash.replace(/^#/, '') || '/')) { e.preventDefault(); route(); }
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>
