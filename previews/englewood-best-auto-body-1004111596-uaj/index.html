@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Repair in Englewood | Englewood Best Auto Body</title>
+<meta name="description" content="Englewood Best Auto Body is an auto repair shop at 328 South Van Brunt Street, Englewood. Brakes, oil changes, tires, diagnostics and A/C. Call +1 (201) 627-1500.">
+<meta name="theme-color" content="#0d0e10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0e10;--steel:#1c1f23;--steel2:#2b3036;--mid:#aab1b8;--paper:#eceef0;--white:#fff;
+  --accent:#ff5a1f;--accent-d:#e04810;--text:#1c1f23;--muted:#4b5158;--line:#d3d7db;--line-d:#33383e;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--text);background:var(--paper);overflow-x:hidden}
+body.lock{overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;line-height:1;letter-spacing:.01em;font-weight:800}
+p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1:focus{outline:none}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--accent);color:var(--ink);padding:12px 20px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* intro curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:150;background:var(--ink);color:var(--white);place-items:center;text-align:center;transition:transform .7s var(--ease)}
+.intro .curtain{display:grid}
+.curtain.done{transform:translateY(-100%)}
+.curtain b{display:block;font-family:var(--display);font-size:clamp(2.5rem,9vw,5rem);text-transform:uppercase;font-weight:800;line-height:1;padding-bottom:.1em;animation:rise .8s var(--ease) both}
+.curtain b span{color:var(--accent)}
+.curtain i{display:block;height:8px;width:min(260px,60vw);margin:16px auto 0;background:repeating-linear-gradient(-45deg,var(--accent) 0 10px,var(--ink) 10px 20px)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;height:72px;color:var(--white);transition:background .3s var(--ease),border-color .3s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(13,14,16,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line-d)}
+.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em;text-decoration:none;line-height:1;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand .mk{width:14px;height:28px;background:repeating-linear-gradient(-45deg,var(--accent) 0 5px,var(--ink) 5px 10px);border:1px solid var(--accent)}
+.brand em{font-style:normal;color:var(--accent)}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.l{font-weight:600;text-decoration:none;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;padding:8px 0;background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat;transition:background-size .35s var(--ease)}
+.nav a.l:hover,.nav a.l[aria-current=page]{background-size:100% 2px}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--line-d);background:transparent;color:var(--white);cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .3s var(--ease),top .3s var(--ease)}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:28px}
+.burger[aria-expanded=true] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){top:23px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:40;background:var(--ink);color:var(--white);padding:104px 24px 96px;display:flex;flex-direction:column;gap:8px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s;overflow:auto}
+.menu.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.menu a.l{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:2.75rem;line-height:1.15;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line-d)}
+.menu a.l[aria-current=page]{color:var(--accent)}
+.menu .btn{margin-top:24px;align-self:flex-start}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:12px 28px;font-family:var(--display);font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;background:var(--accent);color:var(--ink);border:2px solid var(--accent);cursor:pointer;transition:background .25s,transform .25s var(--ease),color .25s,border-color .25s;line-height:1}
+.btn:hover{background:var(--accent-d);border-color:var(--accent-d);transform:translateY(-2px)}
+.btn .ar{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(6px)}
+.btn--ghost{background:transparent;color:var(--white);border-color:var(--mid)}
+.btn--ghost:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
+.btn--dark{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn--dark:hover{background:var(--steel2);border-color:var(--steel2)}
+.btn--sm{min-height:44px;padding:8px 20px;font-size:1.0625rem}
+.ulink{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;padding-bottom:2px;transition:background-size .35s var(--ease)}
+.ulink:hover{background-size:100% 2px}
+
+/* bands & type */
+.band{padding:clamp(64px,9vw,128px) 0;position:relative}
+.band--dark{background:var(--ink);color:var(--white)}
+.band--steel{background:var(--steel);color:var(--white)}
+.band--accent{background:var(--accent);color:var(--ink)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-weight:600;font-size:.9375rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+.eyebrow::before{content:"";width:32px;height:3px;background:currentColor}
+.band--accent .eyebrow{color:var(--ink)}
+h1{font-size:clamp(3.5rem,9.5vw + .5rem,6.875rem);padding-bottom:.08em}
+h2{font-size:clamp(2.5rem,5vw + .5rem,4.25rem);padding-bottom:.08em}
+h3{font-size:1.75rem;padding-bottom:.05em}
+.lead{font-size:clamp(1.125rem,1.2vw + .8rem,1.375rem);max-width:60ch;color:var(--mid)}
+.band--light .lead,.lead.dk{color:var(--muted)}
+.band--accent .lead{color:var(--ink)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.sec-head .lead{margin-top:16px}
+.hazard{height:12px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,var(--ink) 14px 28px)}
+
+/* hero */
+.hero{background:var(--ink);color:var(--white);padding:152px 0 96px;position:relative;overflow:hidden;
+  background-image:radial-gradient(ellipse at 80% 40%,rgba(255,90,31,.16),transparent 55%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero h1 span{color:var(--accent);display:block}
+.hero .lead{margin:32px 0 40px}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.art{width:100%;max-width:440px;justify-self:end}
+.rotor{transform-origin:200px 200px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* facts */
+.facts{background:var(--steel);color:var(--white);border-top:1px solid var(--line-d)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:32px 24px;border-left:1px solid var(--line-d)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact small{display:block;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+.fact b{font-weight:500;font-size:1.0625rem;display:block}
+.fact a{text-decoration:none}
+
+/* cards */
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--white);border:1px solid var(--line);padding:32px 24px 24px;position:relative;display:flex;flex-direction:column;gap:16px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:4px;background:var(--accent);transform:scaleX(.18);transform-origin:left;transition:transform .45s var(--ease)}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 40px -20px rgba(13,14,16,.35)}
+.card:hover::before{transform:scaleX(1)}
+.card .no{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--accent-d);letter-spacing:.06em}
+.card p{color:var(--muted);font-size:1rem}
+.tag{margin-top:auto;align-self:flex-start;font-size:.8125rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);padding:4px 12px;background:var(--paper)}
+.group{margin-bottom:64px}
+.group:last-of-type{margin-bottom:0}
+.group-h{display:flex;align-items:baseline;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.group-h span{font-family:var(--display);font-weight:800;color:var(--accent-d);font-size:1.5rem}
+.group-h h2{font-size:clamp(2rem,3.5vw,2.75rem)}
+
+/* steps */
+.step{border-top:1px solid var(--line-d);padding-top:24px}
+.step .n{font-family:var(--display);font-weight:800;font-size:5.5rem;line-height:1;color:transparent;-webkit-text-stroke:2px var(--accent);padding-bottom:.1em}
+.step h3{margin:8px 0 16px}
+.step p{color:var(--mid)}
+
+/* quote */
+.quote{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.quote .btns{margin-top:32px}
+.check{background:var(--ink);color:var(--white);padding:32px;list-style:none;margin:0}
+.check h3{color:var(--accent);margin-bottom:16px;font-size:1.5rem}
+.check ul{list-style:none;margin:0;padding:0}
+.check li{padding:12px 0 12px 32px;border-top:1px solid var(--line-d);position:relative}
+.check li::before{content:"";position:absolute;left:0;top:20px;width:16px;height:8px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+.cta{text-align:left}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cta h2{max-width:16ch}
+
+/* page head */
+.phead{background:var(--ink);color:var(--white);padding:168px 0 80px;position:relative;overflow:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px}
+.phead .lead{margin-top:24px}
+
+/* about */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.two p+p{margin-top:16px}
+.panel{background:var(--steel);color:var(--white);padding:32px;border-top:4px solid var(--accent)}
+.panel svg{margin:0 auto 24px;max-width:260px}
+.panel p{color:var(--mid);text-align:center}
+.vcard{background:var(--white);border:1px solid var(--line);padding:32px 24px;display:flex;flex-direction:column;gap:12px}
+.vcard h3::before{content:"";display:block;width:40px;height:4px;background:var(--accent);margin-bottom:16px}
+.vcard p{color:var(--muted)}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px}
+.visit{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--accent);padding:32px}
+.visit h2{font-size:2.25rem;margin-bottom:24px}
+.visit dl{margin:0 0 24px}
+.visit dt{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent-d);margin-top:20px}
+.visit dd{margin:4px 0 0;font-size:1.125rem}
+.visit dd a{text-decoration:none;font-weight:600}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 24px}
+.hrs span:nth-child(odd){font-weight:600}
+.map{min-height:420px;border:1px solid var(--line);background:var(--steel2);position:relative}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.85) contrast(1.05)}
+
+/* footer */
+.ftr{background:var(--ink);color:var(--white);padding:64px 0 32px;border-top:1px solid var(--line-d)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.ftr h4{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px;font-weight:600}
+.ftr p,.ftr li,.ftr a{color:var(--mid);font-size:1rem;text-decoration:none}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ftr a:hover{color:var(--white)}
+.ftr .brand{color:var(--white);margin-bottom:16px;font-size:1.75rem}
+.small{margin-top:48px;padding-top:24px;border-top:1px solid var(--line-d);font-size:.875rem;color:var(--mid)}
+.callbar{display:none}
+
+/* motion */
+.js [data-page]:not(.is-current){display:none}
+.enter{animation:pageIn .35s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+.js .card.reveal.in{transition:opacity .7s var(--ease) var(--d,0ms),transform .35s var(--ease),box-shadow .35s var(--ease)}
+
+/* responsive */
+@media (max-width:1020px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .js .burger{display:block}
+  .hdr .btn{display:none}
+  .hero{padding:120px 0 72px}
+  .hero .wrap,.quote,.two,.cgrid{grid-template-columns:1fr;gap:40px}
+  .art{max-width:320px;justify-self:center;order:-1}
+  .g3{grid-template-columns:1fr 1fr}
+  .facts .wrap{grid-template-columns:1fr}
+  .fact{border-left:0;border-top:1px solid var(--line-d);padding:24px 0}
+  .fact:first-child{border-top:0}
+  body{padding-bottom:64px}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:64px;background:var(--accent);color:var(--ink);align-items:center;justify-content:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.375rem;text-transform:uppercase;letter-spacing:.05em;border-top:3px solid var(--ink)}
+  .callbar svg{width:22px;height:22px}
+}
+@media (max-width:620px){
+  .g4,.g3{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:space-between}
+  .wrap{padding:0 20px}
+  .phead{padding:136px 0 56px}
+  .brand{font-size:1.25rem}
+  .sec-head{margin-bottom:32px}
+  .map{min-height:320px}
+  .visit{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .curtain{display:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="curtain" aria-hidden="true"><div><b>Englewood Best <span>Auto Body</span></b><i></i></div></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#/" aria-label="Englewood Best Auto Body, home"><span class="mk" aria-hidden="true"></span><span>Englewood Best <em>Auto Body</em></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a class="l" data-link="home" href="#/">Home</a>
+      <a class="l" data-link="services" href="#/services">Services</a>
+      <a class="l" data-link="about" href="#/about">About</a>
+      <a class="l" data-link="contact" href="#/contact">Contact</a>
+    </nav>
+    <a class="btn btn--sm" href="tel:+12016271500">Call now <span class="ar" aria-hidden="true">&rarr;</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-label="Menu">
+  <a class="l" data-link="home" href="#/">Home</a>
+  <a class="l" data-link="services" href="#/services">Services</a>
+  <a class="l" data-link="about" href="#/about">About</a>
+  <a class="l" data-link="contact" href="#/contact">Contact</a>
+  <a class="btn" href="tel:+12016271500">Call now <span class="ar" aria-hidden="true">&rarr;</span></a>
+</div>
+
+<div id="content">
+
+<!-- HOME -->
+<main data-page="home" class="is-current">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Auto repair &middot; Englewood</div>
+        <h1>Fixed right. <span>Back on the road.</span></h1>
+        <p class="lead">Brakes, tires, oil changes, diagnostics and A/C at 328 South Van Brunt Street. Call, tell us what is going on, and bring it in.</p>
+        <div class="btns">
+          <a class="btn" href="tel:+12016271500">Call now <span class="ar" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--ghost" href="#/services">See services <span class="ar" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <svg class="art" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <defs><circle id="hole" cx="200" cy="85" r="9"/></defs>
+        <circle cx="200" cy="200" r="197" fill="none" stroke="#3a4046" stroke-width="1" stroke-dasharray="3 9"/>
+        <g class="rotor">
+          <circle cx="200" cy="200" r="176" fill="#1c1f23" stroke="#4a5158" stroke-width="2"/>
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#3a4046" stroke-width="2"/>
+          <circle cx="200" cy="200" r="64" fill="#2b3036" stroke="#4a5158" stroke-width="2"/>
+          <g fill="#0d0e10" stroke="#4a5158" stroke-width="1.5">
+            <use href="#hole"/><use href="#hole" transform="rotate(30 200 200)"/><use href="#hole" transform="rotate(60 200 200)"/><use href="#hole" transform="rotate(90 200 200)"/>
+            <use href="#hole" transform="rotate(120 200 200)"/><use href="#hole" transform="rotate(150 200 200)"/><use href="#hole" transform="rotate(180 200 200)"/><use href="#hole" transform="rotate(210 200 200)"/>
+            <use href="#hole" transform="rotate(240 200 200)"/><use href="#hole" transform="rotate(270 200 200)"/><use href="#hole" transform="rotate(300 200 200)"/><use href="#hole" transform="rotate(330 200 200)"/>
+          </g>
+          <g fill="#0d0e10" stroke="#6b737c" stroke-width="1.5">
+            <circle cx="200" cy="164" r="6"/><circle cx="234" cy="189" r="6"/><circle cx="221" cy="229" r="6"/><circle cx="179" cy="229" r="6"/><circle cx="166" cy="189" r="6"/>
+          </g>
+          <circle cx="200" cy="200" r="14" fill="#0d0e10" stroke="#6b737c" stroke-width="2"/>
+        </g>
+        <path d="M355.6 91 A190 190 0 0 1 355.6 309 L310.6 277.4 A135 135 0 0 0 310.6 122.6 Z" fill="#ff5a1f"/>
+        <path d="M355.6 91 A190 190 0 0 1 355.6 309" fill="none" stroke="#0d0e10" stroke-opacity=".25" stroke-width="3"/>
+        <circle cx="338" cy="130" r="5" fill="#0d0e10"/><circle cx="338" cy="270" r="5" fill="#0d0e10"/>
+        <rect x="318" y="192" width="40" height="16" fill="#0d0e10" opacity=".85"/>
+      </svg>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><small>Find us</small><b>328 South Van Brunt Street<br>Englewood, 07631</b></div>
+      <div class="fact"><small>Hours</small><b>Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM<br>Sat 8:00 AM &ndash; 12:00 PM</b></div>
+      <div class="fact"><small>Call</small><b><a class="ulink" href="tel:+12016271500">+1 (201) 627-1500</a></b></div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">Services</div><h2>What we work on</h2><p class="lead dk">The everyday jobs that keep a car safe and reliable.</p></div>
+        <a class="ulink" href="#/services">All services &rarr;</a>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal"><span class="no">01</span><h3>Oil change</h3><p>Fresh oil and a new filter to keep the engine protected between trips.</p><span class="tag">Ask in shop</span></article>
+        <article class="card reveal" style="--d:80ms"><span class="no">02</span><h3>Brakes</h3><p>Pads, rotors and brake checks for squealing, grinding or a soft pedal.</p><span class="tag">Ask in shop</span></article>
+        <article class="card reveal" style="--d:160ms"><span class="no">03</span><h3>Tires</h3><p>Rotation, balancing, flat repair and replacement for even wear and safe grip.</p><span class="tag">Ask in shop</span></article>
+        <article class="card reveal" style="--d:240ms"><span class="no">04</span><h3>Diagnostics</h3><p>When a warning light comes on, we trace the cause before suggesting a fix.</p><span class="tag">Ask in shop</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--steel">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow">What to expect</div><h2>Three simple steps</h2></div></div>
+      <div class="grid g3">
+        <div class="step reveal"><div class="n">1</div><h3>Call or stop by</h3><p>Tell us what you see, hear or feel, and which vehicle it is.</p></div>
+        <div class="step reveal" style="--d:100ms"><div class="n">2</div><h3>We look it over</h3><p>We check the car and explain the findings in plain language.</p></div>
+        <div class="step reveal" style="--d:200ms"><div class="n">3</div><h3>You decide</h3><p>You choose what to go ahead with, and we get to work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--accent" id="quote">
+    <div class="wrap quote">
+      <div class="reveal">
+        <div class="eyebrow">Request a quote</div>
+        <h2>Tell us about your car.</h2>
+        <p class="lead" style="margin-top:16px">Call and describe the problem. The more detail you share, the faster we can point you in the right direction.</p>
+        <div class="btns"><a class="btn btn--dark" href="tel:+12016271500">Call now <span class="ar" aria-hidden="true">&rarr;</span></a><a class="btn btn--ghost" style="color:var(--ink);border-color:var(--ink)" href="#/contact">Hours &amp; directions</a></div>
+      </div>
+      <div class="check reveal" style="--d:120ms">
+        <h3>Have this ready</h3>
+        <ul><li>Make, model and year</li><li>What you see, hear or feel</li><li>When it started</li><li>Any warning lights on the dash</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main data-page="services">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Services</div>
+      <h1>What we do</h1>
+      <p class="lead">Routine maintenance, brakes, diagnostics and more. Costs depend on the vehicle and the job, so ask in shop.</p>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+  <section class="band">
+    <div class="wrap">
+      <div class="group">
+        <div class="group-h reveal"><span>A</span><h2>Maintenance</h2></div>
+        <div class="grid g3">
+          <article class="card reveal"><span class="no">01</span><h3>Oil change</h3><p>Fresh oil and a new filter to keep the engine running smoothly.</p><span class="tag">Ask in shop</span></article>
+          <article class="card reveal" style="--d:80ms"><span class="no">02</span><h3>Tire service</h3><p>Rotation, balancing, flat repair and replacement.</p><span class="tag">Ask in shop</span></article>
+          <article class="card reveal" style="--d:160ms"><span class="no">03</span><h3>A/C service</h3><p>Checks and service for when the air stops blowing cold.</p><span class="tag">Ask in shop</span></article>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-h reveal"><span>B</span><h2>Brakes &amp; ride</h2></div>
+        <div class="grid g3">
+          <article class="card reveal"><span class="no">04</span><h3>Brake service</h3><p>Pads, rotors and brake checks for noise, vibration or a soft pedal.</p><span class="tag">Ask in shop</span></article>
+          <article class="card reveal" style="--d:80ms"><span class="no">05</span><h3>Suspension &amp; steering</h3><p>For pulling, shaking, clunks or a rough ride.</p><span class="tag">Ask in shop</span></article>
+          <article class="card reveal" style="--d:160ms"><span class="no">06</span><h3>Inspections</h3><p>A careful check of key safety items, handy before a long drive or a sale.</p><span class="tag">Ask in shop</span></article>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-h reveal"><span>C</span><h2>Diagnostics &amp; body</h2></div>
+        <div class="grid g3">
+          <article class="card reveal"><span class="no">07</span><h3>Check-engine diagnostics</h3><p>We trace the cause of a warning light before recommending a repair.</p><span class="tag">Ask in shop</span></article>
+          <article class="card reveal" style="--d:80ms"><span class="no">08</span><h3>Battery &amp; electrical</h3><p>For slow starts, dim lights and batteries that will not hold a charge.</p><span class="tag">Ask in shop</span></article>
+          <article class="card reveal" style="--d:160ms"><span class="no">09</span><h3>Body work</h3><p>Dents, scratches and panel damage. Call to ask what we can take on.</p><span class="tag">Ask in shop</span></article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band band--accent cta">
+    <div class="wrap">
+      <div class="reveal"><h2>Not sure what you need?</h2><p class="lead" style="margin-top:16px">Describe the symptom and we will point you in the right direction.</p></div>
+      <a class="btn btn--dark reveal" href="tel:+12016271500">Call now <span class="ar" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main data-page="about">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h1>Your local garage</h1>
+      <p class="lead">An auto repair shop on South Van Brunt Street in Englewood.</p>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+  <section class="band">
+    <div class="wrap two">
+      <div class="reveal">
+        <div class="eyebrow">What we do</div>
+        <h2>Repair and upkeep for your vehicle</h2>
+        <p class="lead dk" style="margin-top:24px">Englewood Best Auto Body is an auto repair shop at 328 South Van Brunt Street in Englewood.</p>
+        <p style="margin-top:16px;max-width:60ch">We handle routine maintenance, brakes, tires, diagnostics and A/C, and you can ask about body work too. Call or stop by during opening hours and tell us what your car needs.</p>
+        <div class="btns" style="margin-top:32px"><a class="btn btn--dark" href="tel:+12016271500">Call now <span class="ar" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+      <div class="panel reveal" style="--d:120ms" aria-hidden="true">
+        <svg viewBox="0 0 260 160" focusable="false">
+          <path d="M30 140 A100 100 0 0 1 230 140" fill="none" stroke="#3a4046" stroke-width="16"/>
+          <path d="M30 140 A100 100 0 0 1 130 40" fill="none" stroke="#ff5a1f" stroke-width="16"/>
+          <g stroke="#aab1b8" stroke-width="2"><path d="M130 24v14"/><path d="M59 53l10 10"/><path d="M201 53l-10 10"/><path d="M18 120l13 4"/><path d="M242 120l-13 4"/></g>
+          <path d="M130 140 L178 78" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="130" cy="140" r="12" fill="#0d0e10" stroke="#fff" stroke-width="3"/>
+        </svg>
+        <p>328 South Van Brunt Street<br>Englewood, 07631</p>
+      </div>
+    </div>
+  </section>
+  <section class="band band--dark">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow">Our approach</div><h2>What to expect from a good shop</h2></div></div>
+      <div class="grid g3">
+        <article class="vcard reveal" style="background:var(--steel);border-color:var(--line-d)"><h3>Straight talk</h3><p style="color:var(--mid)">Problems explained in plain language, so you can decide with confidence.</p></article>
+        <article class="vcard reveal" style="--d:100ms;background:var(--steel);border-color:var(--line-d)"><h3>Safety first</h3><p style="color:var(--mid)">Brakes, tires and steering come before anything cosmetic.</p></article>
+        <article class="vcard reveal" style="--d:200ms;background:var(--steel);border-color:var(--line-d)"><h3>Respect for your time</h3><p style="color:var(--mid)">Clear communication about what happens next and when to check back.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="band band--accent cta">
+    <div class="wrap">
+      <div class="reveal"><h2>Ready when you are.</h2></div>
+      <a class="btn btn--dark reveal" href="tel:+12016271500">Call now <span class="ar" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main data-page="contact">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h1>Visit or call</h1>
+      <p class="lead">Call to ask about a job or request a quote, or stop by during opening hours.</p>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+  <section class="band">
+    <div class="wrap cgrid">
+      <div class="visit reveal">
+        <h2>The shop</h2>
+        <dl>
+          <dt>Address</dt><dd>328 South Van Brunt Street<br>Englewood, 07631</dd>
+          <dt>Phone</dt><dd><a class="ulink" href="tel:+12016271500">+1 (201) 627-1500</a></dd>
+          <dt>Hours</dt>
+          <dd><div class="hrs"><span>Mon&ndash;Fri</span><span>7:30 AM &ndash; 5:00 PM</span><span>Saturday</span><span>8:00 AM &ndash; 12:00 PM</span><span>Sunday</span><span>Closed</span></div></dd>
+        </dl>
+        <div class="btns">
+          <a class="btn" href="tel:+12016271500">Call now <span class="ar" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=328%20South%20Van%20Brunt%20Street%2C%20Englewood%2C%2007631" target="_blank" rel="noopener">Get directions <span class="ar" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="map reveal" style="--d:120ms">
+        <iframe title="Map showing 328 South Van Brunt Street, Englewood" src="https://maps.google.com/maps?q=328+South+Van+Brunt+Street%2C+Englewood%2C+07631&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="band band--steel">
+    <div class="wrap quote">
+      <div class="reveal"><div class="eyebrow">Request a quote</div><h2>Describe the problem.</h2><p class="lead" style="margin-top:16px">Call with your vehicle details and what you are noticing, and we will tell you how we can help.</p></div>
+      <div class="check reveal" style="--d:120ms;background:var(--ink)"><h3>Have this ready</h3><ul><li>Make, model and year</li><li>What you see, hear or feel</li><li>When it started</li><li>Any warning lights on the dash</li></ul></div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="brand" href="#/"><span class="mk" aria-hidden="true"></span><span>Englewood Best <em>Auto Body</em></span></a>
+        <p>328 South Van Brunt Street<br>Englewood, 07631</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul><li>Mon&ndash;Fri 7:30 AM &ndash; 5:00 PM</li><li>Sat 8:00 AM &ndash; 12:00 PM</li><li>Sun Closed</li></ul>
+      </div>
+      <div>
+        <h4>Call</h4>
+        <ul><li><a href="tel:+12016271500">+1 (201) 627-1500</a></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=328%20South%20Van%20Brunt%20Street%2C%20Englewood%2C%2007631" target="_blank" rel="noopener">Get directions</a></li></ul>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <nav aria-label="Footer"><ul>
+          <li><a data-link="home" href="#/">Home</a></li>
+          <li><a data-link="services" href="#/services">Services</a></li>
+          <li><a data-link="about" href="#/about">About</a></li>
+          <li><a data-link="contact" href="#/contact">Contact</a></li>
+        </ul></nav>
+      </div>
+    </div>
+    <p class="small">This is a free preview website made for Englewood Best Auto Body.</p>
+  </div>
+</footer>
+
+<a class="callbar" href="tel:+12016271500" aria-label="Call now, +1 201 627 1500">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>
+  Call now
+</a>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var BIZ='Englewood Best Auto Body';
+  var names={home:'Home',services:'Services',about:'About',contact:'Contact'};
+  var pages=[].slice.call(document.querySelectorAll('[data-page]'));
+  var links=[].slice.call(document.querySelectorAll('[data-link]'));
+  var hdr=document.getElementById('hdr');
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('menu');
+  var curtain=document.querySelector('.curtain');
+  var firstRun=true;
+
+  /* intro curtain, once per visit */
+  try{
+    if(!sessionStorage.getItem('eba-intro')){
+      sessionStorage.setItem('eba-intro','1');
+      root.classList.add('intro');
+      setTimeout(function(){curtain.classList.add('done');},1000);
+      setTimeout(function(){root.classList.remove('intro');},1800);
+    }
+  }catch(e){}
+
+  /* menu */
+  function menuOpen(){return menu.classList.contains('open');}
+  function openMenu(){
+    menu.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    burger.setAttribute('aria-label','Close menu');
+    document.body.classList.add('lock');
+    var f=menu.querySelector('a');
+    if(f){setTimeout(function(){f.focus();},60);}
+  }
+  function closeMenu(returnFocus){
+    if(!menuOpen()){return;}
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Open menu');
+    document.body.classList.remove('lock');
+    if(returnFocus){burger.focus();}
+  }
+  burger.addEventListener('click',function(){menuOpen()?closeMenu(true):openMenu();});
+  document.addEventListener('keydown',function(e){
+    if(!menuOpen()){return;}
+    if(e.key==='Escape'){closeMenu(true);return;}
+    if(e.key==='Tab'){
+      var items=[burger].concat([].slice.call(menu.querySelectorAll('a')));
+      var i=items.indexOf(document.activeElement);
+      if(e.shiftKey&&(i<=0)){e.preventDefault();items[items.length-1].focus();}
+      else if(!e.shiftKey&&(i===items.length-1)){e.preventDefault();items[0].focus();}
+    }
+  });
+  window.addEventListener('resize',function(){if(window.innerWidth>900){closeMenu(false);}});
+
+  /* header on scroll */
+  function onScroll(){hdr.classList.toggle('scrolled',window.scrollY>10);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* scroll reveal */
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+    [].slice.call(document.querySelectorAll('.reveal')).forEach(function(el){io.observe(el);});
+  }else{
+    [].slice.call(document.querySelectorAll('.reveal')).forEach(function(el){el.classList.add('in');});
+  }
+
+  /* router */
+  function route(){
+    var h=location.hash.replace(/^#\/?/,'').replace(/\/+$/,'');
+    var key=h===''?'home':h;
+    if(!Object.prototype.hasOwnProperty.call(names,key)){key='home';}
+    var current=null;
+    pages.forEach(function(p){
+      var on=p.getAttribute('data-page')===key;
+      p.classList.toggle('is-current',on);
+      p.classList.remove('enter');
+      if(on){current=p;}
+    });
+    if(current){
+      void current.offsetWidth;
+      current.classList.add('enter');
+    }
+    links.forEach(function(a){
+      if(a.getAttribute('data-link')===key){a.setAttribute('aria-current','page');}
+      else{a.removeAttribute('aria-current');}
+    });
+    document.title=key==='home'?'Auto Repair in Englewood | '+BIZ:names[key]+' | '+BIZ;
+    closeMenu(false);
+    window.scrollTo(0,0);
+    var h1=current&&current.querySelector('h1');
+    if(h1){
+      h1.setAttribute('tabindex','-1');
+      if(!firstRun){h1.focus({preventScroll:true});}
+    }
+    firstRun=false;
+    onScroll();
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>
