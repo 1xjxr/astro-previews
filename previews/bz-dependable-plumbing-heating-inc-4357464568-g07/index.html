@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BZ Dependable Plumbing &amp; Heating Inc. | Plumber in Teaneck, NJ</title>
+<meta name="description" content="BZ Dependable Plumbing &amp; Heating Inc. is a plumber on River Road in Teaneck, NJ. Leaks, drains, water heaters, fixtures and heating. Call now to ask for a quote.">
+<meta name="theme-color" content="#0b2545">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+document.documentElement.className += ' js';
+try { if (!sessionStorage.getItem('bz-intro')) { document.documentElement.className += ' intro'; } } catch (e) {}
+</script>
+<style>
+:root{
+  --ink:#071a33; --navy:#0b2545; --blue:#13315c; --mid:#1d4478; --sky:#8fb8e8;
+  --paper:#f4f7fb; --white:#ffffff; --accent:#ff6b1a; --accent-d:#e85a0c;
+  --text:#1b2b42; --muted:#53647c; --line:#dbe3ee; --line-d:rgba(255,255,255,.14);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --display:'Sora', system-ui, sans-serif; --body:'Inter', system-ui, sans-serif;
+  --max:1200px; --pad:clamp(20px,4vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--text);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1[tabindex="-1"]:focus{outline:none}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--accent);color:var(--ink);padding:12px 18px;border-radius:8px;font-weight:600;transition:top .2s var(--ease)}
+.skip:focus{top:16px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* Curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:300;background:var(--ink);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:transform .7s var(--ease),opacity .5s ease}
+.intro .curtain{display:flex}
+.curtain.out{transform:translateY(-100%);opacity:0}
+.curtain strong{font-family:var(--display);font-size:clamp(28px,6vw,52px);font-weight:700;letter-spacing:-.02em;padding-bottom:6px;animation:rise .7s var(--ease) both}
+.curtain span{color:var(--sky);font-size:14px;letter-spacing:.2em;text-transform:uppercase;animation:rise .7s .1s var(--ease) both}
+.curtain i{display:block;width:64px;height:3px;background:var(--accent);animation:grow 1s var(--ease) both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Header */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s var(--ease),box-shadow .35s var(--ease),backdrop-filter .35s}
+.header.scrolled{background:rgba(7,26,51,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-d)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.mark{display:flex;flex-direction:column;line-height:1.1;color:#fff}
+.mark b{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.mark b em{font-style:normal;color:var(--accent)}
+.mark small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin-top:3px}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.nl{position:relative;color:#e8f0fb;font-weight:500;font-size:15px;padding:8px 0}
+.nav a.nl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a.nl:hover::after,.nav a.nl[aria-current=page]::after{transform:scaleX(1)}
+.nav a.nl[aria-current=page]{color:#fff}
+.burger{display:none;width:48px;height:48px;border-radius:10px;border:1px solid var(--line-d);align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#fff}
+.burger span{display:block;width:22px;height:2px;background:#fff;transition:transform .3s var(--ease),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.2;transition:transform .3s var(--ease),background .3s,box-shadow .3s,color .3s,border-color .3s;border:2px solid transparent}
+.btn svg{width:18px;height:18px;flex:none}
+.btn .arr{transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn-primary{background:var(--accent);color:var(--ink)}
+.btn-primary:hover{background:#ff8040;transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(255,107,26,.6)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:var(--mid);transform:translateY(-2px)}
+.btn-line{border-color:var(--navy);color:var(--navy)}
+.btn-line:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:15px}
+
+/* Mobile menu */
+.menu{position:fixed;inset:0;z-index:150;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:96px var(--pad) 40px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+.menu.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.menu a.ml{display:block;font-family:var(--display);font-weight:700;font-size:clamp(32px,9vw,48px);letter-spacing:-.02em;padding:8px 0 12px;border-bottom:1px solid var(--line-d)}
+.menu a.ml[aria-current=page]{color:var(--accent)}
+.menu .btn{margin-top:32px;align-self:flex-start}
+.menu-top{position:fixed;top:0;left:0;right:0;z-index:160;display:none}
+body.menu-open .header{background:transparent;box-shadow:none;backdrop-filter:none}
+body.menu-open .header{z-index:170}
+body.menu-open{overflow:hidden}
+
+/* Pages */
+.is-hidden{display:none!important}
+.page-enter{animation:pageIn .35s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.js .reveal{opacity:0;transform:translateY(22px)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Type */
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(3.5rem,8vw,6.5rem);font-weight:800;padding-bottom:.12em}
+h2{font-size:clamp(2rem,4.4vw,3.25rem);font-weight:700;padding-bottom:.1em}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.015em;padding-bottom:.1em}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-d);margin-bottom:20px}
+.eyebrow::before{content:"";width:32px;height:2px;background:currentColor}
+.dark .eyebrow,.hero .eyebrow,.phead .eyebrow{color:var(--accent)}
+.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:60ch;color:var(--muted)}
+.dark .lead,.hero .lead,.phead .lead{color:#c4d4ea}
+section.band{padding:clamp(72px,10vw,128px) 0}
+.dark{background:var(--navy);color:#fff}
+.deep{background:var(--ink);color:#fff}
+.white{background:var(--white)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head h2{max-width:16ch}
+
+/* Hero */
+.hero{position:relative;background:var(--ink);color:#fff;padding:152px 0 96px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 500px at 85% 20%,rgba(29,68,120,.75),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(255,107,26,.12),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 0%,transparent 90%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 90%)}
+.hero .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero h1 span{color:var(--accent)}
+.hero .lead{margin:28px 0 40px}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.art{width:100%;max-width:460px;margin-left:auto}
+.art .flow{stroke-dasharray:10 18;animation:flow 2.4s linear infinite}
+.art .drop{animation:bob 4s ease-in-out infinite;transform-origin:center}
+.art .needle{transform-origin:380px 120px;animation:sway 5s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+@keyframes bob{50%{transform:translateY(8px)}}
+@keyframes sway{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(26deg)}}
+
+/* Facts */
+.facts{background:var(--navy);color:#fff;border-top:1px solid var(--line-d)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{display:flex;gap:16px;align-items:center;padding:28px 24px 28px 0}
+.fact+.fact{padding-left:32px;border-left:1px solid var(--line-d)}
+.fact svg{width:28px;height:28px;color:var(--accent);flex:none}
+.fact small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.fact span{font-weight:500}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{position:relative;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:32px 28px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(11,37,69,.35);border-color:var(--sky)}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--navy);color:var(--accent);display:grid;place-items:center;margin-bottom:24px}
+.ic svg{width:26px;height:26px}
+.card p{color:var(--muted);font-size:16px;margin-top:8px}
+.tag{display:inline-block;margin-top:20px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-d);border:1px solid rgba(232,90,12,.4);border-radius:999px;padding:4px 12px}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
+.step{padding:8px 40px 8px 0;position:relative}
+.step+.step{padding-left:40px;border-left:1px solid var(--line-d)}
+.step .n{font-family:var(--display);font-weight:800;font-size:clamp(3.5rem,6vw,5rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--accent);padding-bottom:.15em}
+.step p{color:#c4d4ea;margin-top:10px}
+
+/* Area + quote */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.area-art{border-radius:24px;background:var(--navy);padding:40px;color:#fff;position:relative;overflow:hidden;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end}
+.area-art svg{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.area-art div{position:relative}
+.area-art b{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.2rem);display:block;line-height:1.15;padding-bottom:6px}
+.area-art span{color:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.chip{min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);color:#fff;font-weight:500;font-size:15px;transition:background .25s,color .25s,border-color .25s,transform .3s var(--ease)}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+.qout{background:rgba(255,255,255,.06);border:1px solid var(--line-d);border-radius:18px;padding:28px;margin-bottom:28px}
+.qout h3{font-size:1.1rem;margin-bottom:12px}
+.qout li{display:flex;gap:12px;padding:6px 0;color:#d6e2f3;font-size:16px}
+.qout li::before{content:"";width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--accent);flex:none}
+
+/* CTA band */
+.cta{background:var(--accent);color:var(--ink);padding:clamp(64px,8vw,104px) 0;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;border:56px solid rgba(7,26,51,.07)}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;position:relative;z-index:1}
+.cta h2{max-width:18ch}
+.cta p{margin-top:12px;max-width:48ch;font-size:18px}
+
+/* Page header */
+.phead{background:var(--ink);color:#fff;padding:168px 0 80px;position:relative;overflow:hidden;isolation:isolate}
+.phead::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 360px at 90% 0,rgba(29,68,120,.8),transparent 65%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/100% 56px}
+.phead h1{font-size:clamp(3.2rem,7vw,5.5rem);margin-bottom:20px}
+
+/* Services page */
+.group+.group{margin-top:80px}
+.group-h{display:flex;align-items:baseline;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:32px;flex-wrap:wrap}
+.group-h h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.group-h p{color:var(--muted);max-width:52ch}
+.rows{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.row{display:flex;gap:20px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.row:hover{transform:translateY(-4px);box-shadow:0 20px 36px -24px rgba(11,37,69,.35);border-color:var(--sky)}
+.row .ic{margin:0;flex:none}
+.row p{color:var(--muted);font-size:16px;margin-top:6px}
+.note{margin-top:56px;padding:24px 28px;border-left:4px solid var(--accent);background:var(--white);border-radius:0 14px 14px 0;color:var(--muted)}
+.note b{color:var(--ink)}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+.about-grid p+p{margin-top:20px}
+.about-grid .lead{color:var(--text)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:stretch}
+.visit{background:var(--navy);color:#fff;border-radius:24px;padding:40px}
+.visit dl{margin:28px 0 32px}
+.visit dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-top:22px}
+.visit dd{font-size:1.1rem;margin-top:4px}
+.visit dd a{border-bottom:1px solid var(--accent)}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:var(--line)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+
+/* Footer */
+.footer{background:var(--ink);color:#c4d4ea;padding:72px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid var(--line-d)}
+.footer h4{font-family:var(--display);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+.footer li{padding:4px 0}
+.footer a:hover{color:#fff}
+.footer .ul{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.footer .ul:hover{background-size:100% 1px}
+.fsmall{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;font-size:14px;color:#8fa6c4}
+
+/* Mobile call bar */
+.callbar{display:none}
+
+@media (max-width:980px){
+  .hero .grid,.split,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .art{margin:0 auto;max-width:380px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .vals{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
+  .nav a.nl{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px;padding-bottom:84px}
+  .nav .btn{display:none}
+  .burger{display:flex}
+  .hero{padding:124px 0 64px}
+  .phead{padding:136px 0 56px}
+  .facts .wrap{grid-template-columns:1fr}
+  .fact,.fact+.fact{padding:20px 0;border-left:0}
+  .fact+.fact{border-top:1px solid var(--line-d)}
+  .steps{grid-template-columns:1fr;gap:40px}
+  .step,.step+.step{padding:0;border-left:0}
+  .rows{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .visit{padding:28px}
+  .fgrid{grid-template-columns:1fr}
+  .btns .btn{width:100%;justify-content:space-between}
+  .callbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:95;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(7,26,51,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line-d)}
+  .callbar .btn{width:100%;justify-content:center;min-height:56px;font-size:17px}
+  body.menu-open .callbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .curtain{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5c3.5 4.6 6 7.8 6 11.2a6 6 0 0 1-12 0c0-3.4 2.5-6.6 6-11.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-drain" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 12h10M8.5 8.5h7M8.5 15.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-heater" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 16.5c-1.6-1.2-2-2.3-1.2-3.6.5-.8.9-1.4.9-2.4 1.8 1.2 2.9 3 2.1 4.8-.2.5-.6.9-1.8 1.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-faucet" viewBox="0 0 24 24"><path d="M4 9h9a4 4 0 0 1 4 4v1M4 9V6M2.5 6h3M17 14v0M17 17.5c-.8 1-1.2 1.7-1.2 2.3a1.2 1.2 0 0 0 2.4 0c0-.6-.4-1.3-1.2-2.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 3.5a5 5 0 0 0-4.6 6.9L3.5 16.8a2 2 0 0 0 2.8 2.8l6.4-6.4a5 5 0 0 0 6.9-4.6l-3 3-2.6-.6-.6-2.6 3-3a5 5 0 0 0-2-.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21a6.5 6.5 0 0 0 6.5-6.5C18.5 10 14 8.5 13 3c-3.5 2.5-7.5 6-7.5 11.5A6.5 6.5 0 0 0 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="curtain" id="curtain" aria-hidden="true">
+  <strong>BZ Dependable</strong>
+  <i></i>
+  <span>Plumbing &amp; Heating</span>
+</div>
+
+<a class="skip" href="#content" id="skip">Skip to content</a>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="mark" href="#/" aria-label="BZ Dependable Plumbing and Heating Inc., home">
+      <b>BZ <em>Dependable</em></b>
+      <small>Plumbing &amp; Heating Inc.</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nl" data-nav="home" href="#/">Home</a>
+      <a class="nl" data-nav="services" href="#/services">Services</a>
+      <a class="nl" data-nav="about" href="#/about">About</a>
+      <a class="nl" data-nav="contact" href="#/contact">Contact</a>
+      <a class="btn btn-primary btn-sm" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <a class="ml" data-nav="home" href="#/">Home</a>
+  <a class="ml" data-nav="services" href="#/services">Services</a>
+  <a class="ml" data-nav="about" href="#/about">About</a>
+  <a class="ml" data-nav="contact" href="#/contact">Contact</a>
+  <a class="btn btn-primary" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (201) 837-6700</a>
+</div>
+
+<main id="content">
+
+<!-- HOME -->
+<section data-page="home" aria-labelledby="h-home">
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow reveal">Plumber &middot; Teaneck, NJ</p>
+        <h1 id="h-home" tabindex="-1" class="reveal" style="--i:1">Plumbing and heating help in <span>Teaneck.</span></h1>
+        <p class="lead reveal" style="--i:2">Leaks, drains, water heaters, fixtures and heating. Call BZ Dependable, tell us what is going on, and ask for a quote.</p>
+        <div class="btns reveal" style="--i:3">
+          <a class="btn btn-primary" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#/services">See services<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="reveal" style="--i:2">
+        <svg class="art" viewBox="0 0 460 520" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 150H210a40 40 0 0 1 40 40V330a40 40 0 0 0 40 40H430" stroke="#0e2d55" stroke-width="40"/>
+            <path d="M30 150H210a40 40 0 0 1 40 40V330a40 40 0 0 0 40 40H430" stroke="#1d4478" stroke-width="30"/>
+            <path d="M30 150H210a40 40 0 0 1 40 40V330a40 40 0 0 0 40 40H430" stroke="#2f6bb3" stroke-width="4" opacity=".5" transform="translate(0 -8)"/>
+            <path class="flow" d="M30 150H210a40 40 0 0 1 40 40V330a40 40 0 0 0 40 40H430" stroke="#bfe0ff" stroke-width="4"/>
+            <path d="M250 370V490" stroke="#0e2d55" stroke-width="40"/>
+            <path d="M250 370V490" stroke="#1d4478" stroke-width="30"/>
+          </g>
+          <g>
+            <rect x="52" y="128" width="16" height="44" rx="4" fill="#ff6b1a"/>
+            <rect x="404" y="348" width="16" height="44" rx="4" fill="#ff6b1a"/>
+            <rect x="228" y="450" width="44" height="16" rx="4" fill="#ff6b1a"/>
+          </g>
+          <g transform="translate(250 260)">
+            <circle r="34" fill="#071a33" stroke="#ff6b1a" stroke-width="5"/>
+            <g stroke="#ff6b1a" stroke-width="5" stroke-linecap="round"><path d="M-22 0H22M0 -22V22M-15.5 -15.5L15.5 15.5M15.5 -15.5L-15.5 15.5"/></g>
+            <circle r="7" fill="#ff6b1a"/>
+          </g>
+          <g>
+            <circle cx="380" cy="120" r="62" fill="#071a33" stroke="#2f6bb3" stroke-width="3"/>
+            <circle cx="380" cy="120" r="50" fill="none" stroke="#1d4478" stroke-width="2" stroke-dasharray="3 7"/>
+            <path d="M380 120 V82" stroke="#ff6b1a" stroke-width="4" stroke-linecap="round" class="needle"/>
+            <circle cx="380" cy="120" r="6" fill="#ff6b1a"/>
+          </g>
+          <path class="drop" d="M110 280c20 26 34 44 34 62a34 34 0 0 1-68 0c0-18 14-36 34-62z" fill="#ff6b1a"/>
+          <path class="drop" d="M96 340a16 16 0 0 0 12 16" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><small>Find us</small><span>763 River Road, Teaneck, NJ 07666</span></div></div>
+      <div class="fact"><svg aria-hidden="true"><use href="#i-phone"/></svg><div><small>Call</small><a href="tel:+12018376700"><span>(201) 837-6700</span></a></div></div>
+      <div class="fact"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><small>Hours</small><span>Call ahead to ask about availability</span></div></div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal"><p class="eyebrow">What we help with</p><h2>Everyday plumbing, heating and installs.</h2></div>
+        <a class="btn btn-line reveal" href="#/services">All services<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="cards">
+        <article class="card reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-drop"/></svg></div><h3>Leaks and repairs</h3><p>Dripping taps, leaking pipes and joints, and the damp spots that point to them.</p><span class="tag">Ask for a quote</span></article>
+        <article class="card reveal" style="--i:1"><div class="ic"><svg aria-hidden="true"><use href="#i-drain"/></svg></div><h3>Drains and clogs</h3><p>Slow sinks, backed-up tubs and blocked toilets cleared and checked.</p><span class="tag">Ask for a quote</span></article>
+        <article class="card reveal" style="--i:2"><div class="ic"><svg aria-hidden="true"><use href="#i-heater"/></svg></div><h3>Water heaters</h3><p>Repair or replacement when the hot water runs short or stops.</p><span class="tag">Ask for a quote</span></article>
+        <article class="card reveal" style="--i:3"><div class="ic"><svg aria-hidden="true"><use href="#i-faucet"/></svg></div><h3>Fixtures and installs</h3><p>Faucets, sinks, toilets and showers installed or swapped out.</p><span class="tag">Ask for a quote</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="sec-head"><div class="reveal"><p class="eyebrow">How it works</p><h2>Three simple steps.</h2></div></div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><h3>Call us</h3><p>Describe the problem in plain words. Photos and details help, but are not required.</p></div>
+        <div class="step reveal" style="--i:1"><div class="n">02</div><h3>Get a quote</h3><p>Ask about the work and the cost before you decide. No pressure to commit on the call.</p></div>
+        <div class="step reveal" style="--i:2"><div class="n">03</div><h3>Get it fixed</h3><p>Agree a time, and the job gets done. You are told what was done and what to watch for.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">Service area</p>
+        <h2>Based on River Road in Teaneck.</h2>
+        <p class="lead" style="margin:20px 0 32px">Our shop is at 763 River Road, Teaneck, NJ. Not sure if we cover your address? Call and ask.</p>
+        <a class="btn btn-dark" href="#/contact">Directions and contact<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="area-art reveal" style="--i:1">
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#1d4478" stroke-width="2">
+            <path d="M-10 90 L410 60M-10 200 L410 170M60 -10 L90 330M200 -10 L170 330M320 -10 L350 330"/>
+            <path d="M-10 270 C120 220 260 300 410 240" stroke="#2f6bb3" stroke-width="10" opacity=".5"/>
+          </g>
+          <circle cx="200" cy="125" r="70" fill="rgba(255,107,26,.12)"/>
+          <circle cx="200" cy="125" r="38" fill="rgba(255,107,26,.2)"/>
+          <path d="M200 160s22-20 22-38a22 22 0 0 0-44 0c0 18 22 38 22 38z" fill="#ff6b1a"/>
+          <circle cx="200" cy="122" r="8" fill="#071a33"/>
+        </svg>
+        <div><b>Teaneck, NJ</b><span>763 River Road</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep" id="quote-home">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">Request a quote</p>
+        <h2>Tell us what you need.</h2>
+        <p class="lead" style="margin-top:20px">Pick the closest match to see what is useful to have ready when you call. Then call to ask for your quote.</p>
+      </div>
+      <div class="quote reveal" style="--i:1">
+        <div class="chips" role="group" aria-label="Type of job">
+          <button type="button" class="chip" data-k="leak" aria-pressed="true">Leak</button>
+          <button type="button" class="chip" data-k="drain" aria-pressed="false">Drain or clog</button>
+          <button type="button" class="chip" data-k="heater" aria-pressed="false">Water heater</button>
+          <button type="button" class="chip" data-k="fixture" aria-pressed="false">Fixture install</button>
+          <button type="button" class="chip" data-k="heat" aria-pressed="false">Heating</button>
+          <button type="button" class="chip" data-k="other" aria-pressed="false">Not sure</button>
+        </div>
+        <div class="qout" aria-live="polite"><h3></h3><ul></ul></div>
+        <a class="btn btn-primary" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to request a quote<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div><h2>Something not right with your pipes?</h2><p>Call (201) 837-6700 and describe the problem.</p></div>
+      <a class="btn btn-dark" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</section>
+
+<!-- SERVICES -->
+<section data-page="services" aria-labelledby="h-services">
+  <div class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1 id="h-services" tabindex="-1">What we can help with.</h1>
+      <p class="lead">Typical plumbing and heating work for homes and small properties. Not sure where your problem fits? Call and describe it.</p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+
+      <div class="group">
+        <div class="group-h reveal"><h2>Repairs</h2><p>Finding the problem and fixing it.</p></div>
+        <div class="rows">
+          <article class="row reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-drop"/></svg></div><div><h3>Leak repair</h3><p>Leaking pipes, joints, valves and taps.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal" style="--i:1"><div class="ic"><svg aria-hidden="true"><use href="#i-drain"/></svg></div><div><h3>Drain clearing</h3><p>Slow or blocked sinks, tubs, showers and floor drains.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-wrench"/></svg></div><div><h3>Toilet repair</h3><p>Clogs, running toilets, weak flushes and loose bases.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal" style="--i:1"><div class="ic"><svg aria-hidden="true"><use href="#i-faucet"/></svg></div><div><h3>Fixture repair</h3><p>Faucets, valves and showerheads that drip, stick or lose pressure.</p><span class="tag">Ask for a quote</span></div></article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-h reveal"><h2>Water heaters and heating</h2><p>Hot water and warm rooms.</p></div>
+        <div class="rows">
+          <article class="row reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-heater"/></svg></div><div><h3>Water heater repair</h3><p>Help when there is no hot water, too little, or odd noises.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal" style="--i:1"><div class="ic"><svg aria-hidden="true"><use href="#i-heater"/></svg></div><div><h3>Water heater replacement</h3><p>Removing the old unit and installing a new one.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-flame"/></svg></div><div><h3>Heating system service</h3><p>Checks and repairs for home heating systems.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal" style="--i:1"><div class="ic"><svg aria-hidden="true"><use href="#i-flame"/></svg></div><div><h3>Boiler and radiator help</h3><p>Boiler troubles, cold radiators and heating that will not come on.</p><span class="tag">Ask for a quote</span></div></article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-h reveal"><h2>Fixtures and installs</h2><p>New and replacement fittings.</p></div>
+        <div class="rows">
+          <article class="row reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-faucet"/></svg></div><div><h3>Faucets and sinks</h3><p>Kitchen and bathroom faucets and sinks installed or replaced.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal" style="--i:1"><div class="ic"><svg aria-hidden="true"><use href="#i-wrench"/></svg></div><div><h3>Toilets, showers and tubs</h3><p>Fixture swaps and new installs.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-wrench"/></svg></div><div><h3>Disposals and hookups</h3><p>Garbage disposals and water connections for appliances.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal" style="--i:1"><div class="ic"><svg aria-hidden="true"><use href="#i-drain"/></svg></div><div><h3>Pipe replacement</h3><p>Replacing worn or damaged sections of supply and drain pipe.</p><span class="tag">Ask for a quote</span></div></article>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-h reveal"><h2>Urgent problems</h2><p>When it cannot wait. Call and ask about availability.</p></div>
+        <div class="rows">
+          <article class="row reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-alert"/></svg></div><div><h3>Burst or leaking pipes</h3><p>Active leaks that need attention quickly.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal" style="--i:1"><div class="ic"><svg aria-hidden="true"><use href="#i-alert"/></svg></div><div><h3>Backups and overflows</h3><p>Drains or toilets backing up into the home.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-alert"/></svg></div><div><h3>No hot water</h3><p>Water heater failure or a sudden loss of hot water.</p><span class="tag">Ask for a quote</span></div></article>
+          <article class="row reveal" style="--i:1"><div class="ic"><svg aria-hidden="true"><use href="#i-alert"/></svg></div><div><h3>Heating outage</h3><p>Heat that stops working when you need it.</p><span class="tag">Ask for a quote</span></div></article>
+        </div>
+        <p class="note reveal"><b>Safety first.</b> If water is flowing, shutting off the main water valve, if you can reach it, limits damage. If you smell gas, leave the building and call your gas utility or 911.</p>
+      </div>
+    </div>
+  </div>
+  <section class="cta">
+    <div class="wrap">
+      <div><h2>Ready to ask for a quote?</h2><p>Call (201) 837-6700 and tell us what you need.</p></div>
+      <a class="btn btn-dark" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</section>
+
+<!-- ABOUT -->
+<section data-page="about" aria-labelledby="h-about">
+  <div class="phead">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1 id="h-about" tabindex="-1">A plumbing and heating company in Teaneck.</h1>
+      <p class="lead">BZ Dependable Plumbing &amp; Heating Inc. is a plumber on River Road in Teaneck, New Jersey.</p>
+    </div>
+  </div>
+  <section class="band">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="lead">We handle plumbing and heating work: leaks, drains, water heaters, fixtures and installs. Our shop is at 763 River Road, Teaneck, NJ 07666.</p>
+        <p>The simplest way to reach us is by phone. Call, describe the problem, and ask for a quote. If you are not sure what you need, that is fine. Start with what you see, hear or smell, and we can go from there.</p>
+        <p>To check whether we can help at your address, or when someone is available, call (201) 837-6700.</p>
+        <div class="btns" style="margin-top:36px"><a class="btn btn-primary" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="area-art reveal" style="--i:1">
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-10 80H150a30 30 0 0 1 30 30V200a30 30 0 0 0 30 30H410" stroke="#0e2d55" stroke-width="34"/>
+            <path d="M-10 80H150a30 30 0 0 1 30 30V200a30 30 0 0 0 30 30H410" stroke="#1d4478" stroke-width="24"/>
+            <path class="flow" d="M-10 80H150a30 30 0 0 1 30 30V200a30 30 0 0 0 30 30H410" stroke="#bfe0ff" stroke-width="3" stroke-dasharray="8 14" style="animation:flow 2.4s linear infinite"/>
+          </g>
+          <circle cx="180" cy="155" r="26" fill="#071a33" stroke="#ff6b1a" stroke-width="4"/>
+          <path d="M165 155h30M180 140v30" stroke="#ff6b1a" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div><b>Plumbing &amp; Heating</b><span>Teaneck, NJ</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="band dark">
+    <div class="wrap">
+      <div class="sec-head"><div class="reveal"><p class="eyebrow">Our approach</p><h2>What to expect from a good plumber.</h2></div></div>
+      <div class="vals">
+        <article class="card reveal" style="background:var(--blue);border-color:var(--line-d)"><div class="ic" style="background:var(--ink)"><svg aria-hidden="true"><use href="#i-wrench"/></svg></div><h3 style="color:#fff">Clear explanations</h3><p style="color:#c4d4ea">What is wrong, what the options are, and what each one involves, in plain language.</p></article>
+        <article class="card reveal" style="--i:1;background:var(--blue);border-color:var(--line-d)"><div class="ic" style="background:var(--ink)"><svg aria-hidden="true"><use href="#i-drop"/></svg></div><h3 style="color:#fff">Quotes before work</h3><p style="color:#c4d4ea">You should know the cost before the job starts, and you should feel free to ask questions.</p></article>
+        <article class="card reveal" style="--i:2;background:var(--blue);border-color:var(--line-d)"><div class="ic" style="background:var(--ink)"><svg aria-hidden="true"><use href="#i-clock"/></svg></div><h3 style="color:#fff">Respect for your home</h3><p style="color:#c4d4ea">Tidy work, a clean finish, and a quick walk-through of what was done.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <div><h2>Have a plumbing or heating question?</h2><p>Call and ask. A quote starts with a conversation.</p></div>
+      <a class="btn btn-dark" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</section>
+
+<!-- CONTACT -->
+<section data-page="contact" aria-labelledby="h-contact">
+  <div class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 id="h-contact" tabindex="-1">Call, or come find us.</h1>
+      <p class="lead">The fastest way to ask for a quote is to call. Our shop is on River Road in Teaneck.</p>
+    </div>
+  </div>
+  <section class="band" style="padding-bottom:clamp(48px,6vw,72px)">
+    <div class="wrap contact-grid">
+      <div class="visit reveal">
+        <p class="eyebrow" style="color:var(--accent)">Visit card</p>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.4rem)">BZ Dependable Plumbing &amp; Heating Inc.</h2>
+        <dl>
+          <dt>Address</dt><dd>763 River Road<br>Teaneck, NJ 07666</dd>
+          <dt>Phone</dt><dd><a href="tel:+12018376700">(201) 837-6700</a></dd>
+          <dt>Hours</dt><dd>Stop by during opening hours, or call ahead to check availability.</dd>
+        </dl>
+        <div class="btns">
+          <a class="btn btn-primary" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=763%20River%20Road%2C%20Teaneck%2C%20NJ%2C%2007666" target="_blank" rel="noopener">Get directions<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="map reveal" style="--i:1">
+        <iframe title="Map showing 763 River Road, Teaneck, NJ" src="https://maps.google.com/maps?q=763%20River%20Road%2C%20Teaneck%2C%20NJ%2C%2007666&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="band deep">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">Request a quote</p>
+        <h2>Get ready to call.</h2>
+        <p class="lead" style="margin-top:20px">Choose the closest match to see what is helpful to have on hand, then call us.</p>
+      </div>
+      <div class="quote reveal" style="--i:1">
+        <div class="chips" role="group" aria-label="Type of job">
+          <button type="button" class="chip" data-k="leak" aria-pressed="true">Leak</button>
+          <button type="button" class="chip" data-k="drain" aria-pressed="false">Drain or clog</button>
+          <button type="button" class="chip" data-k="heater" aria-pressed="false">Water heater</button>
+          <button type="button" class="chip" data-k="fixture" aria-pressed="false">Fixture install</button>
+          <button type="button" class="chip" data-k="heat" aria-pressed="false">Heating</button>
+          <button type="button" class="chip" data-k="other" aria-pressed="false">Not sure</button>
+        </div>
+        <div class="qout" aria-live="polite"><h3></h3><ul></ul></div>
+        <a class="btn btn-primary" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to request a quote<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="mark" href="#/" aria-label="Home"><b>BZ <em>Dependable</em></b><small>Plumbing &amp; Heating Inc.</small></a>
+        <p style="margin-top:20px;max-width:34ch">763 River Road<br>Teaneck, NJ 07666</p>
+        <p style="margin-top:12px"><a class="ul" href="tel:+12018376700">(201) 837-6700</a></p>
+        <p style="margin-top:12px">Hours: stop by during opening hours, or call ahead.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a class="ul" href="#/">Home</a></li>
+          <li><a class="ul" href="#/services">Services</a></li>
+          <li><a class="ul" href="#/about">About</a></li>
+          <li><a class="ul" href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a class="ul" href="tel:+12018376700">Call now</a></li>
+          <li><a class="ul" href="https://www.google.com/maps/dir/?api=1&amp;destination=763%20River%20Road%2C%20Teaneck%2C%20NJ%2C%2007666" target="_blank" rel="noopener">Get directions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fsmall">
+      <span>&copy; BZ Dependable Plumbing &amp; Heating Inc.</span>
+      <span>This is a free preview website made for the business.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar"><a class="btn btn-primary" href="tel:+12018376700"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a></div>
+
+<script>
+(function () {
+  var NAME = 'BZ Dependable Plumbing & Heating Inc.';
+  var HOME_DESC = 'BZ Dependable Plumbing & Heating Inc. is a plumber on River Road in Teaneck, NJ. Leaks, drains, water heaters, fixtures and heating. Call now to ask for a quote.';
+  var TITLES = { home: NAME + ' | Plumber in Teaneck, NJ', services: 'Services | ' + NAME, about: 'About | ' + NAME, contact: 'Contact | ' + NAME };
+  var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var header = document.getElementById('header');
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  var current = null;
+  var firstLoad = true;
+  var io = null;
+
+  /* Scroll reveal */
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
+  }
+
+  /* Router */
+  function keyFromHash() {
+    var h = (location.hash || '').replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '');
+    return (h === 'services' || h === 'about' || h === 'contact') ? h : 'home';
+  }
+  function route() {
+    var key = keyFromHash();
+    pages.forEach(function (p) {
+      var on = p.getAttribute('data-page') === key;
+      p.classList.toggle('is-hidden', !on);
+      p.classList.remove('page-enter');
+      if (on) {
+        void p.offsetWidth;
+        p.classList.add('page-enter');
+        setTimeout(function () { p.classList.remove('page-enter'); }, 450);
+      }
+    });
+    navLinks.forEach(function (a) {
+      if (a.getAttribute('data-nav') === key) { a.setAttribute('aria-current', 'page'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+    document.title = TITLES[key];
+    var md = document.querySelector('meta[name="description"]');
+    if (md && key === 'home') { md.setAttribute('content', HOME_DESC); }
+    closeMenu(false);
+    window.scrollTo(0, 0);
+    if (!firstLoad || current !== null) {
+      var h1 = document.querySelector('[data-page="' + key + '"] h1');
+      if (h1) { h1.focus({ preventScroll: true }); }
+    }
+    current = key;
+    firstLoad = false;
+    onScroll();
+  }
+  window.addEventListener('hashchange', route);
+
+  /* Skip link */
+  document.getElementById('skip').addEventListener('click', function (e) {
+    e.preventDefault();
+    var h1 = document.querySelector('[data-page="' + keyFromHash() + '"] h1');
+    if (h1) { h1.focus(); }
+  });
+
+  /* Header scroll state */
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile menu */
+  function openMenu() {
+    menu.classList.add('open');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Close menu');
+    document.body.classList.add('menu-open');
+    var f = menu.querySelector('a');
+    if (f) { setTimeout(function () { f.focus(); }, 60); }
+  }
+  function closeMenu(returnFocus) {
+    if (!menu.classList.contains('open')) { return; }
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open menu');
+    document.body.classList.remove('menu-open');
+    if (returnFocus) { burger.focus(); }
+  }
+  burger.addEventListener('click', function () {
+    if (menu.classList.contains('open')) { closeMenu(true); } else { openMenu(); }
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { closeMenu(false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!menu.classList.contains('open')) { return; }
+    if (e.key === 'Escape') { closeMenu(true); return; }
+    if (e.key === 'Tab') {
+      var items = Array.prototype.slice.call(menu.querySelectorAll('a')).concat([burger]);
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('resize', function () { if (window.innerWidth > 980) { closeMenu(false); } });
+
+  /* Quote helper */
+  var TIPS = {
+    leak: { t: 'Before you call about a leak', l: ['Where you see water or damp, and whether it is steady or occasional.', 'Whether you can reach the shutoff valve for that fixture or the main valve.', 'A photo of the area, if you can take one safely.'] },
+    drain: { t: 'Before you call about a drain or clog', l: ['Which sink, tub, toilet or drain is affected, and whether more than one is.', 'Whether it is slow or fully blocked, and when it started.', 'Anything you have already tried.'] },
+    heater: { t: 'Before you call about a water heater', l: ['Whether it runs on gas or electricity, if you know.', 'What is happening: no hot water, not enough, leaking or making noise.', 'The age or label details on the tank, if easy to find.'] },
+    fixture: { t: 'Before you call about a fixture install', l: ['What you want installed or replaced: faucet, sink, toilet, shower or other.', 'Whether you already have the fixture or need to choose one.', 'The room and how easy it is to get at the pipes.'] },
+    heat: { t: 'Before you call about heating', l: ['The type of system you have, if you know: boiler, radiators, furnace or other.', 'What is happening: no heat, uneven heat, noises or leaks.', 'Whether the thermostat responds, and when the trouble began.'] },
+    other: { t: 'Not sure what you need?', l: ['Describe what you see, hear or smell, and where in the home it happens.', 'Mention when it started and whether it is getting worse.', 'That is enough to start. We can work out the rest on the call.'] }
+  };
+  function renderTip(box, k) {
+    var d = TIPS[k] || TIPS.other;
+    box.querySelector('h3').textContent = d.t;
+    var ul = box.querySelector('ul');
+    ul.innerHTML = '';
+    d.l.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.quote'), function (q) {
+    var box = q.querySelector('.qout');
+    var chips = Array.prototype.slice.call(q.querySelectorAll('.chip'));
+    renderTip(box, 'leak');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+        renderTip(box, c.getAttribute('data-k'));
+      });
+    });
+  });
+
+  /* Intro curtain (once per visit) */
+  var curtain = document.getElementById('curtain');
+  if (document.documentElement.classList.contains('intro')) {
+    try { sessionStorage.setItem('bz-intro', '1'); } catch (e) {}
+    setTimeout(function () { curtain.classList.add('out'); }, 1000);
+    setTimeout(function () { document.documentElement.classList.remove('intro'); }, 1700);
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>
