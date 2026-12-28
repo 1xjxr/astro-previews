@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East Madison Dental | Family dentist in Tenafly, NJ</title>
+<meta name="description" content="East Madison Dental is a multi-specialty family dental practice at 101 Piermont Road in Tenafly, NJ. Checkups, cosmetic care, implants and more under one roof.">
+<meta name="theme-color" content="#0b3a46">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b3a46;--ink2:#082b34;--teal:#0b7a82;--teal2:#0e929a;--sky:#e8f5f6;--sky2:#d3ecee;--mist:#f5fafa;
+  --coral:#ff7a5c;--text:#27474f;--line:#d6e6e8;--white:#fff;
+  --ease:cubic-bezier(.2,.8,.2,1);--max:1200px;--head:'Nunito','Segoe UI',system-ui,sans-serif;--body:'Nunito Sans','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--text);background:var(--white);overflow-x:hidden}
+body.lock{overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--head);color:var(--ink);line-height:1.1;letter-spacing:-.02em;padding-bottom:.08em}
+h1:focus{outline:none}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;z-index:400;transition:top .2s}
+.skip:focus{top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:20px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--coral);border-radius:2px}
+.dark .eyebrow{color:#8fdde2}
+section{position:relative}
+.sec{padding:112px 0}
+.sec.tint{background:var(--mist)}
+.sec.dark{background:var(--ink);color:#cfe3e6}
+.sec.dark h2,.sec.dark h3{color:#fff}
+.h2{font-size:clamp(34px,4.4vw,56px);max-width:18ch}
+.lead{font-size:1.15rem;max-width:62ch;margin-top:20px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;height:76px;display:flex;align-items:center;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
+.hdr.scrolled{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:1.25rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.mark svg{width:30px;height:30px;flex:none}
+.mark span{font-weight:600;color:var(--teal)}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.lk{position:relative;font-family:var(--head);font-weight:700;font-size:.98rem;color:var(--ink);padding:8px 0}
+.nav a.lk::after,.link::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:100%;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a.lk:hover::after,.nav a.lk[aria-current=page]::after,.link:hover::after{transform:scaleX(1)}
+.burger{display:none;width:48px;height:48px;border-radius:50%;background:var(--white);box-shadow:0 0 0 1.5px var(--line) inset;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:var(--ink);transition:transform .35s var(--ease),opacity .2s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:90;background:var(--ink);color:#fff;padding:110px 28px 40px;display:flex;flex-direction:column;gap:8px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility .4s}
+.panel.open{visibility:visible;opacity:1;transform:none}
+.panel a.pl{font-family:var(--head);font-weight:800;font-size:2.1rem;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff}
+.panel a.pl[aria-current=page]{color:#8fdde2}
+.panel .btn{margin-top:24px;align-self:flex-start}
+.panel .tel{margin-top:12px;color:#bfe0e3;font-weight:700}
+.hdr.menu-open .mark{color:#fff}.hdr.menu-open .mark span{color:#8fdde2}
+.hdr.menu-open{background:transparent;box-shadow:none;backdrop-filter:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;border-radius:999px;font-family:var(--head);font-weight:800;font-size:1rem;background:var(--teal);color:#fff;border:2px solid var(--teal);transition:background .3s,transform .3s var(--ease),box-shadow .3s,color .3s;cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink);box-shadow:0 10px 24px -10px rgba(11,58,70,.55);transform:translateY(-2px)}
+.btn .ar{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.btn.light:hover{background:var(--sky);color:var(--ink);border-color:var(--sky)}
+.btn.ghost-l{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost-l:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn.sm{min-height:46px;padding:10px 20px}
+.link{position:relative;display:inline-block;font-family:var(--head);font-weight:800;color:var(--teal);padding-bottom:4px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+
+/* pages */
+.js [data-page]:not(.is-active){display:none}
+[data-page]{padding-top:76px}
+.enter{animation:pageIn .35s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0}
+.js .reveal.in{opacity:1;animation:rise .85s var(--ease) var(--d,0ms) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{padding:72px 0 96px;background:radial-gradient(900px 500px at 85% 10%,var(--sky) 0,transparent 70%),linear-gradient(#fff,#fff);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(56px,7vw,96px);font-weight:800;padding-bottom:.14em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lead{font-size:1.2rem}
+.art{position:relative;aspect-ratio:1/1;width:100%;max-width:540px;margin-left:auto}
+.art .ring{position:absolute;border-radius:50%}
+.art .r1{inset:0;background:radial-gradient(circle at 30% 25%,#fff,var(--sky2))}
+.art .r2{inset:10%;border:1.5px dashed rgba(11,122,130,.35)}
+.art .r3{inset:22%;background:var(--sky);box-shadow:0 30px 60px -30px rgba(11,58,70,.35)}
+.art svg.tooth{position:absolute;inset:18%;width:64%;height:64%;filter:drop-shadow(0 18px 24px rgba(11,58,70,.18));animation:float 7s ease-in-out infinite}
+.art .spark{position:absolute;color:var(--coral);animation:twinkle 4s ease-in-out infinite}
+.art .chip-f{position:absolute;background:#fff;border-radius:16px;padding:12px 16px;font-family:var(--head);font-weight:800;font-size:.92rem;color:var(--ink);box-shadow:0 18px 36px -16px rgba(11,58,70,.4);display:flex;align-items:center;gap:10px;animation:float 8s ease-in-out infinite}
+.art .chip-f b{width:10px;height:10px;border-radius:50%;background:var(--coral);display:block}
+.art .c1{left:-2%;top:18%}.art .c2{right:-2%;bottom:16%;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+
+/* strip */
+.strip{background:var(--ink);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip .it{padding:28px 24px;border-left:1px solid rgba(255,255,255,.14)}
+.strip .it:first-child{border-left:0;padding-left:0}
+.strip small{display:block;font-family:var(--head);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;color:#8fdde2;margin-bottom:4px}
+.strip strong{font-family:var(--head);font-weight:700;font-size:1.05rem}
+
+/* cards */
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 28px;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 44px -26px rgba(11,58,70,.4);border-color:var(--sky2)}
+.card .ic{width:56px;height:56px;border-radius:18px;background:var(--sky);color:var(--teal);display:grid;place-items:center;margin-bottom:24px}
+.card .ic svg{width:28px;height:28px}
+.card h3{font-size:1.4rem;margin-bottom:10px}
+.tag{display:inline-block;margin-top:16px;font-family:var(--head);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;background:var(--sky);color:var(--teal)}
+
+/* comfort */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ticks li{display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-family:var(--head);font-weight:700;color:#fff;transition:background .3s,transform .4s var(--ease)}
+.ticks li:hover{background:rgba(255,255,255,.13);transform:translateY(-3px)}
+.ticks svg{width:20px;height:20px;color:#8fdde2;flex:none}
+
+/* steps */
+.steps{counter-reset:s}
+.step{position:relative;padding:32px 28px;border-radius:24px;background:#fff;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--head);font-weight:800;font-size:3.2rem;line-height:1;color:var(--sky2);display:block;margin-bottom:16px}
+.step h3{font-size:1.35rem;margin-bottom:8px}
+.note{display:flex;gap:20px;align-items:flex-start;margin-top:32px;padding:28px 32px;border-radius:24px;background:var(--sky);border:1px solid var(--sky2)}
+.note svg{width:32px;height:32px;color:var(--teal);flex:none;margin-top:2px}
+.note h3{font-size:1.2rem;margin-bottom:4px}
+
+/* band */
+.band{background:linear-gradient(135deg,var(--teal) 0,var(--ink) 100%);color:#fff;padding:104px 0;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.25)}
+.band::after{content:"";position:absolute;right:-40px;top:-40px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+.band .wrap{position:relative;z-index:1}
+.band h2{color:#fff;font-size:clamp(36px,5vw,64px);max-width:16ch}
+.band p{max-width:56ch;margin-top:18px;font-size:1.15rem;color:#d7ecee}
+
+/* inner page header */
+.phead{padding:88px 0 72px;background:radial-gradient(700px 360px at 90% 0,var(--sky) 0,transparent 70%)}
+.phead h1{font-size:clamp(46px,6.4vw,84px);font-weight:800;max-width:14ch}
+.phead .lead{font-size:1.2rem}
+
+/* services list */
+.group{margin-bottom:72px}
+.group:last-child{margin-bottom:0}
+.group h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:8px}
+.group>p{margin-bottom:28px;max-width:60ch}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:24px;align-items:center;padding:26px 8px;border-top:1px solid var(--line);transition:background .3s,padding .4s var(--ease)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{background:var(--mist);padding-left:20px;padding-right:20px}
+.row .n{font-family:var(--head);font-weight:800;color:var(--teal2);font-size:1.1rem}
+.row h3{font-size:1.35rem;margin-bottom:2px}
+.row .tag{margin:0;white-space:nowrap}
+
+/* about */
+.val h3{font-size:1.45rem;margin-bottom:10px}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.langs span{padding:6px 14px;border-radius:999px;background:var(--sky);color:var(--ink);font-family:var(--head);font-weight:700;font-size:.9rem}
+.panel-art{aspect-ratio:4/3;border-radius:32px;background:linear-gradient(145deg,var(--sky2),var(--sky) 60%,#fff);position:relative;overflow:hidden;border:1px solid var(--line)}
+.panel-art svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* contact */
+.visit{display:grid;grid-template-columns:.95fr 1.05fr;gap:32px;align-items:stretch}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:40px 36px;box-shadow:0 30px 50px -40px rgba(11,58,70,.4)}
+.vcard h2{font-size:1.9rem;margin-bottom:20px}
+.vcard .blk{padding:18px 0;border-top:1px solid var(--line)}
+.vcard .blk small{display:block;font-family:var(--head);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;color:var(--teal);margin-bottom:6px}
+.hours{display:grid;gap:6px}
+.hours div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dotted var(--line);padding-bottom:4px}
+.hours dt{font-weight:700;color:var(--ink)}
+.map{border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:var(--sky)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+
+/* footer */
+.ftr{background:var(--ink2);color:#a9c6ca;padding:80px 0 32px}
+.ftr .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px}
+.ftr h4{color:#fff;font-size:1rem;margin-bottom:14px;letter-spacing:.02em}
+.ftr .mark{color:#fff;margin-bottom:14px}.ftr .mark span{color:#8fdde2}
+.ftr li{margin-bottom:6px}
+.ftr a:hover{color:#fff}
+.ftr .hours div{border-color:rgba(255,255,255,.14)}.ftr .hours dt{color:#fff}
+.ftr .hours{font-size:.92rem}
+.ftr .fine{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:.9rem;color:#86a8ad}
+
+/* curtain */
+.curtain{position:fixed;inset:0;z-index:500;background:var(--ink);display:grid;place-items:center;color:#fff;transition:transform .7s var(--ease),opacity .7s}
+.curtain .mark{color:#fff;font-size:2rem;animation:rise .8s var(--ease) backwards}.curtain .mark span{color:#8fdde2}
+.curtain .mark svg{width:44px;height:44px}
+.curtain.hide{transform:translateY(-100%);opacity:.6}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .35s var(--ease),visibility .35s}
+.modal.open{visibility:visible;opacity:1}
+.backdrop{position:absolute;inset:0;background:rgba(8,43,52,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dialog{position:relative;width:100%;max-width:660px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:28px;padding:40px 36px 32px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);transform:translateY(28px) scale(.97);transition:transform .45s var(--ease)}
+.modal.open .dialog{transform:none}
+.dialog:focus{outline:none}
+.dialog h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px;padding-right:48px}
+.x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--sky);display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}
+.x:hover{background:var(--sky2);transform:rotate(90deg)}
+.x svg{width:18px;height:18px}
+fieldset{border:0;margin-top:24px}
+legend{font-family:var(--head);font-weight:800;color:var(--ink);margin-bottom:10px;font-size:1rem;padding:0}
+legend span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-family:var(--head);font-weight:700;font-size:.95rem;color:var(--ink);transition:background .25s,color .25s,border-color .25s,transform .3s var(--ease)}
+.chip:hover:not(:disabled){border-color:var(--teal);transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.chip.day{border-radius:16px;display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:92px}
+.chip.day small{font-weight:600;font-size:.78rem;opacity:.8}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld label{display:block;font-family:var(--head);font-weight:700;color:var(--ink);font-size:.92rem;margin-bottom:6px}
+.fld input{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);padding:12px 16px;font:inherit;color:var(--ink);background:#fff;transition:border-color .25s,box-shadow .25s}
+.fld input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(14,146,154,.18)}
+.fld input[aria-invalid=true]{border-color:#c8432a}
+.err{color:#b23a22;font-size:.88rem;font-weight:600;margin-top:6px;min-height:0}
+.err:empty{display:none}
+.submit{width:100%;justify-content:center;min-height:60px;font-size:1.1rem;margin-top:28px}
+.pnote{margin-top:16px;font-size:.86rem;color:#58757c;text-align:center}
+.done{text-align:center;padding:16px 0 8px}
+.done[hidden]{display:none}
+.check{width:88px;height:88px;margin:0 auto 20px;border-radius:50%;background:var(--sky);display:grid;place-items:center}
+.check svg{width:48px;height:48px}
+.check path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .7s .25s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h2{padding-right:0}
+.sum{margin:24px 0;text-align:left;background:var(--mist);border:1px solid var(--line);border-radius:18px;padding:8px 20px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sum div:last-child{border:0}
+.sum dt{color:var(--teal);font-weight:700;font-family:var(--head)}
+.sum dd{color:var(--ink);font-weight:700;text-align:right}
+
+/* responsive */
+@media (max-width:1020px){
+  .nav{display:none}.burger{display:flex}
+  .hero .wrap,.split,.visit{grid-template-columns:1fr}
+  .art{margin:0 auto;max-width:440px}
+  .g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}
+  .ftr .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  body{font-size:16.5px}
+  .sec{padding:80px 0}.band{padding:80px 0}
+  .g4,.g3,.g2{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr}
+  .strip .it{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding:18px 0}.strip .it:first-child{border-top:0}
+  .ticks{grid-template-columns:1fr}
+  .row{grid-template-columns:40px 1fr;gap:14px}.row .tag{grid-column:2;justify-self:start}
+  .fields{grid-template-columns:1fr}
+  .dialog{padding:32px 20px 24px;border-radius:22px}
+  .ftr .cols{grid-template-columns:1fr}
+  .vcard{padding:28px 22px}
+  .art .c1{left:0}.art .c2{right:0}
+  .hdr .btn.sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1}
+  .check path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content" id="skip">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#/" aria-label="East Madison Dental, home">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 40C80 22 40 26 40 70c0 30 16 48 20 80 3 22 18 26 24 0 4-18 10-24 16-24s12 6 16 24c6 26 21 22 24 0 4-32 20-50 20-80 0-44-40-48-60-30z" fill="#0b7a82"/></svg>
+      East Madison <span>Dental</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="lk" href="#/">Home</a>
+      <a class="lk" href="#/services">Services</a>
+      <a class="lk" href="#/about">About</a>
+      <a class="lk" href="#/contact">Contact</a>
+      <a class="btn sm" href="#/contact" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="panel" id="panel" aria-label="Menu">
+  <a class="pl" href="#/">Home</a>
+  <a class="pl" href="#/services">Services</a>
+  <a class="pl" href="#/about">About</a>
+  <a class="pl" href="#/contact">Contact</a>
+  <a class="btn light" href="#/contact" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></a>
+  <a class="tel" href="tel:+12017351190">Call +1 201-735-1190</a>
+</div>
+
+<main id="content">
+
+<!-- HOME -->
+<section data-page="home" aria-label="Home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow reveal">Family dentistry in Tenafly</p>
+        <h1 tabindex="-1" class="reveal" style="--d:80ms">Gentle care for the <em>whole family.</em></h1>
+        <p class="lead reveal" style="--d:160ms">A multi-specialty dental practice on Piermont Road. From checkups and cleanings to implants and oral surgery, your care stays under one roof.</p>
+        <div class="btns reveal" style="--d:240ms">
+          <a class="btn" href="#/contact" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="tel:+12017351190">Call now</a>
+        </div>
+      </div>
+      <div class="art reveal" style="--d:200ms" aria-hidden="true">
+        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+        <svg class="tooth" viewBox="0 0 200 200"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfeaec"/></linearGradient></defs><path d="M100 40C80 22 40 26 40 70c0 30 16 48 20 80 3 22 18 26 24 0 4-18 10-24 16-24s12 6 16 24c6 26 21 22 24 0 4-32 20-50 20-80 0-44-40-48-60-30z" fill="url(#tg)" stroke="#0b7a82" stroke-width="3" stroke-linejoin="round"/><path d="M62 56c4-12 18-16 28-10" fill="none" stroke="#0b7a82" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>
+        <svg class="spark" style="left:12%;top:10%;width:34px;height:34px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z"/></svg>
+        <svg class="spark" style="right:14%;top:22%;width:22px;height:22px;animation-delay:-1.5s;color:#0e929a" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z"/></svg>
+        <svg class="spark" style="right:20%;bottom:8%;width:28px;height:28px;animation-delay:-2.5s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z"/></svg>
+        <div class="chip-f c1"><b></b>Family friendly</div>
+        <div class="chip-f c2"><b></b>Open Saturdays</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <div class="it"><small>Visit us</small><strong>101 Piermont Road, Tenafly, NJ 07670</strong></div>
+      <div class="it"><small>Hours</small><strong>Open Monday to Saturday</strong></div>
+      <div class="it"><small>Call</small><strong><a href="tel:+12017351190">+1 201-735-1190</a></strong></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow reveal">Services</p><h2 class="h2 reveal">Everyday care and more, in one place.</h2></div>
+        <a class="link reveal" href="#/services">See all services &rarr;</a>
+      </div>
+      <div class="grid g4" data-stagger>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></div>
+          <h3>Checkups &amp; cleanings</h3><p>Regular visits that keep small things small and smiles fresh.</p><span class="tag">Ask in shop</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5c1 1.6 2.100 2.200 3.500 2.200s2.500-.6 3.500-2.200"/></svg></div>
+          <h3>Kids dentistry</h3><p>Friendly, patient visits that help children feel at ease.</p><span class="tag">Ask in shop</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 17v4M17 19h4" stroke-linecap="round"/></svg></div>
+          <h3>Teeth whitening</h3><p>A brighter smile, planned around your teeth and your goals.</p><span class="tag">Ask in shop</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></div>
+          <h3>Emergency visits</h3><p>Pain or a broken tooth? Call us and we will help you from there.</p><span class="tag">Ask in shop</span>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec dark">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow reveal">Comfort</p>
+        <h2 class="h2 reveal" style="--d:80ms">A visit that feels like a moment to unwind.</h2>
+        <p class="lead reveal" style="--d:160ms">Dental care should not be something to dread. We add small comforts so you can settle in and relax.</p>
+        <div class="btns reveal" style="--d:220ms"><a class="btn light" href="#/contact" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+      <ul class="ticks" data-stagger>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Soothing eye masks</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Nourishing lip treatments</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Moisturizing gloves</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Noise-canceling headphones</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Calming aromatherapy</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Bright, welcoming rooms</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec tint">
+    <div class="wrap">
+      <p class="eyebrow reveal">New patients</p>
+      <h2 class="h2 reveal" style="--d:80ms">New here? Start with a simple hello.</h2>
+      <div class="grid g3" style="margin-top:48px" data-stagger>
+        <article class="step"><h3>Reach out</h3><p>Request a time online or call the office. Tell us what you need and who the visit is for.</p></article>
+        <article class="step"><h3>Visit and talk</h3><p>Meet the team, ask your questions and let us look at your needs without any rush.</p></article>
+        <article class="step"><h3>Plan together</h3><p>We explain your options in plain language, then you decide what feels right.</p></article>
+      </div>
+      <div class="note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div><h3>Insurance</h3><p>Please call us to confirm which plans are accepted before your visit: <a class="link" href="tel:+12017351190">+1 201-735-1190</a>.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2 class="reveal">Ready when you are.</h2>
+      <p class="reveal" style="--d:80ms">Send a quick request and the office will follow up. Or call us and talk to a real person.</p>
+      <div class="btns reveal" style="--d:160ms">
+        <a class="btn light" href="#/contact" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost-l" href="tel:+12017351190">Call now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section data-page="services" aria-label="Services">
+  <div class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1 tabindex="-1">Complete dental care, under one roof.</h1>
+      <p class="lead">General, cosmetic and specialty care in a single practice, so you do not have to juggle referrals. Ask us about pricing and what fits your needs.</p>
+    </div>
+  </div>
+  <div class="sec" style="padding-top:48px">
+    <div class="wrap">
+      <div class="group reveal">
+        <h2>Everyday care</h2><p>The routine visits that keep the whole family healthy.</p>
+        <div class="row"><span class="n">01</span><div><h3>Checkups &amp; cleanings</h3><p>Regular exams and cleanings to keep teeth and gums in good shape.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="row"><span class="n">02</span><div><h3>Fillings</h3><p>Repairs for teeth affected by decay, planned with comfort in mind.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="row"><span class="n">03</span><div><h3>Kids dentistry</h3><p>Gentle, friendly care for younger patients.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="row"><span class="n">04</span><div><h3>Emergency visits</h3><p>Call us if you have pain or a damaged tooth and we will guide you.</p></div><span class="tag">Ask in shop</span></div>
+      </div>
+      <div class="group reveal">
+        <h2>Cosmetic &amp; restorative</h2><p>Improve how your smile looks and works.</p>
+        <div class="row"><span class="n">05</span><div><h3>Teeth whitening</h3><p>Options to brighten your smile, discussed with you first.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="row"><span class="n">06</span><div><h3>Cosmetic dentistry</h3><p>Treatments designed around the look you want.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="row"><span class="n">07</span><div><h3>Crowns</h3><p>Restorations made with the help of an on-site dental lab.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="row"><span class="n">08</span><div><h3>Dental implants</h3><p>A long-term option for replacing missing teeth. Ask us if it suits you.</p></div><span class="tag">Ask in shop</span></div>
+      </div>
+      <div class="group reveal">
+        <h2>Specialty care</h2><p>In-house specialists for more involved treatment.</p>
+        <div class="row"><span class="n">09</span><div><h3>Gum care</h3><p>Periodontal care focused on the health of your gums.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="row"><span class="n">10</span><div><h3>Root canal care</h3><p>Endodontic treatment explained clearly, step by step.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="row"><span class="n">11</span><div><h3>Oral surgery</h3><p>Surgical care handled in the same practice you already know.</p></div><span class="tag">Ask in shop</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2 class="reveal">Not sure what you need?</h2>
+      <p class="reveal" style="--d:80ms">Pick the closest option and we will sort out the details together. Please call to confirm accepted insurance plans.</p>
+      <div class="btns reveal" style="--d:160ms"><a class="btn light" href="#/contact" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section data-page="about" aria-label="About">
+  <div class="phead">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1 tabindex="-1">A dental practice built around calm.</h1>
+      <p class="lead">East Madison Dental is a multi-specialty practice at 101 Piermont Road in Tenafly, New Jersey, caring for patients of all ages.</p>
+    </div>
+  </div>
+  <div class="sec" style="padding-top:48px">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow reveal">Our approach</p>
+        <h2 class="h2 reveal" style="--d:80ms">Clear answers, comfortable visits.</h2>
+        <p class="lead reveal" style="--d:160ms">We explain what we see, talk through your options and never rush a decision. The practice also has offices in Dumont and Englewood.</p>
+        <div class="btns reveal" style="--d:220ms"><a class="link" href="#/services">Explore services &rarr;</a></div>
+      </div>
+      <div class="panel-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="90" r="130" fill="none" stroke="#0b7a82" stroke-opacity=".25" stroke-dasharray="4 8"/><circle cx="300" cy="90" r="80" fill="#fff" fill-opacity=".6"/><circle cx="80" cy="250" r="110" fill="#0e929a" fill-opacity=".14"/><path d="M200 80c-24-22-72-16-72 34 0 36 18 56 24 94 4 26 22 30 28 0 4-20 10-26 20-26s16 6 20 26c6 30 24 26 28 0 6-38 24-58 24-94 0-50-48-56-72-34z" transform="translate(-6 -10)" fill="#fff" stroke="#0b7a82" stroke-width="3"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="sec tint">
+    <div class="wrap">
+      <p class="eyebrow reveal">What to expect</p>
+      <h2 class="h2 reveal" style="--d:80ms">Three things we care about.</h2>
+      <div class="grid g3" style="margin-top:48px" data-stagger>
+        <article class="card val"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></div><h3>Everything under one roof</h3><p>General dentists and specialists work in the same practice, so referrals are simpler and care stays connected.</p></article>
+        <article class="card val"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Care in your language</h3><p>We can speak with you in several languages, and offer translation for others.</p><div class="langs"><span>English</span><span>Spanish</span><span>Korean</span><span>Hindi</span><span>French</span><span>Tagalog</span><span>Italian</span></div></article>
+        <article class="card val"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Modern technology</h3><p>Digital imaging and an on-site dental lab help make treatment precise and let us show you what we see.</p></article>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2 class="reveal">Come say hello.</h2>
+      <p class="reveal" style="--d:80ms">New patients are always welcome. Request a visit and we will take it from there.</p>
+      <div class="btns reveal" style="--d:160ms"><a class="btn light" href="#/contact" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section data-page="contact" aria-label="Contact">
+  <div class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 tabindex="-1">Visit us in Tenafly.</h1>
+      <p class="lead">Find us on Piermont Road, or call to ask a question, confirm insurance or arrange a visit.</p>
+    </div>
+  </div>
+  <div class="sec" style="padding-top:40px">
+    <div class="wrap">
+      <div class="visit">
+        <div class="vcard reveal">
+          <h2>Visit the office</h2>
+          <div class="blk"><small>Address</small><address style="font-style:normal;color:var(--ink);font-weight:700">East Madison Dental<br>101 Piermont Road<br>Tenafly, NJ 07670</address></div>
+          <div class="blk"><small>Hours</small>
+            <dl class="hours">
+              <div><dt>Monday</dt><dd>8:00 am &ndash; 4:00 pm</dd></div>
+              <div><dt>Tuesday</dt><dd>11:00 am &ndash; 6:00 pm</dd></div>
+              <div><dt>Wednesday</dt><dd>9:00 am &ndash; 4:00 pm</dd></div>
+              <div><dt>Thursday</dt><dd>8:00 am &ndash; 5:00 pm</dd></div>
+              <div><dt>Friday</dt><dd>11:00 am &ndash; 5:00 pm</dd></div>
+              <div><dt>Saturday</dt><dd>8:00 am &ndash; 1:00 pm</dd></div>
+              <div><dt>Sunday</dt><dd>Closed</dd></div>
+            </dl>
+          </div>
+          <div class="blk"><small>Phone</small><a class="link" href="tel:+12017351190" style="font-size:1.2rem">+1 201-735-1190</a></div>
+          <div class="blk"><small>Insurance</small><p>Please call to confirm accepted plans before your visit.</p></div>
+          <div class="btns" style="margin-top:12px">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=101%20Piermont%20Road%2C%20Tenafly%2C%20NJ%2007670" target="_blank" rel="noopener">Get directions <span class="ar" aria-hidden="true">&rarr;</span></a>
+            <a class="btn ghost" href="#/contact" data-book>Book now</a>
+          </div>
+        </div>
+        <div class="map reveal" style="--d:100ms">
+          <iframe title="Map showing 101 Piermont Road, Tenafly, NJ" src="https://maps.google.com/maps?q=101+Piermont+Road%2C+Tenafly%2C+NJ+07670&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <p class="lead reveal" style="margin-top:48px">We welcome neighbors from Cresskill, Demarest, Closter, Alpine and Norwood.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="mark" href="#/"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 40C80 22 40 26 40 70c0 30 16 48 20 80 3 22 18 26 24 0 4-18 10-24 16-24s12 6 16 24c6 26 21 22 24 0 4-32 20-50 20-80 0-44-40-48-60-30z" fill="#8fdde2"/></svg>East Madison <span>Dental</span></a>
+        <address style="font-style:normal">101 Piermont Road<br>Tenafly, NJ 07670</address>
+        <p style="margin-top:10px"><a href="tel:+12017351190">+1 201-735-1190</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul><li><a href="#/">Home</a></li><li><a href="#/services">Services</a></li><li><a href="#/about">About</a></li><li><a href="#/contact">Contact</a></li></ul>
+      </div>
+      <div style="grid-column:span 2">
+        <h4>Hours</h4>
+        <dl class="hours">
+          <div><dt>Mon</dt><dd>8:00 am &ndash; 4:00 pm</dd></div>
+          <div><dt>Tue</dt><dd>11:00 am &ndash; 6:00 pm</dd></div>
+          <div><dt>Wed</dt><dd>9:00 am &ndash; 4:00 pm</dd></div>
+          <div><dt>Thu</dt><dd>8:00 am &ndash; 5:00 pm</dd></div>
+          <div><dt>Fri</dt><dd>11:00 am &ndash; 5:00 pm</dd></div>
+          <div><dt>Sat</dt><dd>8:00 am &ndash; 1:00 pm</dd></div>
+          <div><dt>Sun</dt><dd>Closed</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="fine">This is a free preview website made for East Madison Dental.</p>
+  </div>
+</footer>
+
+<!-- BOOKING DIALOG -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="backdrop" id="backdrop"></div>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="bk-title" aria-describedby="bk-intro" tabindex="-1" id="dialog">
+    <button class="x" type="button" id="bkClose" aria-label="Close booking"><svg viewBox="0 0 24 24" fill="none" stroke="#0b3a46" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <form id="bookForm" novalidate>
+      <h2 id="bk-title">Request a booking</h2>
+      <p id="bk-intro">Choose a service, a day and a time of day. The office will confirm the exact time with you.</p>
+      <fieldset><legend><span>1</span>Service</legend><div class="chips" id="gService"></div><p class="err" id="eService" role="alert"></p></fieldset>
+      <fieldset><legend><span>2</span>Day</legend><div class="chips" id="gDay"></div><p class="err" id="eDay" role="alert"></p></fieldset>
+      <fieldset><legend><span>3</span>Time of day</legend><div class="chips" id="gTime"></div><p class="err" id="eTime" role="alert"></p></fieldset>
+      <fieldset><legend><span>4</span>Your details</legend>
+        <div class="fields">
+          <div class="fld"><label for="bkName">Name</label><input id="bkName" type="text" autocomplete="name" aria-describedby="eName"><p class="err" id="eName" role="alert"></p></div>
+          <div class="fld"><label for="bkPhone">Phone</label><input id="bkPhone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="ePhone"><p class="err" id="ePhone" role="alert"></p></div>
+        </div>
+      </fieldset>
+      <button class="btn submit" type="submit">Request booking <span class="ar" aria-hidden="true">&rarr;</span></button>
+      <p class="pnote">This is a preview of how booking will work on the live site. Nothing is sent yet.</p>
+    </form>
+    <div class="done" id="bookDone" hidden>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#0b7a82" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+      <h2 id="doneTitle" tabindex="-1">Request ready</h2>
+      <p>Thank you. Here is a summary of your request.</p>
+      <dl class="sum" id="sum"></dl>
+      <button class="btn" type="button" id="doneBtn">Done</button>
+      <p class="pnote">This is a preview of how booking will work on the live site. Nothing is sent yet.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SHOP_PHONE = "12017351190";
+  var SERVICES = ["Checkups & cleanings","Fillings","Kids dentistry","Emergency visits","Teeth whitening","Cosmetic dentistry","Crowns","Dental implants","Gum care","Root canal care","Oral surgery"];
+  var TIMES = ["Morning","Afternoon","Evening"];
+  var NAME = "East Madison Dental";
+  var root = document.documentElement;
+  root.classList.add("js");
+  var body = document.body;
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* header scroll */
+  var hdr = $("#hdr");
+  function onScroll(){ hdr.classList.toggle("scrolled", window.scrollY > 10); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* focus trap helper */
+  function focusables(el){
+    return $$('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])', el).filter(function(n){ return n.offsetParent !== null || n === document.activeElement; });
+  }
+  function trap(e, el){
+    if(e.key !== "Tab") return;
+    var f = focusables(el); if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && (document.activeElement === first || document.activeElement === el)){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+
+  /* reveal */
+  $$("[data-stagger]").forEach(function(p){
+    Array.prototype.forEach.call(p.children, function(c,i){ c.classList.add("reveal"); c.style.setProperty("--d", (i*90)+"ms"); });
+  });
+  var io = null;
+  if("IntersectionObserver" in window){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+    $$(".reveal").forEach(function(el){ io.observe(el); });
+  } else { $$(".reveal").forEach(function(el){ el.classList.add("in"); }); }
+
+  /* router */
+  var pages = $$("[data-page]");
+  var titles = {home:NAME+" | Family dentist in Tenafly, NJ", services:"Services | "+NAME, about:"About | "+NAME, contact:"Contact | "+NAME};
+  var navLinks = $$('.nav a.lk, .panel a.pl');
+  var firstRoute = true;
+  function currentName(){
+    var h = (location.hash || "").replace(/^#\/?/, "").replace(/\/$/, "");
+    if(h === "") return "home";
+    return titles.hasOwnProperty(h) ? h : "home";
+  }
+  function route(){
+    var name = currentName();
+    pages.forEach(function(p){
+      var on = p.getAttribute("data-page") === name;
+      p.classList.toggle("is-active", on);
+      p.classList.remove("enter");
+      if(on){ void p.offsetWidth; p.classList.add("enter"); }
+    });
+    document.title = titles[name];
+    navLinks.forEach(function(a){
+      var t = a.getAttribute("href").replace(/^#\/?/, "") || "home";
+      if(t === name) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+    closeMenu(true);
+    var h1 = $('[data-page="'+name+'"] h1');
+    if(h1 && !firstRoute){ h1.focus({preventScroll:true}); }
+    firstRoute = false;
+    // make sure revealed items on this page are handled
+    $$('[data-page="'+name+'"] .reveal').forEach(function(el){ if(!io){ el.classList.add("in"); } });
+  }
+  window.addEventListener("hashchange", route);
+  route();
+  $("#skip").addEventListener("click", function(e){
+    e.preventDefault();
+    var h1 = $('[data-page].is-active h1'); if(h1) h1.focus();
+  });
+
+  /* mobile menu */
+  var burger = $("#burger"), panel = $("#panel");
+  function openMenu(){
+    panel.classList.add("open"); hdr.classList.add("menu-open"); body.classList.add("lock");
+    burger.setAttribute("aria-expanded","true"); burger.setAttribute("aria-label","Close menu");
+    var f = $("a", panel); if(f) setTimeout(function(){ f.focus(); }, 60);
+  }
+  function closeMenu(silent){
+    if(!panel.classList.contains("open")) return;
+    panel.classList.remove("open"); hdr.classList.remove("menu-open");
+    if(!modal.classList.contains("open")) body.classList.remove("lock");
+    burger.setAttribute("aria-expanded","false"); burger.setAttribute("aria-label","Open menu");
+    if(!silent) burger.focus();
+  }
+  burger.addEventListener("click", function(){ panel.classList.contains("open") ? closeMenu() : openMenu(); });
+  panel.addEventListener("keydown", function(e){ trap(e, panel); });
+  burger.addEventListener("keydown", function(e){
+    if(e.key === "Tab" && panel.classList.contains("open")){
+      var f = focusables(panel);
+      if(e.shiftKey){ e.preventDefault(); f[f.length-1].focus(); } else { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  window.addEventListener("resize", function(){ if(window.innerWidth > 1020) closeMenu(true); });
+
+  /* booking dialog */
+  var modal = $("#modal"), dialog = $("#dialog"), form = $("#bookForm"), done = $("#bookDone");
+  var state = {service:"", day:"", time:""};
+  var lastFocus = null;
+  var gService = $("#gService"), gDay = $("#gDay"), gTime = $("#gTime");
+
+  function mkChip(label, group, cls, sub, disabled){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (cls ? " " + cls : "");
+    b.setAttribute("aria-pressed","false");
+    b.setAttribute("data-val", label + (sub && !disabled ? ", " + sub : ""));
+    if(sub){
+      var s1 = document.createElement("span"); s1.textContent = label;
+      var s2 = document.createElement("small"); s2.textContent = disabled ? "Closed" : sub;
+      b.appendChild(s1); b.appendChild(s2);
+    } else { b.textContent = label; }
+    if(disabled) b.disabled = true;
+    b.addEventListener("click", function(){
+      $$(".chip", group.el).forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      state[group.key] = b.getAttribute("data-val");
+      setErr(group.err, "");
+    });
+    return b;
+  }
+  function setErr(id, msg){ var e = $("#"+id); e.textContent = msg; }
+  function buildChips(){
+    state = {service:"", day:"", time:""};
+    gService.innerHTML = ""; gDay.innerHTML = ""; gTime.innerHTML = "";
+    var gs = {el:gService, key:"service", err:"eService"}, gd = {el:gDay, key:"day", err:"eDay"}, gt = {el:gTime, key:"time", err:"eTime"};
+    SERVICES.forEach(function(s){ gService.appendChild(mkChip(s, gs)); });
+    for(var i=0;i<7;i++){
+      var d = new Date(); d.setDate(d.getDate()+i);
+      var label = i === 0 ? "Today" : i === 1 ? "Tomorrow" : d.toLocaleDateString("en-US",{weekday:"long"});
+      var sub = d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+      gDay.appendChild(mkChip(label, gd, "day", sub, d.getDay() === 0));
+    }
+    TIMES.forEach(function(t){ gTime.appendChild(mkChip(t, gt)); });
+  }
+  function resetForm(){
+    form.reset(); buildChips();
+    ["eService","eDay","eTime","eName","ePhone"].forEach(function(id){ setErr(id,""); });
+    $("#bkName").removeAttribute("aria-invalid"); $("#bkPhone").removeAttribute("aria-invalid");
+    form.hidden = false; done.hidden = true;
+  }
+  function openModal(trigger){
+    if(panel.classList.contains("open")){ lastFocus = burger; closeMenu(true); } else { lastFocus = trigger || document.activeElement; }
+    resetForm();
+    modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); body.classList.add("lock");
+    dialog.scrollTop = 0;
+    setTimeout(function(){ dialog.focus(); }, 50);
+  }
+  function closeModal(){
+    if(!modal.classList.contains("open")) return;
+    modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); body.classList.remove("lock");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $$("[data-book]").forEach(function(b){
+    b.addEventListener("click", function(e){ e.preventDefault(); openModal(b); });
+  });
+  $("#bkClose").addEventListener("click", closeModal);
+  $("#backdrop").addEventListener("click", closeModal);
+  $("#doneBtn").addEventListener("click", closeModal);
+  dialog.addEventListener("keydown", function(e){ trap(e, dialog); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(modal.classList.contains("open")) closeModal();
+      else if(panel.classList.contains("open")) closeMenu();
+    }
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ok = true, firstBad = null;
+    var name = $("#bkName").value.trim(), phone = $("#bkPhone").value.trim();
+    var digits = phone.replace(/\D/g, "");
+    function bad(id, msg, el){ setErr(id, msg); ok = false; if(!firstBad) firstBad = el; }
+    ["eService","eDay","eTime","eName","ePhone"].forEach(function(id){ setErr(id,""); });
+    $("#bkName").removeAttribute("aria-invalid"); $("#bkPhone").removeAttribute("aria-invalid");
+    if(!state.service) bad("eService","Please pick the service you are interested in.", gService.firstChild);
+    if(!state.day) bad("eDay","Please choose a day that suits you.", gDay.firstChild);
+    if(!state.time) bad("eTime","Please choose a time of day.", gTime.firstChild);
+    if(name.length < 2){ bad("eName","Please tell us your name.", $("#bkName")); $("#bkName").setAttribute("aria-invalid","true"); }
+    if(digits.length < 10){ bad("ePhone","Please enter a phone number with at least 10 digits.", $("#bkPhone")); $("#bkPhone").setAttribute("aria-invalid","true"); }
+    if(!ok){ if(firstBad) firstBad.focus(); return; }
+
+    var sum = $("#sum"); sum.innerHTML = "";
+    [["Service",state.service],["Day",state.day],["Time of day",state.time],["Name",name],["Phone",phone]].forEach(function(r){
+      var row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = r[0]; dd.textContent = r[1]; row.appendChild(dt); row.appendChild(dd); sum.appendChild(row);
+    });
+    form.hidden = true; done.hidden = false; dialog.scrollTop = 0;
+    $("#doneTitle").focus({preventScroll:true});
+
+    if(SHOP_PHONE){
+      var msg = "Hello " + NAME + ", I would like to request an appointment.\nService: " + state.service + "\nDay: " + state.day + "\nTime of day: " + state.time + "\nName: " + name + "\nPhone: " + phone;
+      var a = document.createElement("a");
+      a.href = "sms:+" + SHOP_PHONE + "?&body=" + encodeURIComponent(msg);
+      a.style.display = "none"; document.body.appendChild(a); a.click();
+      setTimeout(function(){ document.body.removeChild(a); }, 500);
+    }
+  });
+
+  /* intro curtain, once per visit */
+  try{
+    var seen = sessionStorage.getItem("emd-intro");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!seen && !reduce){
+      sessionStorage.setItem("emd-intro","1");
+      var c = document.createElement("div");
+      c.className = "curtain"; c.setAttribute("aria-hidden","true");
+      c.innerHTML = '<div class="mark"><svg viewBox="0 0 200 200"><path d="M100 40C80 22 40 26 40 70c0 30 16 48 20 80 3 22 18 26 24 0 4-18 10-24 16-24s12 6 16 24c6 26 21 22 24 0 4-32 20-50 20-80 0-44-40-48-60-30z" fill="#8fdde2"/></svg>East Madison <span>Dental</span></div>';
+      document.body.appendChild(c);
+      setTimeout(function(){ c.classList.add("hide"); }, 1000);
+      setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); }, 1800);
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
