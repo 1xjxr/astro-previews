@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John J. Choi DDS | Dentist in Englewood Cliffs, NJ</title>
+<meta name="description" content="John J. Choi DDS is a dental practice at 210 Sylvan Avenue in Englewood Cliffs, NJ. Checkups and cleanings, fillings, whitening, emergency visits and kids dentistry. Call or request a booking online.">
+<meta name="theme-color" content="#0B2F3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B2F3A;--ink2:#123F4C;--teal:#0A7A85;--teal-d:#075E67;--sky:#E8F5F7;--sky2:#CFE9ED;
+  --white:#fff;--coral:#F26B4F;--muted:#47636D;--line:#D8E7EA;
+  --ease:cubic-bezier(.2,.8,.2,1);--max:1200px;
+  --display:"Nunito","Nunito Sans",system-ui,sans-serif;--body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--white);overflow-x:hidden}
+body.lock{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;letter-spacing:-.02em;padding-bottom:.08em}
+p{max-width:65ch}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+h1:focus,h2:focus{outline:none}
+.container{width:min(var(--max),100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:300;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;transition:top .2s var(--ease)}
+.skip:focus{top:16px}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* curtain */
+.curtain{position:fixed;inset:0;z-index:250;background:var(--ink);color:#fff;display:none;place-items:center;text-align:center;transition:transform .7s var(--ease)}
+.curtain.show{display:grid}
+.curtain.out{transform:translateY(-100%)}
+.curtain span{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,52px);letter-spacing:-.02em;animation:rise .8s var(--ease) both}
+.curtain small{display:block;margin-top:8px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky2)}
+
+/* header */
+.header{position:fixed;inset:0 0 auto 0;z-index:60;height:76px;transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+.header.scrolled{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.header .container{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.wordmark .icon{width:30px;height:30px;color:var(--teal);stroke-width:1.9}
+.wordmark b{color:var(--teal)}
+.nav{display:flex;gap:32px}
+.nav a,.footer-links a{position:relative;text-decoration:none;font-weight:700;font-size:16px;padding:8px 0}
+.nav a::after,.footer-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a[aria-current=page]::after,.footer-links a:hover::after{transform:scaleX(1)}
+.head-actions{display:flex;align-items:center;gap:12px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;align-items:center;justify-content:center;position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:2px;background:var(--ink);border-radius:2px;transition:transform .35s var(--ease),opacity .2s}
+.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:28px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:55;background:var(--sky);padding:108px 24px 32px;display:flex;flex-direction:column;gap:8px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s;overflow:auto}
+.mmenu.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.mmenu a.mlink{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,52px);text-decoration:none;padding:6px 0;border-bottom:1px solid var(--sky2);letter-spacing:-.02em}
+.mmenu a[aria-current=page]{color:var(--teal)}
+.mmenu .m-actions{margin-top:auto;padding-top:24px;display:grid;gap:12px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:2px solid transparent;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.btn .icon{width:20px;height:20px;transition:transform .35s var(--ease)}
+.btn:hover .icon.arr{transform:translateX(5px)}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px -8px rgba(10,122,133,.6)}
+.btn-primary:hover{background:var(--teal-d)}
+.btn-ghost{border-color:var(--ink);background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--sky)}
+.btn-outline-light{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-outline-light:hover{background:#fff;color:var(--ink)}
+.btn-sm{min-height:44px;padding:0 22px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:var(--teal-d);border-bottom:2px solid var(--sky2);padding:6px 0;transition:border-color .3s var(--ease),gap .3s var(--ease)}
+.link-arrow:hover{border-color:var(--teal);gap:14px}
+
+/* pages */
+.page{display:block}
+.page.is-hidden{display:none}
+.page.enter{animation:rise .35s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.reveal{opacity:1;transform:none}
+.has-js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.has-js .reveal.in{opacity:1;transform:none}
+
+section.band{padding:clamp(72px,10vw,128px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin-bottom:20px}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--coral)}
+.dark .eyebrow{color:var(--sky2)}
+h2{font-size:clamp(34px,4.6vw,56px)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);margin-top:20px}
+.dark{background:var(--ink);color:#fff}
+.dark .lead{color:var(--sky2)}
+.soft{background:var(--sky)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+
+/* hero */
+.hero{position:relative;padding:150px 0 clamp(64px,9vw,112px);background:radial-gradient(900px 500px at 85% 10%,var(--sky2),transparent 60%),linear-gradient(180deg,var(--sky),#fff);overflow:hidden}
+.hero .container{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(56px,8.4vw,104px);line-height:1.02;padding-bottom:.14em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .lead{max-width:48ch;margin-bottom:36px}
+.art{position:relative;width:100%;max-width:460px;margin-inline:auto;aspect-ratio:1}
+.art svg{width:100%;height:100%;overflow:visible}
+.art .float{animation:float 7s ease-in-out infinite;transform-origin:center}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.art .ring{transform-origin:center;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* facts */
+.facts{border-block:1px solid var(--line);background:#fff}
+.facts .container{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{display:flex;gap:16px;align-items:center;padding:28px 24px;border-left:1px solid var(--line);text-decoration:none}
+.fact:first-child{border-left:0;padding-left:0}
+.fact .icon{color:var(--teal);width:28px;height:28px}
+.fact small{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fact strong{font-family:var(--display);font-size:18px;font-weight:800;line-height:1.3}
+
+/* cards */
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(11,47,58,.35);border-color:var(--sky2)}
+.card .ico{width:56px;height:56px;border-radius:18px;background:var(--sky);display:grid;place-items:center;color:var(--teal);margin-bottom:24px}
+.card h3{font-size:24px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:16px}
+.tag{display:inline-block;margin-top:18px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d);background:var(--sky);padding:6px 14px;border-radius:999px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{position:relative;padding:32px 0 0;border-top:2px solid var(--ink)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-family:var(--display);font-weight:900;font-size:56px;line-height:1;color:var(--teal);margin-bottom:16px;padding-bottom:.08em}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{color:var(--muted)}
+
+/* new patients */
+.np{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+.checks{list-style:none;display:grid;gap:16px;margin-top:32px}
+.checks li{display:flex;gap:14px;align-items:flex-start;font-size:18px}
+.checks .icon{color:var(--coral);margin-top:3px;stroke-width:2.4}
+.note-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:32px}
+.note-card h3{font-size:26px;margin-bottom:12px}
+.note-card p{color:var(--sky2);margin-bottom:24px}
+
+/* cta band */
+.cta{background:linear-gradient(135deg,var(--teal-d),var(--ink));color:#fff;text-align:left;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:2px solid rgba(255,255,255,.12);box-shadow:0 0 0 60px rgba(255,255,255,.04),0 0 0 120px rgba(255,255,255,.03)}
+.cta .container{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cta h2{font-size:clamp(34px,5vw,60px);max-width:16ch}
+.cta p{color:var(--sky2);margin-top:14px}
+
+/* inner pages */
+.phead{padding:150px 0 clamp(56px,7vw,88px);background:linear-gradient(180deg,var(--sky),#fff)}
+.phead h1{font-size:clamp(44px,7vw,84px);line-height:1.04;padding-bottom:.14em}
+.phead .lead{max-width:56ch}
+.group{margin-bottom:64px}
+.group h2{font-size:clamp(28px,3.4vw,40px);padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:0}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 12px;border-bottom:1px solid var(--line);transition:background .3s var(--ease),padding .3s var(--ease)}
+.row:hover{background:var(--sky);padding-left:24px}
+.row .ico{width:48px;height:48px;border-radius:16px;background:var(--sky);display:grid;place-items:center;color:var(--teal)}
+.row:hover .ico{background:#fff}
+.row h3{font-size:22px;margin-bottom:4px}
+.row p{color:var(--muted);font-size:16px}
+.row .tag{margin:0;white-space:nowrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.statement{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,36px);line-height:1.3;letter-spacing:-.01em}
+.panel{border-radius:28px;background:var(--sky);padding:40px;position:relative;overflow:hidden}
+.panel svg{width:100%;height:auto}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:stretch}
+.visit{background:#fff;border:1px solid var(--line);border-radius:28px;padding:40px}
+.visit h2{font-size:34px;margin-bottom:28px}
+.vrow{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.vrow .icon{color:var(--teal);margin-top:3px}
+.vrow small{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vrow a{text-decoration:none;font-weight:700}
+.vrow a:hover{text-decoration:underline}
+.visit .btns{margin-top:28px}
+.map{border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:var(--sky)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+
+/* footer */
+.footer{background:var(--ink);color:#fff;padding:72px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
+.footer .wordmark{font-size:24px;margin-bottom:16px}
+.footer .wordmark .icon{color:var(--sky2)}
+.footer h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky2);margin-bottom:16px}
+.footer p,.footer address{color:#CFE0E4;font-style:normal;font-size:16px}
+.footer a{color:#fff}
+.footer-links{display:grid;gap:4px;justify-items:start}
+.footer-links a::after{background:var(--coral)}
+.fine{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);font-size:14px;color:#A9C3C9}
+
+/* booking dialog */
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,47,58,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .3s var(--ease)}
+.modal[hidden]{display:none}
+.modal.open{opacity:1}
+.dialog{position:relative;width:min(680px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:28px;padding:40px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);transform:translateY(24px) scale(.97);transition:transform .4s var(--ease)}
+.modal.open .dialog{transform:none}
+.dialog h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
+.dialog .intro{color:var(--muted);margin-bottom:24px}
+.dclose{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;transition:background .3s var(--ease),transform .3s var(--ease)}
+.dclose:hover{background:var(--sky);transform:rotate(90deg)}
+fieldset{border:0;margin:0 0 24px;min-width:0}
+legend{font-family:var(--display);font-weight:800;font-size:17px;margin-bottom:12px;padding:0}
+legend span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px;margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--sky2);background:#fff;font-weight:700;font-size:15px;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.chip:hover{border-color:var(--teal);transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.chips.days .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;line-height:1.2;padding:10px 8px}
+.chip small{font-size:12px;font-weight:600;opacity:.75}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.field input{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--sky2);padding:0 16px;background:#fff;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.field input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(10,122,133,.18)}
+.field input[aria-invalid=true]{border-color:#C0392B}
+.err{color:#B02A1C;font-size:14px;font-weight:700;min-height:0;margin-top:6px}
+.err:empty{display:none}
+.submit{width:100%;min-height:60px;font-size:18px}
+.dnote{margin-top:16px;font-size:14px;color:var(--muted);text-align:center;max-width:none}
+.confirm{text-align:center;padding:16px 0 0}
+.confirm[hidden]{display:none}
+.check{width:88px;height:88px;margin:0 auto 20px}
+.check circle{fill:var(--sky);stroke:none;transform-origin:center;animation:pop .5s var(--ease) both}
+.check path{fill:none;stroke:var(--teal);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .25s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.confirm .intro{margin-inline:auto}
+.summary{list-style:none;text-align:left;background:var(--sky);border-radius:20px;padding:12px 24px;margin:24px 0}
+.summary li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--sky2)}
+.summary li:last-child{border:0}
+.summary span{color:var(--muted)}
+.summary b{text-align:right}
+
+/* responsive */
+@media (max-width:1020px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .nav{display:none}.burger{display:flex}
+  .hero .container,.np,.split,.contact-grid{grid-template-columns:1fr}
+  .hero .container{gap:40px}
+  .art{max-width:340px}
+  .np,.split{gap:40px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  body{font-size:16.5px}
+  .container{width:min(var(--max),100% - 40px)}
+  .g3,.g2,.steps,.facts .container{grid-template-columns:1fr}
+  .fact{border-left:0;border-top:1px solid var(--line);padding:20px 0}
+  .fact:first-child{border-top:0}
+  .head-actions .btn{display:none}
+  .row{grid-template-columns:48px 1fr;gap:16px;padding:24px 4px}
+  .row .tag{grid-column:2;justify-self:start}
+  .row .ico{width:44px;height:44px}
+  .dialog{padding:28px 20px}
+  .fields{grid-template-columns:1fr}
+  .visit{padding:28px 24px}
+  .g4{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .btn{white-space:normal;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .has-js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 6C10.2 4.6 6.5 4.4 6 7.800c-.4 2.600 1.200 3.800 1.500 6.200.3 2.400.6 5 1.900 5 1.300 0 1-3.400 2.600-3.400s1.300 3.400 2.600 3.400c1.300 0 1.600-2.600 1.900-5 .3-2.400 1.900-3.600 1.500-6.200C17.500 4.400 13.800 4.600 12 6z"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.800 2.400 2.600 4 2.600s3-.8 4-2.600"/><path d="M9 9.500v.5M15 9.500v.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.800 5.200L18 10l-5.200 1.800L11 17l-1.800-5.200L4 10l5.200-1.800z"/><path d="M19 16v4M17 18h4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 10-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.400-7-10a4 4 0 017-2.600A4 4 0 0119 10c0 5.600-7 10-7 10z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<div class="curtain" id="curtain" aria-hidden="true"><div><span>John J. Choi DDS</span><small>Englewood Cliffs, NJ</small></div></div>
+
+<header class="header" id="header">
+  <div class="container">
+    <a class="wordmark" href="#/" data-link aria-label="John J. Choi DDS, home">
+      <svg class="icon" aria-hidden="true"><use href="#i-tooth"/></svg>
+      <span>John J. Choi <b>DDS</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-link>Home</a>
+      <a href="#/services" data-link>Services</a>
+      <a href="#/about" data-link>About</a>
+      <a href="#/contact" data-link>Contact</a>
+    </nav>
+    <div class="head-actions">
+      <button class="btn btn-primary btn-sm" type="button" data-book>Book now <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <a class="mlink" href="#/" data-link>Home</a>
+  <a class="mlink" href="#/services" data-link>Services</a>
+  <a class="mlink" href="#/about" data-link>About</a>
+  <a class="mlink" href="#/contact" data-link>Contact</a>
+  <div class="m-actions">
+    <button class="btn btn-primary" type="button" data-book>Book now <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <a class="btn btn-ghost" href="tel:+12016607871"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call now</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HOME -->
+<section class="page" data-page="home" data-title="Home" aria-labelledby="h-home">
+  <div class="hero">
+    <div class="container">
+      <div>
+        <p class="eyebrow">Dentist in Englewood Cliffs, NJ</p>
+        <h1 id="h-home" tabindex="-1">Gentle care for the <em>whole family.</em></h1>
+        <p class="lead">Checkups, cleanings and everyday dental care at 210 Sylvan Avenue. Book a visit online or give the office a call.</p>
+        <div class="btns">
+          <button class="btn btn-primary" type="button" data-book>Book now <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <a class="btn btn-ghost" href="tel:+12016607871"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call now</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="190" fill="#fff" opacity=".6"/>
+          <circle cx="200" cy="200" r="150" stroke="#CFE9ED" stroke-width="2"/>
+          <g class="ring"><circle cx="200" cy="200" r="175" stroke="#0A7A85" stroke-width="1.500" stroke-dasharray="3 12" stroke-linecap="round"/></g>
+          <g class="float">
+            <path d="M200 120c-28-22-86-26-94 28-6 40 18 60 24 98 5 38 10 78 30 78 21 0 16-54 40-54s19 54 40 54c20 0 25-40 30-78 6-38 30-58 24-98-8-54-66-50-94-28z" fill="#E8F5F7" stroke="#0B2F3A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M150 160c8-14 24-18 36-10" stroke="#0A7A85" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M318 96v36M300 114h36" stroke="#F26B4F" stroke-width="5" stroke-linecap="round"/>
+          <path d="M84 118v20M74 128h20" stroke="#0A7A85" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="330" cy="290" r="9" fill="#F26B4F"/>
+          <circle cx="70" cy="280" r="6" fill="#0A7A85"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="container">
+      <a class="fact" href="#/contact" data-link><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><small>Address</small><strong>210 Sylvan Avenue, Englewood Cliffs, NJ 07632</strong></div></a>
+      <a class="fact" href="tel:+12016607871"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><div><small>Phone</small><strong>+1 201-660-7871</strong></div></a>
+      <div class="fact"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><small>Hours</small><strong>Call to confirm opening hours</strong></div></div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Services</p><h2>Care for every smile.</h2></div>
+        <a class="link-arrow" href="#/services" data-link>See all services <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-tooth"/></svg></div><h3>Checkups &amp; cleanings</h3><p>Regular visits to keep teeth and gums healthy and catch small problems early.</p></article>
+        <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Fillings</h3><p>Repair for teeth affected by cavities, explained clearly before any work begins.</p></article>
+        <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg></div><h3>Kids dentistry</h3><p>Friendly, patient visits that help children feel comfortable at the dentist.</p></article>
+        <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></div><h3>Emergency visits</h3><p>Tooth pain or a sudden problem? Call the office and ask about being seen.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="container">
+      <div class="sec-head reveal"><div><p class="eyebrow">What to expect</p><h2>Three simple steps.</h2></div></div>
+      <div class="steps">
+        <div class="step reveal"><h3>Book or call</h3><p>Pick a service and a preferred day online, or call the office and talk to a person.</p></div>
+        <div class="step reveal"><h3>Visit the office</h3><p>Come to Sylvan Avenue, tell the team what is on your mind and ask any questions.</p></div>
+        <div class="step reveal"><h3>Leave with a plan</h3><p>Understand what was found, what comes next and when to come back.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="container np">
+      <div class="reveal">
+        <p class="eyebrow">New patients</p>
+        <h2>New here? You are welcome.</h2>
+        <p class="lead">Starting with a new dentist can feel like a big step. A short call or a booking request is all it takes to begin.</p>
+        <ul class="checks">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Request a visit online or call the office.</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Have your insurance details handy if you have them.</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mention any worries or questions when you book.</li>
+        </ul>
+      </div>
+      <aside class="note-card reveal">
+        <h3>Insurance</h3>
+        <p>Plans vary, so please call the office to confirm which insurance plans are accepted.</p>
+        <a class="btn btn-light" href="tel:+12016607871"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call now</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band cta">
+    <div class="container">
+      <div class="reveal"><h2>Ready for your next visit?</h2><p>Send a booking request in under a minute.</p></div>
+      <div class="btns reveal">
+        <button class="btn btn-light" type="button" data-book>Book now <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <a class="btn btn-outline-light" href="tel:+12016607871">Call now</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- SERVICES -->
+<section class="page" data-page="services" data-title="Services" aria-labelledby="h-services">
+  <div class="phead">
+    <div class="container">
+      <p class="eyebrow">Services</p>
+      <h1 id="h-services" tabindex="-1">Dental care, explained simply.</h1>
+      <p class="lead">A look at the care typically offered by a family dental practice. Ask the office about anything specific to your needs.</p>
+    </div>
+  </div>
+  <section class="band" style="padding-top:24px">
+    <div class="container">
+      <div class="group reveal">
+        <h2>Everyday care</h2>
+        <div class="row"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-tooth"/></svg></div><div><h3>Checkups &amp; cleanings</h3><p>Routine exams and professional cleanings to keep your mouth healthy.</p></div><span class="tag">Ask the office</span></div>
+        <div class="row"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg></div><div><h3>Kids dentistry</h3><p>Gentle, age-appropriate visits that build good habits early.</p></div><span class="tag">Ask the office</span></div>
+        <div class="row"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-clip"/></svg></div><div><h3>New patient visit</h3><p>A first appointment to get to know you and talk through your dental needs.</p></div><span class="tag">Ask the office</span></div>
+      </div>
+      <div class="group reveal">
+        <h2>Repair &amp; restore</h2>
+        <div class="row"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><div><h3>Fillings</h3><p>Treatment for cavities, with the steps explained before you begin.</p></div><span class="tag">Ask the office</span></div>
+        <div class="row"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></div><div><h3>Emergency visits</h3><p>Sudden pain or a dental problem that cannot wait. Call the office to ask about being seen.</p></div><span class="tag">Ask the office</span></div>
+      </div>
+      <div class="group reveal">
+        <h2>Brighten</h2>
+        <div class="row"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></div><div><h3>Teeth whitening</h3><p>Ask which whitening options may suit you and what to expect.</p></div><span class="tag">Ask the office</span></div>
+      </div>
+      <div class="note-card reveal" style="background:var(--sky);border-color:var(--sky2);color:var(--ink)">
+        <h3>Insurance</h3>
+        <p style="color:var(--muted)">Please call the office to confirm which insurance plans are accepted.</p>
+        <a class="btn btn-ghost" href="tel:+12016607871">Call now</a>
+      </div>
+    </div>
+  </section>
+  <section class="band cta" style="padding:72px 0">
+    <div class="container">
+      <div class="reveal"><h2>Not sure what you need?</h2><p>Request a visit and tell us what is on your mind.</p></div>
+      <div class="btns reveal"><button class="btn btn-light" type="button" data-book>Book now <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    </div>
+  </section>
+</section>
+
+<!-- ABOUT -->
+<section class="page" data-page="about" data-title="About" aria-labelledby="h-about">
+  <div class="phead">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h1 id="h-about" tabindex="-1">A dental office close to home.</h1>
+      <p class="lead">John J. Choi DDS is a dental practice at 210 Sylvan Avenue in Englewood Cliffs, New Jersey.</p>
+    </div>
+  </div>
+  <section class="band" style="padding-top:24px">
+    <div class="container split">
+      <div class="reveal">
+        <p class="statement">The practice offers general dental care for children and adults, from routine checkups and cleanings to fillings, whitening and urgent visits.</p>
+        <p class="lead">Our aim is simple: a calm visit, clear answers and care that fits into your life. Reach out by phone or send a booking request online.</p>
+        <div class="btns" style="margin-top:32px"><button class="btn btn-primary" type="button" data-book>Book now <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </div>
+      <div class="panel reveal" aria-hidden="true">
+        <svg viewBox="0 0 320 260" fill="none">
+          <circle cx="160" cy="130" r="110" fill="#fff"/>
+          <circle cx="160" cy="130" r="80" stroke="#CFE9ED" stroke-width="2"/>
+          <path d="M160 82c-18-14-56-16-61 18-4 26 12 38 15 62 3 24 6 50 19 50 13 0 10-34 27-34s14 34 27 34c13 0 16-26 19-50 3-24 19-36 15-62-5-34-43-32-61-18z" fill="#E8F5F7" stroke="#0B2F3A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M250 50v26M237 63h26" stroke="#F26B4F" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="60" cy="200" r="6" fill="#0A7A85"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="container">
+      <div class="sec-head reveal"><div><p class="eyebrow">Our approach</p><h2>What good dental care feels like.</h2></div></div>
+      <div class="grid g3">
+        <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Clear explanations</h3><p>You should understand what is happening and why, in plain language, before anything begins.</p></article>
+        <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></div><h3>Comfort first</h3><p>A calm, unhurried visit. If you feel nervous, say so, and the team can go at your pace.</p></article>
+        <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg></div><h3>Care for every age</h3><p>One place for the whole family, so kids and adults can look after their teeth together.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="band cta" style="padding:72px 0">
+    <div class="container">
+      <div class="reveal"><h2>Come say hello.</h2><p>Request a visit or call the office with your questions.</p></div>
+      <div class="btns reveal"><button class="btn btn-light" type="button" data-book>Book now <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="btn btn-outline-light" href="tel:+12016607871">Call now</a></div>
+    </div>
+  </section>
+</section>
+
+<!-- CONTACT -->
+<section class="page" data-page="contact" data-title="Contact" aria-labelledby="h-contact">
+  <div class="phead">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1 id="h-contact" tabindex="-1">Visit the office.</h1>
+      <p class="lead">Find us on Sylvan Avenue in Englewood Cliffs. Call ahead or send a booking request.</p>
+    </div>
+  </div>
+  <section class="band" style="padding-top:24px">
+    <div class="container contact-grid">
+      <div class="visit reveal">
+        <h2>Visit us</h2>
+        <div class="vrow"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><small>Address</small><address style="font-style:normal;font-weight:700">210 Sylvan Avenue<br>Englewood Cliffs, NJ 07632</address></div></div>
+        <div class="vrow"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><div><small>Phone</small><a href="tel:+12016607871">+1 201-660-7871</a></div></div>
+        <div class="vrow"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><small>Hours</small><span style="font-weight:700">Stop by during opening hours. Call to confirm current hours.</span></div></div>
+        <div class="vrow"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><small>Insurance</small><span style="font-weight:700">Call to confirm accepted plans.</span></div></div>
+        <div class="btns">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=210+Sylvan+Avenue%2C+Englewood+Cliffs%2C+NJ+07632" target="_blank" rel="noopener">Get directions <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="tel:+12016607871">Call now</a>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe title="Map showing 210 Sylvan Avenue, Englewood Cliffs, NJ" src="https://maps.google.com/maps?q=210+Sylvan+Avenue%2C+Englewood+Cliffs%2C+NJ+07632&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="band cta" style="padding:72px 0">
+    <div class="container">
+      <div class="reveal"><h2>Prefer to book online?</h2><p>Choose a service and a preferred day. It only takes a minute.</p></div>
+      <div class="btns reveal"><button class="btn btn-light" type="button" data-book>Book now <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="#/" data-link><svg class="icon" aria-hidden="true"><use href="#i-tooth"/></svg><span>John J. Choi DDS</span></a>
+        <p>Gentle care for the whole family in Englewood Cliffs, New Jersey.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <address>210 Sylvan Avenue<br>Englewood Cliffs, NJ 07632</address>
+        <p style="margin-top:12px"><a href="tel:+12016607871">+1 201-660-7871</a></p>
+        <p style="margin-top:12px">Hours: call to confirm.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#/" data-link>Home</a>
+          <a href="#/services" data-link>Services</a>
+          <a href="#/about" data-link>About</a>
+          <a href="#/contact" data-link>Contact</a>
+        </nav>
+      </div>
+    </div>
+    <p class="fine">This is a free preview website made for John J. Choi DDS.</p>
+  </div>
+</footer>
+
+<!-- BOOKING DIALOG -->
+<div class="modal" id="modal" hidden>
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-describedby="d-intro">
+    <button class="dclose" id="dclose" type="button" aria-label="Close booking"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div id="bookWrap">
+      <h2 id="d-title" tabindex="-1">Request a visit</h2>
+      <p class="intro" id="d-intro">Tell us what you need and when suits you. The office will confirm the details with you.</p>
+      <form id="bookForm" novalidate>
+        <fieldset>
+          <legend><span>1</span>Choose a service</legend>
+          <div class="chips" id="svcChips"></div>
+          <p class="err" id="errSvc" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>2</span>Pick a day</legend>
+          <div class="chips days" id="dayChips"></div>
+          <p class="err" id="errDay" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>3</span>Time of day</legend>
+          <div class="chips" id="timeChips"></div>
+          <p class="err" id="errTime" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span>4</span>Your details</legend>
+          <div class="fields">
+            <div class="field"><label for="fName">Name</label><input id="fName" name="name" type="text" autocomplete="name" placeholder="Your name"><p class="err" id="errName" aria-live="polite"></p></div>
+            <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your phone number"><p class="err" id="errPhone" aria-live="polite"></p></div>
+          </div>
+        </fieldset>
+        <button class="btn btn-primary submit" type="submit">Request booking <svg class="icon arr" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="dnote">This is a preview of how booking will work on the live site. Nothing is sent from this page yet.</p>
+      </form>
+    </div>
+    <div class="confirm" id="confirm" hidden>
+      <svg class="check" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42"/><path d="M26 45l12 12 24-26"/></svg>
+      <h2 id="c-title" tabindex="-1">Request ready</h2>
+      <p class="intro">Here is a summary of your booking request. The office would confirm the exact time with you.</p>
+      <ul class="summary" id="summary"></ul>
+      <button class="btn btn-primary" type="button" id="doneBtn">Done</button>
+      <p class="dnote" id="confirmNote">This is a preview. Nothing has been sent yet.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const SHOP_PHONE = "12016607871";
+  const BIZ = "John J. Choi DDS";
+  const SERVICES = ["Checkups & cleanings","Kids dentistry","New patient visit","Fillings","Emergency visits","Teeth whitening"];
+  const TIMES = ["Morning","Afternoon","Evening"];
+  const $ = (s,r)=>(r||document).querySelector(s);
+  const $$ = (s,r)=>Array.from((r||document).querySelectorAll(s));
+  const root = document.documentElement;
+  root.classList.add("has-js");
+
+  /* ---------- intro curtain ---------- */
+  const curtain = $("#curtain");
+  try{
+    if(!sessionStorage.getItem("jjc-intro")){
+      sessionStorage.setItem("jjc-intro","1");
+      curtain.classList.add("show");
+      setTimeout(function(){ curtain.classList.add("out"); },1000);
+      setTimeout(function(){ curtain.classList.remove("show"); },1800);
+    }
+  }catch(e){}
+
+  /* ---------- header scroll ---------- */
+  const header = $("#header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 12); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* ---------- reveal ---------- */
+  let io = null;
+  if("IntersectionObserver" in window){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  }
+  $$(".reveal").forEach(function(el){
+    const sibs = Array.from(el.parentElement.children).filter(function(c){return c.classList.contains("reveal");});
+    el.style.transitionDelay = (sibs.indexOf(el) % 4) * 80 + "ms";
+    if(io){ io.observe(el); } else { el.classList.add("in"); }
+  });
+
+  /* ---------- router ---------- */
+  const pages = $$("[data-page]");
+  const routes = {"":"home","/":"home","/services":"services","/about":"about","/contact":"contact"};
+  const meta = $('meta[name="description"]');
+  let firstRun = true;
+  function route(){
+    const hash = location.hash.replace(/^#/,"");
+    const key = routes.hasOwnProperty(hash) ? routes[hash] : "home";
+    let current = null;
+    pages.forEach(function(p){
+      const on = p.getAttribute("data-page") === key;
+      p.classList.toggle("is-hidden", !on);
+      p.classList.remove("enter");
+      if(on) current = p;
+    });
+    void current.offsetWidth;
+    current.classList.add("enter");
+    document.title = key === "home" ? "Home | " + BIZ : current.getAttribute("data-title") + " | " + BIZ;
+    $$("a[data-link]").forEach(function(a){
+      const h = a.getAttribute("href").replace(/^#/,"");
+      const k = routes.hasOwnProperty(h) ? routes[h] : "home";
+      if(k === key && a.closest("nav, .mmenu")){ a.setAttribute("aria-current","page"); } else { a.removeAttribute("aria-current"); }
+    });
+    closeMenu(true);
+    window.scrollTo(0,0);
+    const h1 = $("h1", current);
+    if(h1){ try{ h1.focus({preventScroll:true}); }catch(e){ h1.focus(); } }
+    firstRun = false;
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- mobile menu ---------- */
+  const burger = $("#burger"), mmenu = $("#mmenu");
+  function menuOpen(){ return mmenu.classList.contains("open"); }
+  function openMenu(){
+    mmenu.classList.add("open"); mmenu.setAttribute("aria-hidden","false");
+    burger.setAttribute("aria-expanded","true"); burger.setAttribute("aria-label","Close menu");
+    document.body.classList.add("lock");
+    const f = $("a", mmenu); if(f) setTimeout(function(){ f.focus(); },60);
+  }
+  function closeMenu(silent){
+    if(!menuOpen()) return;
+    mmenu.classList.remove("open"); mmenu.setAttribute("aria-hidden","true");
+    burger.setAttribute("aria-expanded","false"); burger.setAttribute("aria-label","Open menu");
+    if(!modalOpen()) document.body.classList.remove("lock");
+    if(!silent) burger.focus();
+  }
+  burger.addEventListener("click", function(){ menuOpen() ? closeMenu() : openMenu(); });
+  mmenu.addEventListener("click", function(e){ if(e.target.closest("a")) closeMenu(true); });
+  window.addEventListener("resize", function(){ if(window.innerWidth > 1020) closeMenu(true); });
+
+  /* ---------- booking dialog ---------- */
+  const modal = $("#modal"), dialog = $("#dialog"), form = $("#bookForm");
+  const svcBox = $("#svcChips"), dayBox = $("#dayChips"), timeBox = $("#timeChips");
+  const state = {service:"", day:null, time:""};
+  let lastFocus = null, closing = null;
+
+  function modalOpen(){ return !modal.hidden; }
+
+  function chip(label, sub){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","false");
+    const s = document.createElement("span"); s.textContent = label; b.appendChild(s);
+    if(sub){ const m = document.createElement("small"); m.textContent = sub; b.appendChild(m); }
+    return b;
+  }
+  function select(box, btn, cb){
+    $$(".chip", box).forEach(function(c){ c.setAttribute("aria-pressed", c === btn ? "true" : "false"); });
+    cb();
+  }
+  function buildServices(){
+    svcBox.innerHTML = "";
+    SERVICES.forEach(function(name){
+      const b = chip(name);
+      b.addEventListener("click", function(){ select(svcBox,b,function(){ state.service = name; $("#errSvc").textContent = ""; }); });
+      svcBox.appendChild(b);
+    });
+  }
+  function buildTimes(){
+    timeBox.innerHTML = "";
+    TIMES.forEach(function(name){
+      const b = chip(name);
+      b.addEventListener("click", function(){ select(timeBox,b,function(){ state.time = name; $("#errTime").textContent = ""; }); });
+      timeBox.appendChild(b);
+    });
+  }
+  function buildDays(){
+    dayBox.innerHTML = "";
+    const now = new Date();
+    for(let i=0;i<7;i++){
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+i);
+      const label = i===0 ? "Today" : i===1 ? "Tomorrow" : d.toLocaleDateString("en-US",{weekday:"long"});
+      const date = d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+      const b = chip(label, date);
+      b.addEventListener("click", function(){ select(dayBox,b,function(){ state.day = {label:label,date:date}; $("#errDay").textContent = ""; }); });
+      dayBox.appendChild(b);
+    }
+  }
+  function resetForm(){
+    state.service = ""; state.day = null; state.time = "";
+    form.reset();
+    ["errSvc","errDay","errTime","errName","errPhone"].forEach(function(id){ $("#"+id).textContent = ""; });
+    $$("input", form).forEach(function(i){ i.removeAttribute("aria-invalid"); });
+    buildServices(); buildDays(); buildTimes();
+    $("#bookWrap").hidden = false; $("#confirm").hidden = true;
+  }
+  function focusables(){
+    return $$("button, a[href], input", dialog).filter(function(el){ return !el.disabled && el.offsetParent !== null; });
+  }
+  function openBook(trigger){
+    if(closing){ clearTimeout(closing); closing = null; }
+    lastFocus = trigger && trigger.closest(".mmenu") ? burger : (trigger || document.activeElement);
+    closeMenu(true);
+    resetForm();
+    modal.hidden = false;
+    document.body.classList.add("lock");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ modal.classList.add("open"); }); });
+    setTimeout(function(){ $("#d-title").focus(); },60);
+    dialog.scrollTop = 0;
+  }
+  function closeBook(){
+    if(!modalOpen()) return;
+    modal.classList.remove("open");
+    document.body.classList.remove("lock");
+    closing = setTimeout(function(){
+      modal.hidden = true; closing = null;
+      if(lastFocus && document.contains(lastFocus)){ try{ lastFocus.focus(); }catch(e){} }
+    },300);
+  }
+  $$("[data-book]").forEach(function(b){ b.addEventListener("click", function(){ openBook(b); }); });
+  $("#dclose").addEventListener("click", closeBook);
+  $("#doneBtn").addEventListener("click", closeBook);
+  modal.addEventListener("mousedown", function(e){ if(e.target === modal) closeBook(); });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(modalOpen()){ e.preventDefault(); closeBook(); }
+      else if(menuOpen()){ e.preventDefault(); closeMenu(); }
+      return;
+    }
+    if(e.key === "Tab" && modalOpen()){
+      const f = focusables(); if(!f.length) return;
+      const first = f[0], last = f[f.length-1];
+      if(!dialog.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+      else if(e.shiftKey && (document.activeElement === first || document.activeElement === $("#d-title") || document.activeElement === $("#c-title"))){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+    if(e.key === "Tab" && menuOpen() && !modalOpen()){
+      const f = [burger].concat($$("a, button", mmenu));
+      const i = f.indexOf(document.activeElement);
+      if(e.shiftKey && i <= 0){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey && i === f.length-1){ e.preventDefault(); burger.focus(); }
+    }
+  });
+
+  function fail(id, msg, input){
+    $("#"+id).textContent = msg;
+    if(input) input.setAttribute("aria-invalid","true");
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    const nameI = $("#fName"), phoneI = $("#fPhone");
+    const name = nameI.value.trim(), phone = phoneI.value.trim();
+    const digits = phone.replace(/\D/g,"");
+    let firstBad = null;
+    ["errSvc","errDay","errTime","errName","errPhone"].forEach(function(id){ $("#"+id).textContent = ""; });
+    nameI.removeAttribute("aria-invalid"); phoneI.removeAttribute("aria-invalid");
+
+    if(!state.service){ fail("errSvc","Please choose a service so we know what to prepare for."); firstBad = firstBad || $(".chip", svcBox); }
+    if(!state.day){ fail("errDay","Please pick the day that suits you best."); firstBad = firstBad || $(".chip", dayBox); }
+    if(!state.time){ fail("errTime","Please choose a time of day."); firstBad = firstBad || $(".chip", timeBox); }
+    if(name.length < 2){ fail("errName","Please tell us your name.", nameI); firstBad = firstBad || nameI; }
+    if(digits.length < 7 || digits.length > 15){ fail("errPhone","Please enter a phone number we can call you back on.", phoneI); firstBad = firstBad || phoneI; }
+    if(firstBad){ firstBad.focus(); return; }
+
+    const rows = [
+      ["Service", state.service],
+      ["Day", state.day.label + ", " + state.day.date],
+      ["Time of day", state.time],
+      ["Name", name],
+      ["Phone", phone]
+    ];
+    const ul = $("#summary"); ul.innerHTML = "";
+    rows.forEach(function(r){
+      const li = document.createElement("li");
+      const s = document.createElement("span"); s.textContent = r[0];
+      const b = document.createElement("b"); b.textContent = r[1];
+      li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+    });
+    $("#bookWrap").hidden = true;
+    $("#confirm").hidden = false;
+    dialog.scrollTop = 0;
+    $("#c-title").focus();
+
+    if(SHOP_PHONE){
+      $("#confirmNote").textContent = "This is a preview. Nothing has been sent yet. Your messaging app may open with this request ready for you to send.";
+      const body = "Hello " + BIZ + ", I would like to request an appointment.\n" +
+        "Service: " + state.service + "\n" +
+        "Day: " + state.day.label + ", " + state.day.date + "\n" +
+        "Time of day: " + state.time + "\n" +
+        "Name: " + name + "\n" +
+        "Phone: " + phone;
+      const a = document.createElement("a");
+      a.href = "sms:+" + SHOP_PHONE + "?&body=" + encodeURIComponent(body);
+      a.style.display = "none";
+      document.body.appendChild(a);
+      try{ a.click(); }catch(err){}
+      setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); },500);
+    }
+  });
+
+  /* ---------- init ---------- */
+  buildServices(); buildDays(); buildTimes();
+  route();
+})();
+</script>
+</body>
+</html>
