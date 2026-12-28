@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Complete Dental Works - Teaneck</title>
+<meta name="description" content="Complete Dental Works in Teaneck, NJ. Gentle dental care for the whole family at 104 Fort Lee Rd. Open Monday to Saturday. Book now or call.">
+<meta name="theme-color" content="#0A6C74">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A2A33; --ink2:#10404C; --teal:#0A6C74; --teal-d:#07505A; --sky:#E8F5F7; --mist:#F4FAFB; --line:#D3E6E9;
+  --accent:#FF9A6B; --muted:#4A6670; --white:#fff;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --display:'Nunito','Trebuchet MS',system-ui,sans-serif; --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:1200px; --r:24px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:#fff;overflow-x:hidden}
+body.lock{overflow:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1:focus,h2:focus{outline:none}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:200;text-decoration:none;font-weight:700}
+.skip:focus{top:16px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:150;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:300;background:linear-gradient(160deg,#E8F5F7,#fff);align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;transition:opacity .6s var(--ease),visibility .6s}
+.js .curtain{display:flex}
+.curtain.out{opacity:0;visibility:hidden}
+.curtain .cn{font-family:var(--display);font-weight:900;font-size:clamp(28px,6vw,52px);color:var(--teal-d);animation:rise .8s var(--ease) both}
+.curtain .cs{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:rise .8s .15s var(--ease) both}
+.curtain .bar{width:72px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.curtain .bar i{display:block;height:100%;background:var(--teal);animation:fill 1s var(--ease) both}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .35s var(--ease),box-shadow .35s var(--ease),backdrop-filter .35s}
+.hdr.scrolled{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hdr .in{display:flex;align-items:center;justify-content:space-between;height:80px;gap:16px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-family:var(--display);font-weight:900;font-size:20px;color:var(--teal-d);letter-spacing:-.01em}
+.brand span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px}
+.nav{display:flex;gap:32px;align-items:center}
+.nav a{position:relative;text-decoration:none;font-weight:600;font-size:16px;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.nav a[aria-current=page]{color:var(--teal-d)}
+.hright{display:flex;align-items:center;gap:12px}
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2px;background:var(--ink);transition:transform .35s var(--ease),opacity .2s}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:55;background:linear-gradient(170deg,#fff,var(--sky));padding:112px 24px 32px;display:flex;flex-direction:column;gap:8px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
+.menu.open{visibility:visible;opacity:1;transform:none}
+.menu a.ml{font-family:var(--display);font-weight:800;font-size:34px;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.menu a.ml[aria-current=page]{color:var(--teal)}
+.menu .btn{margin-top:24px;align-self:flex-start}
+.menu .mm{margin-top:auto;color:var(--muted);font-size:15px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 28px;border-radius:999px;border:2px solid transparent;font:700 16px/1 var(--body);text-decoration:none;cursor:pointer;background:var(--teal);color:#fff;transition:transform .35s var(--ease),background .25s,box-shadow .35s var(--ease),color .25s}
+.btn:hover{background:var(--teal-d);transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(10,108,116,.55)}
+.btn .ar{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn.ghost{background:transparent;color:var(--teal-d);border-color:var(--teal)}
+.btn.ghost:hover{background:var(--teal);color:#fff}
+.btn.light{background:#fff;color:var(--teal-d)}
+.btn.light:hover{background:var(--sky);color:var(--ink)}
+.btn.outline-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.btn.outline-w:hover{background:#fff;color:var(--teal-d)}
+.btn.sm{min-height:44px;padding:10px 20px;font-size:15px}
+.btn.big{min-height:60px;font-size:18px;width:100%;justify-content:center}
+.btnrow{display:flex;flex-wrap:wrap;gap:16px}
+/* pages */
+.page.is-hidden{display:none}
+.page.enter{animation:pg .35s var(--ease) both}
+@keyframes pg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+section{position:relative}
+.sec{padding:112px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:20px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent);border-radius:2px}
+h2.t{font-size:clamp(34px,4.6vw,56px);padding-bottom:.12em;max-width:18ch}
+.lead{font-size:19px;color:var(--muted);max-width:60ch;margin-top:20px}
+.dark{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff}
+.dark .eyebrow{color:var(--accent)}
+.dark .lead{color:#B9D3D9}
+.tint{background:var(--mist)}
+/* hero */
+.hero{padding:152px 0 96px;background:radial-gradient(900px 500px at 85% 10%,var(--sky),transparent 70%),#fff;overflow:hidden}
+.hero .g{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3.5rem,7.2vw,6.5rem);letter-spacing:-.025em;padding-bottom:.14em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .lead{font-size:20px;margin:16px 0 36px}
+.art{position:relative;aspect-ratio:1/1.05;max-width:520px;margin-left:auto;width:100%}
+.art .card{position:absolute;inset:0;border-radius:48% 52% 44% 56%/52% 46% 54% 48%;background:linear-gradient(150deg,#CDEBEF,#F1FAFB 60%,#fff);box-shadow:inset 0 0 0 1px var(--line);animation:morph 14s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:56% 44% 52% 48%/46% 54% 46% 54%}}
+.art svg.tooth{position:absolute;left:19%;top:14%;width:62%;filter:drop-shadow(0 28px 30px rgba(10,108,116,.25));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.art .ring{position:absolute;border:1.5px dashed rgba(10,108,116,.35);border-radius:50%;inset:-6%;animation:spin 60s linear infinite}
+.art .ring.r2{inset:8%;border-style:solid;border-color:rgba(10,108,116,.12);animation-duration:90s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{position:absolute;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;color:var(--teal-d);box-shadow:0 14px 30px -14px rgba(10,42,51,.3);display:flex;align-items:center;gap:8px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.tag.a{left:-4%;top:58%;animation:float 6s 1s ease-in-out infinite}
+.tag.b{right:-2%;top:14%;animation:float 8s ease-in-out infinite}
+.tag.c{right:6%;bottom:8%;animation:float 7s .5s ease-in-out infinite}
+/* facts */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.facts .g{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:32px 32px 32px 0;display:flex;flex-direction:column;gap:6px}
+.fact+.fact{padding-left:32px;border-left:1px solid var(--line)}
+.fact small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.fact strong{font-family:var(--display);font-size:20px;font-weight:800}
+.fact a{text-decoration:none}
+.fact a:hover{color:var(--teal)}
+/* cards */
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 44px -24px rgba(10,60,70,.35);border-color:#B7D9DE}
+.card .n{font-family:var(--display);font-weight:900;font-size:15px;color:var(--teal);background:var(--sky);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:24px}
+.card h3{font-size:23px;margin-bottom:12px;padding-bottom:.08em}
+.card p{color:var(--muted);font-size:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.tl{display:inline-flex;gap:8px;font-weight:700;text-decoration:none;color:var(--teal-d);position:relative;padding:8px 0}
+.tl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--teal);transform:scaleX(.25);transform-origin:left;transition:transform .4s var(--ease)}
+.tl:hover::after{transform:scaleX(1)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.step{padding:40px 32px 8px 0}
+.step+.step{padding-left:32px;border-left:1px solid var(--line)}
+.step .num{font-family:var(--display);font-weight:900;font-size:72px;line-height:1;color:var(--sky);-webkit-text-stroke:2px var(--teal);color:transparent;margin-bottom:16px;padding-bottom:.08em}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{color:var(--muted)}
+/* split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.note{display:flex;gap:16px;align-items:flex-start;margin-top:32px;padding:24px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.note svg{flex:none;width:28px;height:28px;color:var(--accent)}
+.note h3{font-size:19px;margin-bottom:4px}
+.note p{color:#C7DEE3;font-size:16px}
+.hcard{background:#fff;color:var(--ink);border-radius:28px;padding:36px;box-shadow:0 40px 70px -36px rgba(0,0,0,.6)}
+.hcard h3{font-size:26px;margin-bottom:20px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:16px;border-radius:10px}
+.hours li:last-child{border-bottom:0}
+.hours li span:first-child{font-weight:700}
+.hours li.today{background:var(--sky);color:var(--teal-d);border-bottom-color:transparent}
+.hours li.today span:first-child::after{content:"Today";margin-left:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--teal);color:#fff;padding:3px 8px;border-radius:999px;vertical-align:2px}
+/* cta band */
+.band{padding:96px 0;background:linear-gradient(120deg,var(--teal-d),var(--teal) 60%,#2B9AA2);color:#fff;overflow:hidden}
+.band::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);box-shadow:0 0 0 60px rgba(255,255,255,.04),0 0 0 120px rgba(255,255,255,.03)}
+.band .in{position:relative;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.band h2{font-size:clamp(32px,4.4vw,52px);max-width:16ch;padding-bottom:.1em}
+.band p{color:#D6EEF1;margin-top:12px;max-width:46ch}
+/* page head */
+.phead{padding:160px 0 80px;background:radial-gradient(800px 400px at 90% 0,var(--sky),transparent 70%),#fff;border-bottom:1px solid var(--line)}
+.phead h1{font-size:clamp(3rem,6.4vw,5.5rem);letter-spacing:-.02em;padding-bottom:.14em}
+/* services rows */
+.grp{margin-top:72px}
+.grp:first-child{margin-top:0}
+.grp h2{font-size:30px;padding-bottom:.1em;display:flex;align-items:center;gap:16px}
+.grp h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.rows{margin-top:16px}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 16px;border-bottom:1px solid var(--line);border-radius:16px;transition:background .3s,transform .4s var(--ease)}
+.row:hover{background:var(--mist);transform:translateX(6px)}
+.row .n{font-family:var(--display);font-weight:900;color:var(--teal);font-size:18px}
+.row h3{font-size:24px;padding-bottom:.08em}
+.row p{color:var(--muted);margin-top:4px;max-width:58ch}
+.pill{font-size:13px;font-weight:700;color:var(--teal-d);background:var(--sky);padding:8px 16px;border-radius:999px;white-space:nowrap}
+/* about */
+.stmt{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.4vw,40px);line-height:1.25;max-width:26em;padding-bottom:.1em}
+.stmt em{font-style:normal;color:var(--teal)}
+.vc .card{background:var(--mist)}
+.vc svg{width:40px;height:40px;color:var(--teal);margin-bottom:24px}
+/* contact */
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:stretch}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:28px;box-shadow:0 30px 60px -40px rgba(10,60,70,.35)}
+.vcard h2{font-size:28px}
+.vcard .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.vcard address{font-style:normal;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.3}
+.vcard .ph{font-family:var(--display);font-weight:800;font-size:24px;text-decoration:none}
+.vcard .ph:hover{color:var(--teal)}
+.map{border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:460px;background:var(--sky)}
+.map iframe{width:100%;height:100%;min-height:460px;border:0;display:block}
+/* footer */
+.ft{background:var(--ink);color:#C7DEE3;padding:80px 0 32px}
+.ft .g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+.ft h4{color:#fff;font-size:14px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px;font-family:var(--body);font-weight:700}
+.ft b.nm{font-family:var(--display);font-size:24px;color:#fff;font-weight:900;display:block;margin-bottom:12px}
+.ft a{text-decoration:none;display:inline-block;padding:4px 0}
+.ft a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ft li{font-size:15px;padding:2px 0}
+.ft .fh li{display:flex;justify-content:space-between;gap:12px;max-width:260px}
+.ft .bot{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#8FB0B8}
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+/* modal */
+.modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;opacity:0;transition:opacity .3s var(--ease)}
+.modal[hidden]{display:none}
+.modal.open{opacity:1}
+.modal .bd{position:fixed;inset:0;background:rgba(7,30,38,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mcard{position:relative;background:#fff;border-radius:28px;width:100%;max-width:640px;max-height:calc(100vh - 32px);overflow-y:auto;padding:40px;box-shadow:0 50px 100px -30px rgba(0,0,0,.6);transform:translateY(24px) scale(.97);transition:transform .45s var(--ease)}
+.modal.open .mcard{transform:none}
+.mclose{position:absolute;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:0;transition:background .25s,transform .35s var(--ease)}
+.mclose:hover{background:var(--sky);transform:rotate(90deg)}
+.mclose::before,.mclose::after{content:"";position:absolute;left:14px;right:14px;top:23px;height:2px;background:var(--ink);transform:rotate(45deg)}
+.mclose::after{transform:rotate(-45deg)}
+.mcard h2{font-size:32px;padding-bottom:.1em;padding-right:48px}
+.mcard .intro{color:var(--muted);margin:8px 0 24px}
+.fs{border:0;padding:0;margin:0 0 24px}
+.fs legend{font-weight:700;font-size:15px;margin-bottom:12px;padding:0;display:flex;gap:10px;align-items:center}
+.fs legend b{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 15px/1.2 var(--body);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .3s var(--ease);text-align:center}
+.chip small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.chip:hover:not(:disabled){border-color:var(--teal);transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip:disabled{opacity:.45;cursor:not-allowed;background:var(--mist)}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.fld input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font:500 16px var(--body);color:var(--ink);background:#fff;transition:border-color .25s,box-shadow .25s}
+.fld input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(10,108,116,.15)}
+.fld input[aria-invalid=true]{border-color:#C0392B}
+.err{color:#B3261E;font-size:14px;font-weight:600;margin-top:8px;min-height:0}
+.err:empty{display:none}
+.fnote{margin-top:16px;font-size:13.5px;color:var(--muted);text-align:center}
+.done{text-align:center;padding:16px 0 0}
+.done[hidden]{display:none}
+.check{width:88px;height:88px;margin:0 auto 24px;border-radius:50%;background:var(--sky);display:grid;place-items:center}
+.check svg{width:48px;height:48px}
+.check path{stroke:var(--teal);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.done.show .check{animation:pop .6s var(--ease) both}
+.done.show .check path{animation:draw .7s .3s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h2{padding-right:0}
+.sum{text-align:left;background:var(--mist);border:1px solid var(--line);border-radius:18px;padding:8px 20px;margin:24px 0}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum div:last-child{border:0}
+.sum dt{color:var(--muted)}.sum dd{margin:0;font-weight:700;text-align:right}
+/* responsive */
+@media (max-width:1020px){
+  .nav{display:none}.burger{display:block}
+  .hero .g,.split,.visit{grid-template-columns:1fr}
+  .art{margin:16px auto 0;max-width:440px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .ft .g{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .sec{padding:80px 0}
+  .hero{padding:128px 0 64px}
+  .phead{padding:128px 0 56px}
+  .wrap{padding:0 20px}
+  .g3,.g2,.g4,.steps,.facts .g{grid-template-columns:1fr}
+  .fact,.fact+.fact{padding:20px 0;border-left:0}
+  .fact+.fact{border-top:1px solid var(--line)}
+  .step,.step+.step{padding:32px 0 8px;border-left:0}
+  .step+.step{border-top:1px solid var(--line)}
+  .row{grid-template-columns:44px 1fr;gap:12px 16px;padding:24px 8px}
+  .row .pill{grid-column:2;justify-self:start}
+  .hdr .in{height:72px}
+  .hright .btn{display:none}
+  .mcard{padding:32px 20px 24px}
+  .inputs{grid-template-columns:1fr}
+  .ft .g{grid-template-columns:1fr}
+  .vcard{padding:28px 24px}
+  .hcard{padding:24px 16px}
+  .tag.a{left:0}.tag.b{right:0}
+  .band .in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:420px){.btnrow .btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .curtain{display:none!important}
+  .check path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cn">Complete Dental Works</div><div class="cs">Teaneck, NJ</div><div class="bar"><i></i></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap in">
+    <a class="brand" href="#/" aria-label="Complete Dental Works, home"><b>Complete Dental Works</b><span>Teaneck</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-link="home">Home</a>
+      <a href="#/services" data-link="services">Services</a>
+      <a href="#/about" data-link="about">About</a>
+      <a href="#/contact" data-link="contact">Contact</a>
+    </nav>
+    <div class="hright">
+      <button type="button" class="btn sm" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></button>
+      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-label="Menu">
+  <a class="ml" href="#/" data-link="home">Home</a>
+  <a class="ml" href="#/services" data-link="services">Services</a>
+  <a class="ml" href="#/about" data-link="about">About</a>
+  <a class="ml" href="#/contact" data-link="contact">Contact</a>
+  <button type="button" class="btn" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></button>
+  <p class="mm">104 Fort Lee Rd, Teaneck, NJ 07666</p>
+</div>
+
+<div id="main">
+<!-- HOME -->
+<main class="page" data-page="home" data-title="Home">
+  <section class="hero">
+    <div class="wrap g">
+      <div>
+        <p class="eyebrow">Dentist in Teaneck, NJ</p>
+        <h1 tabindex="-1">Gentle care for the <em>whole family.</em></h1>
+        <p class="lead">Calm, clear and comfortable dental care on Fort Lee Road. From routine checkups to urgent visits, we take the time to explain every step.</p>
+        <div class="btnrow">
+          <button type="button" class="btn" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></button>
+          <a class="btn ghost" href="tel:+12018364400">Call now</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="card"></div>
+        <div class="ring"></div><div class="ring r2"></div>
+        <svg class="tooth" viewBox="0 0 100 100" fill="none">
+          <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFEAEE"/></linearGradient></defs>
+          <path d="M50 12C36 1 11 8 13 35c1 20 9 27 12 50 2 13 11 13 15-5 3-12 17-12 20 0 4 18 13 18 15 5 3-23 11-30 12-50C89 8 64 1 50 12Z" fill="url(#tg)" stroke="#0A6C74" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M28 24c3-5 9-7 14-5" stroke="#0A6C74" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+        </svg>
+        <span class="tag a">Checkups</span><span class="tag b">Kids dentistry</span><span class="tag c">Emergency visits</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Quick facts">
+    <div class="wrap g">
+      <div class="fact"><small>Find us</small><strong>104 Fort Lee Rd, Teaneck, NJ 07666</strong></div>
+      <div class="fact"><small>Call</small><strong><a href="tel:+12018364400">+1 201-836-4400</a></strong></div>
+      <div class="fact"><small>Open</small><strong>Monday to Saturday</strong></div>
+    </div>
+  </section>
+
+  <section class="sec tint">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><p class="eyebrow">Services</p><h2 class="t">Dental care for every stage</h2></div>
+        <a class="tl" href="#/services">See all services <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal"><div class="n">01</div><h3>Checkups and cleanings</h3><p>Routine exams and professional cleanings to keep your smile healthy.</p></article>
+        <article class="card reveal"><div class="n">02</div><h3>Kids dentistry</h3><p>Friendly, patient visits that help children feel at ease.</p></article>
+        <article class="card reveal"><div class="n">03</div><h3>Teeth whitening</h3><p>Brighten your smile. Ask us about the options that suit you.</p></article>
+        <article class="card reveal"><div class="n">04</div><h3>Emergency visits</h3><p>Something urgent? Call us and we will help with next steps.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="reveal"><p class="eyebrow">New patients</p><h2 class="t">Your first visit, made simple</h2><p class="lead">New to the practice? Here is what a good first visit looks like, from the moment you book.</p></div>
+      <div class="steps">
+        <div class="step reveal"><div class="num" aria-hidden="true">1</div><h3>Tell us what you need</h3><p>Book online or call. Let us know what brings you in and when suits you.</p></div>
+        <div class="step reveal"><div class="num" aria-hidden="true">2</div><h3>Meet and talk</h3><p>We listen first, look at your smile and explain your options in plain language.</p></div>
+        <div class="step reveal"><div class="num" aria-hidden="true">3</div><h3>Choose your plan</h3><p>Decide on next steps at your own pace, with your questions answered.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">Insurance and hours</p>
+        <h2 class="t">Plan your visit with confidence</h2>
+        <p class="lead">Open six days a week, with a later day on Tuesday and Thursday.</p>
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div><h3>Insurance</h3><p>Plans vary, so please call us to confirm which insurance plans are accepted before your visit.</p></div>
+        </div>
+        <div class="btnrow" style="margin-top:32px">
+          <a class="btn light" href="tel:+12018364400">Call now</a>
+          <a class="btn outline-w" href="#/contact">Get directions <span class="ar" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="hcard reveal">
+        <h3>Opening hours</h3>
+        <ul class="hours" data-hours>
+          <li data-d="1"><span>Monday</span><span>8:30 AM &ndash; 4:30 PM</span></li>
+          <li data-d="2"><span>Tuesday</span><span>10:00 AM &ndash; 6:00 PM</span></li>
+          <li data-d="3"><span>Wednesday</span><span>10:00 AM &ndash; 2:00 PM</span></li>
+          <li data-d="4"><span>Thursday</span><span>9:00 AM &ndash; 6:00 PM</span></li>
+          <li data-d="5"><span>Friday</span><span>8:30 AM &ndash; 5:00 PM</span></li>
+          <li data-d="6"><span>Saturday</span><span>9:00 AM &ndash; 3:00 PM</span></li>
+          <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap in">
+      <div class="reveal"><h2>Ready for a calmer dental visit?</h2><p>Tell us what you need and pick a day. It only takes a minute.</p></div>
+      <button type="button" class="btn light reveal" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></button>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main class="page" data-page="services" data-title="Services">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1 tabindex="-1">Care for every smile</h1>
+      <p class="lead">A full range of general, cosmetic and restorative dentistry. Ask us which option may be right for you.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="grp reveal">
+        <h2>Everyday care</h2>
+        <div class="rows">
+          <div class="row"><span class="n">01</span><div><h3>Checkups and cleanings</h3><p>Routine exams and professional cleanings to help keep teeth and gums healthy at any age.</p></div><span class="pill">Ask at the office</span></div>
+          <div class="row"><span class="n">02</span><div><h3>Fillings</h3><p>Repair for teeth affected by decay, with each step explained before we begin.</p></div><span class="pill">Ask at the office</span></div>
+          <div class="row"><span class="n">03</span><div><h3>Kids dentistry</h3><p>Gentle, patient visits that help children feel comfortable and build good habits.</p></div><span class="pill">Ask at the office</span></div>
+        </div>
+      </div>
+      <div class="grp reveal">
+        <h2>Smile and alignment</h2>
+        <div class="rows">
+          <div class="row"><span class="n">04</span><div><h3>Teeth whitening</h3><p>Options to brighten your smile. We will talk through what suits you.</p></div><span class="pill">Ask at the office</span></div>
+          <div class="row"><span class="n">05</span><div><h3>Veneers</h3><p>Thin shells designed to refine the look of your teeth, planned around your goals.</p></div><span class="pill">Ask at the office</span></div>
+          <div class="row"><span class="n">06</span><div><h3>Orthodontics</h3><p>Options for straightening teeth and improving how they fit together.</p></div><span class="pill">Ask at the office</span></div>
+        </div>
+      </div>
+      <div class="grp reveal">
+        <h2>Restore and urgent care</h2>
+        <div class="rows">
+          <div class="row"><span class="n">07</span><div><h3>Dental implants</h3><p>A long-term option for replacing missing teeth. Ask whether it may be right for you.</p></div><span class="pill">Ask at the office</span></div>
+          <div class="row"><span class="n">08</span><div><h3>Emergency visits</h3><p>Pain, a chipped tooth or something urgent? Call us and we will help with next steps.</p></div><span class="pill">Ask at the office</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap in">
+      <div class="reveal"><h2>Not sure what you need?</h2><p>Book a visit and we will help you find the right starting point. For insurance questions, call to confirm accepted plans.</p></div>
+      <button type="button" class="btn light reveal" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></button>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main class="page" data-page="about" data-title="About">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1 tabindex="-1">A neighborhood dental office</h1>
+      <p class="lead">Complete Dental Works is a dental practice at 104 Fort Lee Rd in Teaneck, New Jersey.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <p class="stmt reveal">We offer general, cosmetic and restorative dental care for families in and around Teaneck, with <em>clear explanations</em> and a calm, comfortable visit.</p>
+    </div>
+  </section>
+  <section class="sec tint vc">
+    <div class="wrap">
+      <div class="reveal"><p class="eyebrow">Our approach</p><h2 class="t">What to expect from us</h2></div>
+      <div class="grid g3" style="margin-top:56px">
+        <article class="card reveal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M13 21l5 5 9-11"/></svg><h3>Clear explanations</h3><p>Your options and next steps explained in plain language, so you can decide with confidence.</p></article>
+        <article class="card reveal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 34S6 26 6 15a8 8 0 0114-5 8 8 0 0114 5c0 11-14 19-14 19z"/></svg><h3>Comfort first</h3><p>A calm setting and a patient pace. Tell us if anything worries you and we will adjust.</p></article>
+        <article class="card reveal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="14" r="5"/><circle cx="28" cy="16" r="4"/><path d="M4 33c0-6 4-10 9-10s9 4 9 10M23 33c0-4 2-7 5-7s6 3 6 7"/></svg><h3>Care for every age</h3><p>From children to adults, one place for the dental care your family needs.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap split">
+      <div class="reveal"><p class="eyebrow">New patients</p><h2 class="t">Welcome, whether it is your first visit or your first in a while</h2></div>
+      <div class="reveal"><p class="lead" style="margin-top:0">Book a visit online or call us. If you have insurance, call ahead to confirm accepted plans. Bring your questions, and we will take it from there.</p>
+      <div class="btnrow" style="margin-top:28px"><button type="button" class="btn" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></button><a class="btn ghost" href="#/contact">Visit us</a></div></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap in">
+      <div class="reveal"><h2>Come say hello</h2><p>We are on Fort Lee Road in Teaneck, open Monday to Saturday.</p></div>
+      <button type="button" class="btn light reveal" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></button>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main class="page" data-page="contact" data-title="Contact">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 tabindex="-1">Visit or call us</h1>
+      <p class="lead">Find us on Fort Lee Road in Teaneck. Call to ask a question or confirm accepted insurance plans.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap visit">
+      <div class="vcard reveal">
+        <h2>Visit us</h2>
+        <div><div class="lbl">Address</div><address>104 Fort Lee Rd<br>Teaneck, NJ 07666</address></div>
+        <div><div class="lbl">Phone</div><a class="ph" href="tel:+12018364400">+1 201-836-4400</a></div>
+        <div><div class="lbl">Hours</div>
+          <ul class="hours" data-hours style="margin:0 -14px">
+            <li data-d="1"><span>Monday</span><span>8:30 AM &ndash; 4:30 PM</span></li>
+            <li data-d="2"><span>Tuesday</span><span>10:00 AM &ndash; 6:00 PM</span></li>
+            <li data-d="3"><span>Wednesday</span><span>10:00 AM &ndash; 2:00 PM</span></li>
+            <li data-d="4"><span>Thursday</span><span>9:00 AM &ndash; 6:00 PM</span></li>
+            <li data-d="5"><span>Friday</span><span>8:30 AM &ndash; 5:00 PM</span></li>
+            <li data-d="6"><span>Saturday</span><span>9:00 AM &ndash; 3:00 PM</span></li>
+            <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+          </ul></div>
+        <div class="btnrow">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=104+Fort+Lee+Rd%2C+Teaneck%2C+NJ+07666" target="_blank" rel="noopener">Get directions <span class="ar" aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="tel:+12018364400">Call now</a>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe title="Map showing Complete Dental Works at 104 Fort Lee Rd, Teaneck, NJ" src="https://maps.google.com/maps?q=104+Fort+Lee+Rd%2C+Teaneck%2C+NJ%2C+07666&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap in">
+      <div class="reveal"><h2>Prefer to book ahead?</h2><p>Choose a service and a day, and tell us roughly when suits you.</p></div>
+      <button type="button" class="btn light reveal" data-book>Book now <span class="ar" aria-hidden="true">&rarr;</span></button>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <b class="nm">Complete Dental Works</b>
+        <p>104 Fort Lee Rd<br>Teaneck, NJ 07666</p>
+        <p style="margin-top:12px"><a href="tel:+12018364400">+1 201-836-4400</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul><li><a href="#/">Home</a></li><li><a href="#/services">Services</a></li><li><a href="#/about">About</a></li><li><a href="#/contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul class="fh">
+          <li><span>Mon</span><span>8:30 AM &ndash; 4:30 PM</span></li>
+          <li><span>Tue</span><span>10 AM &ndash; 6 PM</span></li>
+          <li><span>Wed</span><span>10 AM &ndash; 2 PM</span></li>
+          <li><span>Thu</span><span>9 AM &ndash; 6 PM</span></li>
+          <li><span>Fri</span><span>8:30 AM &ndash; 5 PM</span></li>
+          <li><span>Sat</span><span>9 AM &ndash; 3 PM</span></li>
+          <li><span>Sun</span><span>Closed</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Insurance</h4>
+        <p style="font-size:15px">Please call to confirm accepted plans.</p>
+      </div>
+    </div>
+    <p class="bot">This is a free website preview made for Complete Dental Works.</p>
+  </div>
+</footer>
+
+<!-- BOOKING DIALOG -->
+<div class="modal" id="modal" hidden>
+  <div class="bd" data-close></div>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="bk-title" tabindex="-1" id="mcard">
+    <button type="button" class="mclose" id="mclose" aria-label="Close booking">Close</button>
+    <div id="bk-form-wrap">
+      <h2 id="bk-title">Request an appointment</h2>
+      <p class="intro">Choose a service, a day and a time of day. We will take it from there.</p>
+      <form id="bk-form" novalidate>
+        <fieldset class="fs"><legend><b>1</b> Service</legend><div class="chips" id="c-service"></div><p class="err" id="e-service" role="alert"></p></fieldset>
+        <fieldset class="fs"><legend><b>2</b> Day</legend><div class="chips" id="c-day"></div><p class="err" id="e-day" role="alert"></p></fieldset>
+        <fieldset class="fs"><legend><b>3</b> Time of day</legend><div class="chips" id="c-time"></div><p class="err" id="e-time" role="alert"></p></fieldset>
+        <fieldset class="fs"><legend><b>4</b> Your details</legend>
+          <div class="inputs">
+            <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Full name"><p class="err" id="e-name" role="alert"></p></div>
+            <div class="fld"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(201) 555-0123"><p class="err" id="e-phone" role="alert"></p></div>
+          </div>
+        </fieldset>
+        <button type="submit" class="btn big">Request booking <span class="ar" aria-hidden="true">&rarr;</span></button>
+        <p class="fnote">This is a preview of how booking will work on the live site. Nothing is sent yet.</p>
+      </form>
+    </div>
+    <div class="done" id="bk-done" hidden>
+      <div class="check" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 25l9 9 16-19"/></svg></div>
+      <h2 id="bk-done-title" tabindex="-1">Request received</h2>
+      <p class="intro">Here is a summary of your request. Our team would confirm the exact time with you.</p>
+      <dl class="sum" id="bk-sum"></dl>
+      <button type="button" class="btn big" id="bk-ok">Done</button>
+      <p class="fnote">This is a preview of how booking will work on the live site. Nothing is sent yet.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var SHOP_PHONE = "12018364400";
+  var NAME = "Complete Dental Works - Teaneck";
+  var SERVICES = ["Checkups and cleanings","Fillings","Kids dentistry","Teeth whitening","Veneers","Orthodontics","Dental implants","Emergency visits"];
+  var TIMES = ["Morning","Afternoon","Evening"];
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* intro curtain */
+  var curtain = $('#curtain');
+  var seen = false;
+  try{ seen = sessionStorage.getItem('cdw_intro')==='1'; sessionStorage.setItem('cdw_intro','1'); }catch(e){}
+  if(seen || reduce){ curtain.style.display='none'; }
+  else{
+    setTimeout(function(){ curtain.classList.add('out'); },1000);
+    setTimeout(function(){ curtain.style.display='none'; },1700);
+  }
+
+  /* header scroll */
+  var hdr = $('#hdr');
+  function onScroll(){ hdr.classList.toggle('scrolled', window.scrollY>12); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* reveal */
+  var io = null;
+  if('IntersectionObserver' in window){
+    io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  }
+  $$('.reveal').forEach(function(el){
+    var sibs = $$('.reveal', el.parentNode).filter(function(s){return s.parentNode===el.parentNode});
+    el.style.transitionDelay = (Math.max(0,sibs.indexOf(el))%5*80)+'ms';
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+
+  /* today in hours */
+  var today = new Date().getDay();
+  $$('[data-hours] li').forEach(function(li){ if(parseInt(li.getAttribute('data-d'),10)===today) li.classList.add('today'); });
+
+  /* router */
+  var pages = $$('.page');
+  var names = pages.map(function(p){return p.getAttribute('data-page')});
+  var homeDesc = document.querySelector('meta[name=description]').getAttribute('content');
+  function current(){
+    var h = (location.hash||'').replace(/^#\/?/,'').replace(/\/$/,'');
+    return names.indexOf(h)>-1 ? h : 'home';
+  }
+  var menu = $('#menu'), burger = $('#burger');
+  function closeMenu(returnFocus){
+    if(!menu.classList.contains('open')) return;
+    menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Open menu');
+    document.body.classList.remove('lock');
+    if(returnFocus) burger.focus();
+  }
+  function route(){
+    var n = current(), target = null;
+    pages.forEach(function(p){
+      var on = p.getAttribute('data-page')===n;
+      p.classList.toggle('is-hidden',!on);
+      p.classList.remove('enter');
+      if(on) target = p;
+    });
+    void target.offsetWidth;
+    if(!reduce) target.classList.add('enter');
+    var t = target.getAttribute('data-title');
+    document.title = t+' | '+NAME;
+    $$('[data-link]').forEach(function(a){
+      if(a.getAttribute('data-link')===n) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    closeMenu(false);
+    window.scrollTo(0,0);
+    var h1 = $('h1',target);
+    if(h1){ try{ h1.focus({preventScroll:true}); }catch(e){ h1.focus(); } }
+    $$('.reveal',target).forEach(function(el){ if(!io) el.classList.add('in'); });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* mobile menu */
+  burger.addEventListener('click', function(){
+    var open = !menu.classList.contains('open');
+    if(open){
+      menu.classList.add('open'); burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Close menu');
+      document.body.classList.add('lock');
+      setTimeout(function(){ var f=$('a',menu); if(f) f.focus(); },50);
+    } else closeMenu(true);
+  });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) closeMenu(false); });
+
+  /* booking dialog */
+  var modal = $('#modal'), mcard = $('#mcard'), form = $('#bk-form');
+  var done = $('#bk-done'), formWrap = $('#bk-form-wrap');
+  var opener = null, state = {service:'',day:'',time:''};
+  var DAYS = [];
+  var WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function chipGroup(id,key,items){
+    var box = $(id); box.innerHTML='';
+    items.forEach(function(it){
+      var b = document.createElement('button');
+      b.type='button'; b.className='chip'; b.setAttribute('aria-pressed','false');
+      b.innerHTML = it.sub ? '<span>'+it.label+'</span><small>'+it.sub+'</small>' : it.label;
+      if(it.disabled){ b.disabled=true; }
+      b.addEventListener('click', function(){
+        $$('.chip',box).forEach(function(c){c.setAttribute('aria-pressed','false')});
+        b.setAttribute('aria-pressed','true');
+        state[key] = it.value;
+        var er = $('#e-'+key); if(er) er.textContent='';
+      });
+      box.appendChild(b);
+    });
+  }
+  function buildChips(){
+    state = {service:'',day:'',time:''};
+    DAYS = [];
+    var now = new Date();
+    for(var i=0;i<7;i++){
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+i);
+      var lbl = i===0?'Today':(i===1?'Tomorrow':WD[d.getDay()]);
+      var dateTxt = MO[d.getMonth()]+' '+d.getDate();
+      var closed = d.getDay()===0;
+      DAYS.push({label:lbl, sub: closed ? dateTxt+' · Closed' : dateTxt, value: lbl+', '+dateTxt, disabled: closed});
+    }
+    chipGroup('#c-service','service',SERVICES.map(function(s){return {label:s,value:s}}));
+    chipGroup('#c-day','day',DAYS);
+    chipGroup('#c-time','time',TIMES.map(function(t){return {label:t,value:t}}));
+  }
+  function focusables(){
+    return $$('button:not([disabled]),input,a[href],[tabindex]:not([tabindex="-1"])',mcard).filter(function(el){ return el.offsetParent!==null || el===document.activeElement; });
+  }
+  function openModal(from){
+    opener = from || document.activeElement;
+    closeMenu(false);
+    buildChips(); form.reset();
+    $$('.err').forEach(function(e){e.textContent=''});
+    $$('.fld input').forEach(function(i){i.removeAttribute('aria-invalid')});
+    done.hidden = true; done.classList.remove('show'); formWrap.hidden = false;
+    modal.hidden = false;
+    document.body.classList.add('lock');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ modal.classList.add('open'); }); });
+    setTimeout(function(){ mcard.focus(); },60);
+  }
+  function closeModal(){
+    if(modal.hidden) return;
+    modal.classList.remove('open');
+    setTimeout(function(){ modal.hidden = true; }, reduce?0:300);
+    document.body.classList.remove('lock');
+    if(opener && opener.focus){ try{ opener.focus(); }catch(e){} }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-book]');
+    if(b){ e.preventDefault(); openModal(b); }
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target===modal || e.target.hasAttribute('data-close')) closeModal();
+  });
+  $('#mclose').addEventListener('click', closeModal);
+  $('#bk-ok').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      if(!modal.hidden){ closeModal(); }
+      else if(menu.classList.contains('open')){ closeMenu(true); }
+      return;
+    }
+    if(e.key==='Tab' && !modal.hidden){
+      var f = focusables(); if(!f.length) return;
+      var first = f[0], last = f[f.length-1];
+      if(e.shiftKey && (document.activeElement===first || document.activeElement===mcard)){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    } else if(e.key==='Tab' && menu.classList.contains('open')){
+      var mf = $$('a,button',menu); if(!mf.length) return;
+      var burgerOk = [burger].concat(mf);
+      var idx = burgerOk.indexOf(document.activeElement);
+      if(e.shiftKey && idx<=0){ e.preventDefault(); burgerOk[burgerOk.length-1].focus(); }
+      else if(!e.shiftKey && idx===burgerOk.length-1){ e.preventDefault(); burger.focus(); }
+    }
+  });
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function setErr(id,msg,input){
+    $('#e-'+id).textContent = msg;
+    if(input){ if(msg) input.setAttribute('aria-invalid','true'); else input.removeAttribute('aria-invalid'); }
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('#f-name'), phone = $('#f-phone'), ok = true, firstBad = null;
+    var nm = name.value.trim(), ph = phone.value.trim(), digits = ph.replace(/\D/g,'');
+    function bad(el){ ok=false; if(!firstBad) firstBad=el; }
+    if(!state.service){ setErr('service','Please choose a service.'); bad($('#c-service .chip')); } else setErr('service','');
+    if(!state.day){ setErr('day','Please pick a day.'); bad($('#c-day .chip:not(:disabled)')); } else setErr('day','');
+    if(!state.time){ setErr('time','Please pick a time of day.'); bad($('#c-time .chip')); } else setErr('time','');
+    if(nm.length<2){ setErr('name','Please tell us your name.',name); bad(name); } else setErr('name','',name);
+    if(digits.length<7 || digits.length>15){ setErr('phone','Please enter a phone number we can reach you on.',phone); bad(phone); } else setErr('phone','',phone);
+    if(!ok){ if(firstBad) firstBad.focus(); return; }
+    var rows = [['Service',state.service],['Day',state.day],['Time of day',state.time],['Name',nm],['Phone',ph]];
+    $('#bk-sum').innerHTML = rows.map(function(r){ return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join('');
+    formWrap.hidden = true; done.hidden = false;
+    void done.offsetWidth; done.classList.add('show');
+    mcard.scrollTop = 0;
+    $('#bk-done-title').focus();
+    if(SHOP_PHONE){
+      var body = 'Hello, I would like to request an appointment at Complete Dental Works.\nService: '+state.service+'\nDay: '+state.day+'\nTime of day: '+state.time+'\nName: '+nm+'\nPhone: '+ph;
+      var link = 'sms:+'+SHOP_PHONE+'?&body='+encodeURIComponent(body);
+      setTimeout(function(){
+        try{ var a=document.createElement('a'); a.href=link; a.style.display='none'; document.body.appendChild(a); a.click(); document.body.removeChild(a); }catch(err){}
+      },700);
+    }
+  });
+})();
+</script>
+</body>
+</html>
