@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | ALBA Kitchen and Bath</title>
+<meta name="description" content="ALBA Kitchen and Bath in Hasbrouck Heights, NJ. Custom kitchen and bath cabinetry, free measurement and free 3D design. Call (201) 426-5888.">
+<meta name="theme-color" content="#12171c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12171c;--slate:#1e262d;--slate2:#2b353d;--wood:#b3814f;--woodd:#7a4f2a;
+  --cream:#f1ebe1;--paper:#faf7f2;--text:#1b2127;--muted:#586068;--orange:#ff6b1a;--orange-d:#e85a0c;
+  --ease:cubic-bezier(.2,.8,.2,1);--hd:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--bd:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--bd);font-size:17px;line-height:1.6;color:var(--text);background:var(--paper);overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--hd);font-weight:700;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:.005em}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.skip{position:fixed;left:16px;top:-80px;z-index:400;background:var(--orange);color:var(--ink);padding:12px 20px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.dark{background:var(--slate);color:#e9e4db}
+.cream{background:var(--cream)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--hd);font-weight:700;font-size:1.0625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:20px}
+.eyebrow::before{content:"";width:32px;height:3px;background:currentColor}
+.h2{font-size:clamp(2.5rem,5.4vw,4.25rem);padding-bottom:.08em}
+.lede{font-size:1.1875rem;max-width:62ch;color:var(--muted)}
+.dark .lede{color:#b9b4aa}
+.sechead{display:grid;gap:20px;margin-bottom:clamp(40px,6vw,72px);max-width:760px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;font-family:var(--hd);font-weight:700;font-size:1.1875rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.btn .arr{width:20px;height:20px;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn-primary{background:var(--orange);color:var(--ink)}
+.btn-primary:hover{background:#ff8340}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-line:hover{border-color:var(--orange);color:var(--orange)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+.btn-line-dark{border-color:var(--ink);color:var(--ink)}
+.btn-line-dark:hover{background:var(--ink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.tl{position:relative;text-decoration:none;font-weight:600}
+.tl::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.tl:hover::after{transform:scaleX(1)}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;color:#fff;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.hdr.scrolled{background:rgba(18,23,28,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.mark i{width:14px;height:34px;background:var(--orange);display:block;clip-path:polygon(0 0,100% 0,100% 70%,0 100%)}
+.mark b{font-family:var(--hd);font-size:1.875rem;font-weight:800;letter-spacing:.1em;line-height:1}
+.mark span{display:block;font-family:var(--hd);font-size:.8125rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#c9c3b8;line-height:1.1;margin-top:2px}
+.nav{display:none;align-items:center;gap:36px}
+.nav a.lk{font-family:var(--hd);font-size:1.1875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;position:relative;padding:8px 0}
+.nav a.lk::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a.lk:hover::after,.nav a.lk[aria-current=page]::after{transform:scaleX(1)}
+.nav .btn{min-height:46px;padding:10px 20px;font-size:1.0625rem}
+.burger{width:52px;height:52px;border:0;background:transparent;cursor:pointer;display:grid;place-content:center;gap:7px;color:#fff;position:relative;z-index:120}
+.burger span{display:block;width:28px;height:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:90;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:100px 32px 40px;visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility 0s .4s}
+.menu.open{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
+.menu a.lk{display:block;font-family:var(--hd);font-weight:800;font-size:clamp(2.75rem,12vw,4.5rem);text-transform:uppercase;text-decoration:none;line-height:1.1;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);transform:translateY(20px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease),color .3s}
+.menu.open a.lk{transform:none;opacity:1}
+.menu.open a.lk:nth-child(2){transition-delay:.05s}.menu.open a.lk:nth-child(3){transition-delay:.1s}.menu.open a.lk:nth-child(4){transition-delay:.15s}
+.menu a.lk[aria-current=page]{color:var(--orange)}
+.menu .btn{margin-top:32px;align-self:flex-start}
+@media(min-width:900px){.nav{display:flex}.burger,.menu{display:none}}
+
+/* pages */
+.is-hidden{display:none!important}
+.enter{animation:rise .35s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tape{height:10px;background:repeating-linear-gradient(-45deg,var(--orange) 0 14px,var(--ink) 14px 28px)}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;padding:150px 0 clamp(64px,8vw,104px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(179,129,79,.28),transparent 70%),radial-gradient(50% 60% at 0 100%,rgba(255,107,26,.10),transparent 70%),linear-gradient(180deg,#171d23,#12171c)}
+.hero .wrap{position:relative;display:grid;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3.5rem,9.4vw,6.875rem);font-weight:800;line-height:.96;padding-bottom:.1em;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.sub{font-size:1.25rem;color:#c3beb3;max-width:52ch;margin-bottom:36px}
+.hero .note{margin:28px 0 0;font-size:.9375rem;color:#9c978d;letter-spacing:.02em}
+.art{width:100%;max-width:560px;justify-self:center;filter:drop-shadow(0 30px 50px rgba(0,0,0,.4))}
+@media(min-width:960px){.hero .wrap{grid-template-columns:1.2fr .8fr}.hero{padding-top:170px}}
+.phead{position:relative;background:var(--ink);color:#fff;padding:170px 0 clamp(56px,7vw,88px);overflow:hidden}
+.phead::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 90% at 90% 0,rgba(179,129,79,.3),transparent 70%)}
+.phead .wrap{position:relative}
+.phead h1{font-size:clamp(3.5rem,8.4vw,6.5rem);font-weight:800;line-height:.98;padding-bottom:.1em;margin-bottom:8px}
+.phead p{font-size:1.1875rem;color:#c3beb3;max-width:60ch;margin:0}
+
+/* facts */
+.facts{background:var(--cream);border-bottom:1px solid rgba(0,0,0,.08)}
+.facts .wrap{display:grid}
+.fact{padding:26px 0;border-bottom:1px solid rgba(0,0,0,.1)}
+.fact:last-child{border-bottom:0}
+.fact small{display:block;font-family:var(--hd);font-weight:700;font-size:.9375rem;letter-spacing:.18em;text-transform:uppercase;color:var(--woodd);margin-bottom:4px}
+.fact span,.fact a{font-size:1.125rem;font-weight:500;text-decoration:none}
+@media(min-width:800px){.facts .wrap{grid-template-columns:repeat(3,1fr)}.fact{padding:32px 32px 32px 0;border-bottom:0;border-right:1px solid rgba(0,0,0,.1)}.fact+.fact{padding-left:32px}.fact:last-child{border-right:0}}
+
+/* cards */
+.grid{display:grid;gap:24px}
+@media(min-width:700px){.g2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px) and (max-width:999px){.g3{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;background:#fff;border:1px solid rgba(0,0,0,.09);border-top:4px solid var(--wood);padding:32px 28px 36px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-top-color .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 50px -20px rgba(18,23,28,.3);border-top-color:var(--orange)}
+.card .n{font-family:var(--hd);font-weight:800;font-size:1.125rem;letter-spacing:.14em;color:var(--orange-d);display:block;margin-bottom:24px}
+.card h3{font-size:2rem;margin-bottom:12px;padding-bottom:.04em}
+.card p{color:var(--muted);margin:0}
+.more{margin-top:48px}
+
+/* gallery */
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(3,1fr);gap:20px}}
+.tile{position:relative;aspect-ratio:3/2.3;overflow:hidden;background:var(--slate2);border:1px solid rgba(255,255,255,.08);margin:0;transition:transform .5s var(--ease),border-color .3s}
+.tile:nth-child(2){background:linear-gradient(135deg,#6a4627,#3b2a1a)}
+.tile:nth-child(4){background:linear-gradient(135deg,#34414b,#1d252c)}
+.tile:nth-child(5){background:linear-gradient(135deg,#4a3320,#2a2018)}
+.tile:hover{transform:translateY(-6px);border-color:var(--orange)}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s var(--ease)}
+.tile:hover svg{transform:scale(1.05)}
+.tile figcaption{position:absolute;left:0;bottom:0;background:var(--orange);color:var(--ink);font-family:var(--hd);font-weight:700;font-size:1.0625rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px}
+.tile .w{fill:#b3814f}.tile .d{fill:#161c21}.tile .l{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5}.tile .o{fill:#ff6b1a}.tile .ol{fill:none;stroke:#ff6b1a;stroke-width:1.5}.tile .s{fill:#8d98a1}
+.fine{margin-top:28px;font-size:.9375rem;color:#9c978d}
+
+/* steps */
+.steps{display:grid;gap:0}
+.step{padding:32px 0;border-top:1px solid rgba(0,0,0,.15);display:grid;gap:8px}
+.step b{font-family:var(--hd);font-weight:800;font-size:clamp(4rem,8vw,6rem);line-height:1;color:transparent;-webkit-text-stroke:2px var(--wood);padding-bottom:.06em}
+.step h3{font-size:2rem;padding-bottom:.04em}
+.step p{color:var(--muted);margin:0;max-width:40ch}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:40px}.step{padding-top:36px}}
+
+/* cta band */
+.band{background:var(--orange);color:var(--ink);position:relative;overflow:hidden}
+.band .wrap{display:grid;gap:32px;align-items:center;padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px)}
+.band h2{font-size:clamp(2.5rem,6vw,4.75rem);font-weight:800;padding-bottom:.08em}
+.band p{font-size:1.1875rem;margin:12px 0 0;max-width:50ch}
+.band::after{content:"";position:absolute;right:-60px;top:-40px;width:320px;height:320px;border:36px solid rgba(18,23,28,.08);transform:rotate(18deg);pointer-events:none}
+@media(min-width:900px){.band .wrap{grid-template-columns:1.4fr 1fr}.band .btns{justify-content:flex-end}}
+
+/* services page */
+.group{display:grid;gap:24px;padding:clamp(40px,6vw,72px) 0;border-top:1px solid rgba(0,0,0,.14)}
+.group:first-of-type{border-top:0}
+.group h2{font-size:clamp(2.25rem,4vw,3.25rem);padding-bottom:.06em}
+.group .gi{color:var(--muted);margin-top:12px;max-width:34ch}
+.rows{display:grid}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px 20px;padding:24px 0;border-bottom:1px solid rgba(0,0,0,.12);transition:padding-left .4s var(--ease),background .3s}
+.row:first-child{padding-top:0}
+.row:hover{padding-left:12px}
+.row h3{font-size:1.75rem;padding-bottom:.04em}
+.row p{grid-column:1;margin:0;color:var(--muted);max-width:54ch}
+.tag{align-self:start;font-family:var(--hd);font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--woodd);color:var(--woodd);padding:3px 12px;white-space:nowrap}
+.tag.free{background:var(--ink);border-color:var(--ink);color:var(--orange)}
+@media(min-width:900px){.group{grid-template-columns:4fr 8fr;gap:48px}}
+
+/* about */
+.split{display:grid;gap:48px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.1fr .9fr;gap:80px}}
+.split p{max-width:58ch}
+.plan{background:var(--slate);padding:24px;border-top:6px solid var(--orange)}
+.plan svg{display:block;width:100%;height:auto}
+.vals .card{background:var(--paper)}
+.shows{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.15)}
+.show{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.show h3{font-size:2rem;color:#fff}
+.show span{color:#b9b4aa}
+
+/* contact */
+.cgrid{display:grid;gap:32px}
+@media(min-width:960px){.cgrid{grid-template-columns:5fr 7fr;gap:48px}}
+.visit{background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px);border-top:6px solid var(--orange)}
+.visit h2{font-size:2.5rem;margin-bottom:28px;padding-bottom:.06em}
+.visit .it{padding:18px 0;border-top:1px solid rgba(255,255,255,.14)}
+.visit .it small,.hours dt{font-family:var(--hd);font-weight:700;font-size:.9375rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+.visit .it small{display:block;margin-bottom:4px}
+.visit address{font-style:normal;font-size:1.1875rem}
+.visit .big{font-family:var(--hd);font-weight:700;font-size:2.25rem;text-decoration:none;line-height:1.1}
+.hours{margin:0}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.hours dt{color:#c9c3b8;letter-spacing:.12em}
+.hours dd{margin:0}
+.visit .btns{margin-top:24px}
+.map{min-height:420px;background:var(--slate2);border:1px solid rgba(0,0,0,.12)}
+.map iframe{display:block;width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.35) contrast(1.05)}
+.bring{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
+.bring li{padding:18px 0 18px 40px;border-top:1px solid rgba(0,0,0,.14);position:relative;font-weight:500}
+.bring li:last-child{border-bottom:1px solid rgba(0,0,0,.14)}
+.bring li::before{content:"";position:absolute;left:4px;top:27px;width:16px;height:3px;background:var(--orange)}
+
+/* footer */
+.ftr{background:var(--ink);color:#c3beb3;padding:72px 0 32px}
+.ftr .cols{display:grid;gap:40px}
+@media(min-width:800px){.ftr .cols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.ftr h4{font-size:1rem;letter-spacing:.18em;color:var(--orange);margin-bottom:16px}
+.ftr a{text-decoration:none}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ftr address{font-style:normal}
+.ftr .hours dt{font-size:.8125rem}
+.ftr .hours div{padding:2px 0;gap:12px}
+.ftr .small{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:.9375rem;color:#8f8a80}
+
+/* curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:300;background:var(--ink);color:#fff;place-items:center;transition:transform .7s var(--ease)}
+.curtain.show{display:grid}
+.curtain.hide{transform:translateY(-100%)}
+.curtain div{font-family:var(--hd);font-weight:800;font-size:clamp(2.5rem,9vw,5rem);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:0 24px .1em;animation:rise .6s var(--ease) both}
+.curtain div span{display:block;font-size:.3em;letter-spacing:.4em;color:var(--orange);font-weight:700;margin-top:8px}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .curtain{display:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol></svg>
+
+<div class="curtain" id="curtain" aria-hidden="true"><div>ALBA<span>Kitchen and Bath</span></div></div>
+<a class="skip" href="#content" id="skip">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#/" aria-label="ALBA Kitchen and Bath, home"><i aria-hidden="true"></i><div><b>ALBA</b><span>Kitchen and Bath</span></div></a>
+    <nav class="nav" aria-label="Main">
+      <a class="lk" href="#/">Home</a>
+      <a class="lk" href="#/services">Services</a>
+      <a class="lk" href="#/about">About</a>
+      <a class="lk" href="#/contact">Contact</a>
+      <a class="btn btn-primary" href="tel:+12014265888">Call now <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <a class="lk" href="#/">Home</a>
+  <a class="lk" href="#/services">Services</a>
+  <a class="lk" href="#/about">About</a>
+  <a class="lk" href="#/contact">Contact</a>
+  <a class="btn btn-primary" href="tel:+12014265888">Call now <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+</div>
+
+<div id="content">
+
+<!-- HOME -->
+<main data-page="home" data-title="Home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Kitchen &amp; bath cabinetry &middot; Hasbrouck Heights, NJ</div>
+        <h1 id="h-home" tabindex="-1">Custom cabinetry, <em>designed free.</em></h1>
+        <p class="sub">ALBA Kitchen and Bath plans your kitchen or bath with you, starting with a free measurement and a 3D design. Call us or visit the showroom to get started.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="tel:+12014265888">Call now <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="btn btn-line" href="#/contact">Request a quote <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+        </div>
+        <p class="note">Walk-ins welcome at our showrooms.</p>
+      </div>
+      <svg class="art" viewBox="0 0 600 520" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/></pattern>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8955f"/><stop offset="1" stop-color="#8a5b32"/></linearGradient>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa4ac"/><stop offset="1" stop-color="#5d6770"/></linearGradient>
+        </defs>
+        <rect width="600" height="520" fill="#1b232a"/>
+        <rect width="600" height="520" fill="url(#grid)"/>
+        <g stroke="rgba(0,0,0,.35)" stroke-width="2">
+          <rect x="40" y="70" width="88" height="140" fill="url(#wood)"/><rect x="132" y="70" width="88" height="140" fill="url(#wood)"/>
+          <rect x="380" y="70" width="88" height="140" fill="url(#wood)"/><rect x="472" y="70" width="88" height="140" fill="url(#wood)"/>
+          <polygon points="240,210 360,210 330,130 270,130" fill="url(#steel)"/><rect x="285" y="70" width="30" height="60" fill="#7c868e"/>
+          <rect x="40" y="338" width="88" height="132" fill="url(#wood)"/><rect x="132" y="338" width="108" height="132" fill="url(#wood)"/>
+          <rect x="360" y="338" width="108" height="132" fill="url(#wood)"/><rect x="472" y="338" width="88" height="132" fill="url(#wood)"/>
+          <rect x="250" y="338" width="100" height="132" fill="url(#steel)"/>
+        </g>
+        <g fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.5">
+          <rect x="50" y="80" width="68" height="120"/><rect x="142" y="80" width="68" height="120"/><rect x="390" y="80" width="68" height="120"/><rect x="482" y="80" width="68" height="120"/>
+          <rect x="50" y="348" width="68" height="112"/><rect x="142" y="348" width="88" height="112"/><rect x="370" y="348" width="88" height="112"/><rect x="482" y="348" width="68" height="112"/>
+        </g>
+        <rect x="30" y="318" width="540" height="20" fill="#11161a"/>
+        <rect x="30" y="316" width="540" height="4" fill="#ff6b1a"/>
+        <rect x="262" y="352" width="76" height="46" fill="#2b353d" stroke="#0e1317" stroke-width="2"/>
+        <circle cx="280" cy="420" r="7" fill="#ff6b1a"/><circle cx="320" cy="420" r="7" fill="#ff6b1a"/>
+        <g fill="#11161a"><rect x="104" y="160" width="6" height="30"/><rect x="146" y="160" width="6" height="30"/><rect x="408" y="160" width="6" height="30"/><rect x="450" y="160" width="6" height="30"/><rect x="104" y="348" width="6" height="30"/><rect x="226" y="348" width="6" height="30"/><rect x="368" y="348" width="6" height="30"/><rect x="490" y="348" width="6" height="30"/></g>
+        <rect x="30" y="470" width="540" height="14" fill="#0e1317"/>
+        <g stroke="#ff6b1a" stroke-width="2" fill="none"><path d="M40 504H560M40 496v16M560 496v16" stroke-dasharray="none"/><path d="M14 70V484M6 70h16M6 484h16"/></g>
+        <circle cx="300" cy="504" r="4" fill="#ff6b1a"/>
+      </svg>
+    </div>
+  </section>
+  <div class="tape" aria-hidden="true"></div>
+
+  <section class="facts" aria-label="At a glance">
+    <div class="wrap">
+      <div class="fact"><small>Showroom</small><span>361 NJ-17 S, Hasbrouck Heights, NJ 07604</span></div>
+      <div class="fact"><small>Hours</small><span>Mon&ndash;Fri 9 am&ndash;6 pm &middot; Sat 9 am&ndash;5 pm &middot; Sun closed</span></div>
+      <div class="fact"><small>Phone</small><a class="tl" href="tel:+12014265888">(201) 426-5888</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sechead" data-reveal>
+        <div class="eyebrow">What we do</div>
+        <h2 class="h2">Measure it. Design it. Install it.</h2>
+        <p class="lede">One team takes your kitchen or bath from an empty plan to finished cabinetry, with a dedicated designer beside you.</p>
+      </div>
+      <div class="grid g4" data-stagger>
+        <article class="card"><span class="n">01</span><h3>Free measurement</h3><p>We measure your space first, so every plan starts from real dimensions.</p></article>
+        <article class="card"><span class="n">02</span><h3>Free 3D design</h3><p>See your layout in 3D before you decide, whatever your style or budget.</p></article>
+        <article class="card"><span class="n">03</span><h3>Custom cabinetry</h3><p>Cabinets for kitchens and baths, chosen with your designer to fit your space.</p></article>
+        <article class="card"><span class="n">04</span><h3>Installation</h3><p>No installer yet? Ask about cabinet installation, coordinated by your designer.</p></article>
+      </div>
+      <div class="more" data-reveal><a class="btn btn-line-dark" href="#/services">All services <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="sechead" data-reveal>
+        <div class="eyebrow">Project types</div>
+        <h2 class="h2" style="color:#fff">Spaces we plan</h2>
+        <p class="lede">From full kitchens to a single bath vanity, here is the kind of work a cabinetry plan can cover.</p>
+      </div>
+      <div class="tiles" data-stagger>
+        <figure class="tile"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="w"><rect x="26" y="26" width="56" height="62"/><rect x="88" y="26" width="56" height="62"/><rect x="156" y="26" width="56" height="62"/><rect x="218" y="26" width="56" height="62"/><rect x="26" y="116" width="56" height="70"/><rect x="88" y="116" width="56" height="70"/><rect x="156" y="116" width="56" height="70"/><rect x="218" y="116" width="56" height="70"/></g><rect class="d" x="20" y="106" width="260" height="9"/><rect class="o" x="20" y="104" width="260" height="2"/><g class="o"><rect x="74" y="60" width="3" height="20"/><rect x="136" y="60" width="3" height="20"/><rect x="159" y="60" width="3" height="20"/><rect x="221" y="60" width="3" height="20"/></g></svg><figcaption>Kitchens</figcaption></figure>
+        <figure class="tile"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="l" cx="150" cy="72" r="46"/><circle class="l" cx="150" cy="72" r="38" stroke-dasharray="4 6"/><rect class="d" x="52" y="130" width="196" height="9"/><rect class="w" x="64" y="139" width="172" height="62" style="fill:#c8955f"/><path class="d" d="M120 130q30 22 60 0z"/><rect class="o" x="146" y="104" width="8" height="26"/><path class="l" d="M150 139v62M64 170h172"/></svg><figcaption>Baths</figcaption></figure>
+        <figure class="tile"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="w"><rect x="30" y="30" width="76" height="80"/><rect x="112" y="30" width="76" height="80"/><rect x="194" y="30" width="76" height="80"/><rect x="30" y="120" width="76" height="80"/><rect x="112" y="120" width="76" height="80"/><rect x="194" y="120" width="76" height="80"/></g><g style="fill:none;stroke:rgba(0,0,0,.4);stroke-width:2"><rect x="40" y="40" width="56" height="60"/><rect x="122" y="40" width="56" height="60"/><rect x="204" y="40" width="56" height="60"/><rect x="40" y="130" width="56" height="60"/><rect x="122" y="130" width="56" height="60"/><rect x="204" y="130" width="56" height="60"/></g></svg><figcaption>Cabinetry</figcaption></figure>
+        <figure class="tile"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="w" x="70" y="14" width="160" height="208" style="fill:#8a5b32"/><path class="l" d="M150 14v208M70 118h160"/><g class="o"><rect x="138" y="100" width="5" height="34"/><rect x="157" y="100" width="5" height="34"/></g><g class="l"><path d="M82 50h56M82 80h56M162 50h56M162 80h56"/></g></svg><figcaption>Storage</figcaption></figure>
+        <figure class="tile"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="w"><rect x="36" y="46" width="70" height="86"/><rect x="112" y="46" width="76" height="86"/><rect x="194" y="46" width="70" height="86"/></g><rect class="o" x="24" y="154" width="252" height="22"/><circle class="d" cx="150" cy="165" r="7"/><g class="d"><rect x="56" y="154" width="2" height="10"/><rect x="96" y="154" width="2" height="10"/><rect x="204" y="154" width="2" height="10"/><rect x="244" y="154" width="2" height="10"/></g></svg><figcaption>Installation</figcaption></figure>
+        <figure class="tile"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="l" d="M50 40h200v70h-80v80H50z" stroke-width="3"/><path class="ol" d="M50 20h200M50 14v12M250 14v12M270 40v70M264 40h12M264 110h12"/><g class="w"><rect x="56" y="46" width="188" height="16"/><rect x="56" y="62" width="16" height="122"/><rect x="170" y="62" width="74" height="16" style="fill:#c8955f"/></g></svg><figcaption>Planning</figcaption></figure>
+      </div>
+      <p class="fine">Illustrations of project types, not photos of finished work.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sechead" data-reveal>
+        <div class="eyebrow">What to expect</div>
+        <h2 class="h2">Three steps, one designer.</h2>
+      </div>
+      <div class="steps" data-stagger>
+        <div class="step"><b aria-hidden="true">1</b><h3>Get in touch</h3><p>Call or stop by the showroom, and ask for a free design consultation.</p></div>
+        <div class="step"><b aria-hidden="true">2</b><h3>Measure and design</h3><p>We measure your space, then your designer builds a 3D plan around your style and budget.</p></div>
+        <div class="step"><b aria-hidden="true">3</b><h3>Quote and install</h3><p>Review a detailed quote with your designer, and ask about installation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div data-reveal><h2>Request a quote</h2><p>Call the showroom or walk in during opening hours. Pricing is discussed in person.</p></div>
+      <div class="btns" data-reveal>
+        <a class="btn btn-dark" href="tel:+12014265888">Call now <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn btn-line-dark" href="#/contact">Visit us <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main data-page="services" data-title="Services">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Services</div>
+      <h1 id="h-services" tabindex="-1">Services</h1>
+      <p>Planning, cabinetry and installation for kitchens and baths. Pricing is shown in the showroom, not online.</p>
+    </div>
+  </section>
+  <div class="tape" aria-hidden="true"></div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="group" data-reveal>
+        <div><h2>Plan</h2><p class="gi">Start with real measurements and a design you can see.</p></div>
+        <div class="rows">
+          <div class="row"><h3>Free measurement</h3><span class="tag free">Free</span><p>We take the measurements of your space, the first step in planning new cabinets.</p></div>
+          <div class="row"><h3>Free 3D design</h3><span class="tag free">Free</span><p>A 3D layout of your kitchen, planned around your style and budget.</p></div>
+          <div class="row"><h3>In-store design consultation</h3><span class="tag free">Free</span><p>Visit the showroom to work through your design and a detailed project quote. About one hour.</p></div>
+          <div class="row"><h3>Online design consultation</h3><span class="tag free">Free</span><p>Get a 3D design and a detailed quote from the design team without leaving home. About 30 minutes.</p></div>
+          <div class="row"><h3>In-home measurement</h3><span class="tag free">Free</span><p>We come to you. Available within 30 miles of our NJ showrooms. About one hour.</p></div>
+        </div>
+      </div>
+      <div class="group" data-reveal>
+        <div><h2>Kitchens</h2><p class="gi">Cabinetry planned as a whole room, not one piece at a time.</p></div>
+        <div class="rows">
+          <div class="row"><h3>Custom kitchen cabinets</h3><span class="tag">Ask in shop</span><p>Base, wall and tall cabinets selected with your designer to suit your layout and taste.</p></div>
+          <div class="row"><h3>Kitchen layout planning</h3><span class="tag">Ask in shop</span><p>Work zones, storage and flow, worked out before anything is ordered.</p></div>
+          <div class="row"><h3>Cabinet installation</h3><span class="tag">Ask in shop</span><p>Installation for customers without an installer, coordinated by your designer from start to finish.</p></div>
+        </div>
+      </div>
+      <div class="group" data-reveal>
+        <div><h2>Baths</h2><p class="gi">Storage and vanities that fit the room you actually have.</p></div>
+        <div class="rows">
+          <div class="row"><h3>Bathroom vanities</h3><span class="tag">Ask in shop</span><p>Vanity cabinets sized and styled for your bathroom.</p></div>
+          <div class="row"><h3>Bath storage cabinets</h3><span class="tag">Ask in shop</span><p>Linen and wall storage to keep the room clear and tidy.</p></div>
+          <div class="row"><h3>Bath project planning</h3><span class="tag">Ask in shop</span><p>Talk through your bath update with a designer and see what is possible.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div data-reveal><h2>Not sure where to start?</h2><p>Call and ask for a free design consultation. We will take it from there.</p></div>
+      <div class="btns" data-reveal>
+        <a class="btn btn-dark" href="tel:+12014265888">Call now <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn btn-line-dark" href="#/contact">Request a quote <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main data-page="about" data-title="About">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h1 id="h-about" tabindex="-1">About ALBA</h1>
+      <p>A kitchen and bath cabinetry business in Hasbrouck Heights, New Jersey.</p>
+    </div>
+  </section>
+  <div class="tape" aria-hidden="true"></div>
+  <section class="sec">
+    <div class="wrap split">
+      <div data-reveal>
+        <div class="eyebrow">What we do</div>
+        <h2 class="h2" style="margin-bottom:24px">Cabinetry, planned with you.</h2>
+        <p>ALBA Kitchen and Bath is based at 361 NJ-17 S in Hasbrouck Heights, with showrooms in Metuchen and East Hanover as well.</p>
+        <p>We help people planning a kitchen or bath update, from the first measurement and 3D design through to installation. A dedicated designer works with you the whole way.</p>
+        <div class="btns" style="margin-top:32px"><a class="btn btn-primary" href="tel:+12014265888">Call now <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
+      </div>
+      <div class="plan" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 400 320" focusable="false">
+          <defs><pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.07)"/></pattern></defs>
+          <rect width="400" height="320" fill="url(#g2)"/>
+          <path d="M50 50H350V170H230V270H50Z" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="3"/>
+          <rect x="56" y="56" width="288" height="26" fill="#b3814f"/><rect x="56" y="82" width="26" height="182" fill="#b3814f"/><rect x="224" y="144" width="114" height="20" fill="#c8955f"/>
+          <rect x="140" y="110" width="80" height="34" fill="none" stroke="#ff6b1a" stroke-width="2" stroke-dasharray="6 4"/>
+          <g stroke="#ff6b1a" stroke-width="2" fill="none"><path d="M50 26H350M50 18v16M350 18v16M376 50V170M368 50h16M368 170h16M24 50V270M16 50h16M16 270h16"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="sechead" data-reveal><div class="eyebrow">Our approach</div><h2 class="h2">What to expect from us.</h2></div>
+      <div class="grid g3 vals" data-stagger>
+        <article class="card"><span class="n">01</span><h3>Plan first</h3><p>Measurements and a 3D design come before any decision, so you see the room before it is built.</p></article>
+        <article class="card"><span class="n">02</span><h3>One designer</h3><p>A dedicated designer stays with you from the first idea to the final cabinet.</p></article>
+        <article class="card"><span class="n">03</span><h3>Clear quotes</h3><p>You receive a detailed quote after your design, so you know the scope before you commit.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="sechead" data-reveal><div class="eyebrow">Showrooms</div><h2 class="h2" style="color:#fff">Three locations in New Jersey.</h2><p class="lede">Walk-ins are welcome.</p></div>
+      <div class="shows" data-stagger>
+        <div class="show"><h3>Hasbrouck Heights</h3><span>361 NJ-17 S, NJ 07604</span></div>
+        <div class="show"><h3>Metuchen</h3><span>Call for details</span></div>
+        <div class="show"><h3>East Hanover</h3><span>Call for details</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div data-reveal><h2>Plan your space with us</h2><p>Call or visit the Hasbrouck Heights showroom.</p></div>
+      <div class="btns" data-reveal>
+        <a class="btn btn-dark" href="tel:+12014265888">Call now <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn btn-line-dark" href="#/contact">Get directions <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main data-page="contact" data-title="Contact">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h1 id="h-contact" tabindex="-1">Visit or call</h1>
+      <p>Stop by the showroom or call to request a quote and book a free design consultation.</p>
+    </div>
+  </section>
+  <div class="tape" aria-hidden="true"></div>
+  <section class="sec">
+    <div class="wrap cgrid">
+      <div class="visit" data-reveal>
+        <h2>Visit the showroom</h2>
+        <div class="it"><small>Address</small><address>361 NJ-17 S<br>Hasbrouck Heights, NJ 07604</address></div>
+        <div class="it"><small>Hours</small>
+          <dl class="hours"><div><dt>Mon&ndash;Fri</dt><dd>9:00 am &ndash; 6:00 pm</dd></div><div><dt>Saturday</dt><dd>9:00 am &ndash; 5:00 pm</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl></div>
+        <div class="it"><small>Phone</small><a class="big tl" href="tel:+12014265888">(201) 426-5888</a></div>
+        <div class="btns">
+          <a class="btn btn-primary" href="tel:+12014265888">Call now <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=361%20NJ-17%20S%2C%20Hasbrouck%20Heights%2C%20NJ%2C%2007604">Get directions <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a>
+        </div>
+      </div>
+      <div class="map" data-reveal>
+        <iframe title="Map showing ALBA Kitchen and Bath at 361 NJ-17 S, Hasbrouck Heights, NJ" src="https://maps.google.com/maps?q=361%20NJ-17%20S%2C%20Hasbrouck%20Heights%2C%20NJ%2C%2007604&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="sec cream">
+    <div class="wrap split">
+      <div data-reveal>
+        <div class="eyebrow">Request a quote</div>
+        <h2 class="h2" style="margin-bottom:24px">Get your quote started.</h2>
+        <p>Call or visit and tell us about your kitchen or bath. Your designer will go through the details and the quote with you in person.</p>
+        <div class="btns" style="margin-top:28px"><a class="btn btn-dark" href="tel:+12014265888">Call now <svg class="arr" aria-hidden="true"><use href="#arr"/></svg></a></div>
+      </div>
+      <div data-reveal>
+        <h3 style="font-size:2rem">Helpful to bring</h3>
+        <ul class="bring">
+          <li>Room measurements, if you have them</li>
+          <li>Photos or ideas of styles you like</li>
+          <li>A rough idea of your timeline</li>
+        </ul>
+        <p style="margin-top:24px;color:var(--muted)">We also have showrooms in Metuchen and East Hanover. Call us for details.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="mark" href="#/" aria-label="ALBA Kitchen and Bath, home"><i aria-hidden="true"></i><div><b>ALBA</b><span>Kitchen and Bath</span></div></a>
+        <p style="margin-top:20px;max-width:32ch">Custom kitchen and bath cabinetry in Hasbrouck Heights, NJ.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <address>361 NJ-17 S<br>Hasbrouck Heights, NJ 07604</address>
+        <p style="margin-top:12px"><a class="tl" href="tel:+12014265888">(201) 426-5888</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <dl class="hours"><div><dt>Mon&ndash;Fri</dt><dd>9 am &ndash; 6 pm</dd></div><div><dt>Sat</dt><dd>9 am &ndash; 5 pm</dd></div><div><dt>Sun</dt><dd>Closed</dd></div></dl>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul><li><a class="tl" href="#/">Home</a></li><li><a class="tl" href="#/services">Services</a></li><li><a class="tl" href="#/about">About</a></li><li><a class="tl" href="#/contact">Contact</a></li></ul>
+      </div>
+    </div>
+    <p class="small">This is a free preview website made for ALBA Kitchen and Bath.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var pages=[].slice.call(document.querySelectorAll('[data-page]'));
+  var routes={'/':'home','/services':'services','/about':'about','/contact':'contact'};
+  var NAME='ALBA Kitchen and Bath';
+  var descs={
+    home:'ALBA Kitchen and Bath in Hasbrouck Heights, NJ. Custom kitchen and bath cabinetry, free measurement and free 3D design. Call (201) 426-5888.',
+    services:'Services at ALBA Kitchen and Bath, Hasbrouck Heights, NJ: free measurement, free 3D design, kitchen and bath cabinetry and installation.',
+    about:'About ALBA Kitchen and Bath, a kitchen and bath cabinetry business in Hasbrouck Heights, NJ with showrooms in Metuchen and East Hanover.',
+    contact:'Visit ALBA Kitchen and Bath at 361 NJ-17 S, Hasbrouck Heights, NJ 07604. Hours, phone and directions.'
+  };
+  var meta=document.querySelector('meta[name="description"]');
+  var hdr=document.getElementById('hdr');
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('menu');
+  var curtain=document.getElementById('curtain');
+  var lastFocus=null;
+
+  function setMenu(open,restore){
+    menu.classList.toggle('open',open);
+    menu.setAttribute('aria-hidden',open?'false':'true');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    document.body.style.overflow=open?'hidden':'';
+    if(open){
+      var f=menu.querySelector('a');
+      if(f)setTimeout(function(){f.focus()},60);
+    }else if(restore){burger.focus();}
+  }
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'),true)});
+  document.addEventListener('keydown',function(e){
+    if(!menu.classList.contains('open'))return;
+    if(e.key==='Escape'){setMenu(false,true);return;}
+    if(e.key==='Tab'){
+      var items=[burger].concat([].slice.call(menu.querySelectorAll('a')));
+      var i=items.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();items[items.length-1].focus();}
+      else if(!e.shiftKey&&i===items.length-1){e.preventDefault();items[0].focus();}
+    }
+  });
+
+  function route(){
+    var h=(location.hash||'').replace(/^#/,'')||'/';
+    if(h.length>1)h=h.replace(/\/+$/,'');
+    var key=routes[h]||'home';
+    var cur=null;
+    pages.forEach(function(p){
+      var on=p.getAttribute('data-page')===key;
+      p.classList.toggle('is-hidden',!on);
+      if(on)cur=p;
+    });
+    document.title=cur.getAttribute('data-title')+' | '+NAME;
+    if(meta)meta.setAttribute('content',descs[key]);
+    [].slice.call(document.querySelectorAll('a.lk')).forEach(function(a){
+      var t=a.getAttribute('href').replace('#','')||'/';
+      if((routes[t]||'')===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    setMenu(false,false);
+    cur.classList.remove('enter');
+    void cur.offsetWidth;
+    cur.classList.add('enter');
+    window.scrollTo(0,0);
+    var hd=cur.querySelector('h1');
+    if(hd){try{hd.focus({preventScroll:true});}catch(err){hd.focus();}}
+  }
+  window.addEventListener('hashchange',route);
+
+  window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>20)},{passive:true});
+  hdr.classList.toggle('scrolled',window.scrollY>20);
+
+  // skip link
+  document.getElementById('skip').addEventListener('click',function(e){
+    e.preventDefault();
+    var cur=document.querySelector('[data-page]:not(.is-hidden)');
+    var hd=cur&&cur.querySelector('h1');
+    if(hd)hd.focus();
+  });
+
+  // reveal
+  var groups=[].slice.call(document.querySelectorAll('[data-stagger]'));
+  groups.forEach(function(g){[].slice.call(g.children).forEach(function(c,i){c.classList.add('reveal');c.style.setProperty('--d',(i*90)+'ms');});});
+  [].slice.call(document.querySelectorAll('[data-reveal]')).forEach(function(el){el.classList.add('reveal');});
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var el=en.target;
+        io.unobserve(el);
+        el.classList.add('in');
+        setTimeout(function(){el.classList.remove('reveal','in');el.style.removeProperty('--d');},1500);
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){io.observe(el);});
+  }else{
+    items.forEach(function(el){el.classList.remove('reveal');});
+  }
+
+  // intro curtain, once per visit
+  try{
+    if(!sessionStorage.getItem('albaIntro')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      sessionStorage.setItem('albaIntro','1');
+      curtain.classList.add('show');
+      setTimeout(function(){curtain.classList.add('hide');},1000);
+      setTimeout(function(){curtain.classList.remove('show','hide');curtain.style.display='none';},1750);
+    }
+  }catch(err){}
+
+  route();
+})();
+</script>
+</body>
+</html>
