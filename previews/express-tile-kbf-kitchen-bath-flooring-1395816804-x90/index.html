@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Express Tile KBF Kitchen & Bath & Flooring</title>
+<meta name="description" content="Express Tile KBF Kitchen & Bath & Flooring in Saddle Brook, NJ. Cabinets, countertops, tile and flooring in one showroom at 124 Market Street. Free design consultation. Call (201) 803-5388.">
+<meta name="theme-color" content="#1d2730">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#1d2730;--slate-2:#27343f;--slate-3:#36454f;
+  --wood:#b78555;--wood-d:#8a5c36;--cream:#f4eee5;--cream-2:#e9e0d2;
+  --orange:#ff6a13;--orange-d:#e55a08;--ink:#161d23;--muted:#5d6a74;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --max:1200px;
+  --display:'Archivo','Arial Narrow',Arial,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+ul{list-style:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:16px;top:-80px;background:var(--orange);color:#111;padding:12px 18px;font-weight:600;z-index:200;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:150;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* curtain */
+.curtain{position:fixed;inset:0;background:var(--slate);color:var(--cream);z-index:300;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:transform .8s var(--ease)}
+.curtain.show{display:flex}
+.curtain.out{transform:translateY(-100%)}
+.curtain b{font-family:var(--display);font-weight:800;font-stretch:100%;font-size:clamp(1.6rem,5vw,3rem);letter-spacing:.02em;text-transform:uppercase;text-align:center;padding:0 24px 8px;line-height:1.1}
+.curtain i{display:block;width:72px;height:4px;background:var(--orange);transform-origin:left;animation:bar 1s var(--ease) forwards}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s var(--ease),box-shadow .4s var(--ease),padding .4s var(--ease);padding:20px 0;color:var(--cream)}
+.hdr.scrolled{background:rgba(29,39,48,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:10px 0;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.mark{font-family:var(--display);font-weight:800;text-transform:uppercase;text-decoration:none;line-height:1.05;font-size:1.05rem;letter-spacing:.03em;display:flex;align-items:center;gap:12px}
+.mark svg{flex:none}
+.mark span small{display:block;font-family:var(--body);font-weight:500;font-size:.64rem;letter-spacing:.2em;color:var(--wood);margin-top:3px}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.l{position:relative;text-decoration:none;font-size:.95rem;font-weight:500;padding:8px 0}
+.nav a.l::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a.l:hover::after,.nav a.l[aria-current=page]::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:0;color:inherit;width:48px;height:48px;cursor:pointer;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .4s var(--ease),opacity .3s}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:29px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mpanel{position:fixed;inset:0;background:var(--slate);color:var(--cream);z-index:90;display:flex;flex-direction:column;justify-content:center;padding:96px 32px 40px;gap:8px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+.mpanel.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.mpanel a.l{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:2.4rem;text-decoration:none;line-height:1.2;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mpanel a.l[aria-current=page]{color:var(--orange)}
+.mpanel .btn{margin-top:24px;align-self:flex-start}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;background:var(--orange);color:#14181c;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid var(--orange);cursor:pointer;transition:background .3s var(--ease),transform .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease);font-family:var(--body);letter-spacing:.01em}
+.btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover{background:var(--orange-d);border-color:var(--orange-d);transform:translateY(-2px)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:var(--cream);color:var(--slate);border-color:var(--cream)}
+.btn.dark.ghost:hover{background:var(--slate);color:var(--cream);border-color:var(--slate)}
+.btn.sm{min-height:44px;padding:10px 20px;font-size:.92rem}
+.hdr .btn{color:#14181c}
+
+/* pages */
+.js [data-page]:not(.is-active){display:none}
+[data-page].enter{animation:rise .35s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;text-transform:uppercase;letter-spacing:-.005em;padding-bottom:.08em}
+h1:focus{outline:none}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:24px}
+.eyebrow::before{content:"";width:32px;height:2px;background:currentColor}
+.sec{padding:112px 0}
+.sec.dark{background:var(--slate);color:var(--cream)}
+.sec.wood{background:var(--cream-2)}
+.sec h2{font-size:clamp(2.2rem,5vw,3.8rem);max-width:16ch;margin-bottom:24px}
+.lead{font-size:1.15rem;max-width:62ch;color:var(--muted)}
+.dark .lead{color:#b7c0c7}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.sechead h2{margin-bottom:0}
+.tlink{position:relative;font-weight:600;text-decoration:none;padding-bottom:4px;display:inline-flex;gap:10px}
+.tlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(.3);transform-origin:left;transition:transform .4s var(--ease)}
+.tlink:hover::after{transform:scaleX(1)}
+
+/* hero */
+.hero{background:var(--slate);color:var(--cream);position:relative;overflow:hidden;padding:168px 0 104px;min-height:92vh;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 20%,rgba(183,133,85,.22),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(255,106,19,.10),transparent 60%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3.5rem,8.2vw,6.6rem);margin-bottom:28px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.lead{margin-bottom:40px;font-size:1.2rem}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.art{position:relative;aspect-ratio:520/560;width:100%;max-width:520px;justify-self:end}
+.art svg{width:100%;height:100%}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s var(--ease) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* facts */
+.facts{background:var(--wood-d);color:var(--cream)}
+.facts ul{display:grid;grid-template-columns:repeat(3,1fr)}
+.facts li{padding:28px 24px;border-left:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;gap:4px}
+.facts li:first-child{border-left:0;padding-left:0}
+.facts small{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#f0d9bf;font-weight:600}
+.facts b{font-family:var(--display);font-size:1.25rem;font-weight:700;line-height:1.25}
+.facts a{text-decoration:none}
+
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:#fff;border:1px solid rgba(22,29,35,.1);padding:32px 28px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s;position:relative;display:flex;flex-direction:column;gap:12px}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(22,29,35,.35);border-color:var(--orange)}
+.card .n{font-family:var(--display);font-weight:800;color:var(--orange);font-size:.95rem;letter-spacing:.14em}
+.card h3{font-size:1.5rem}
+.card p{color:var(--muted);font-size:.98rem}
+.ico{width:52px;height:52px;margin-bottom:8px}
+
+/* brands */
+.brands{display:flex;flex-wrap:wrap;gap:12px 12px;margin-top:8px}
+.brands li{border:1px solid rgba(244,238,229,.25);padding:10px 18px;font-weight:500;font-size:.95rem;transition:background .3s,color .3s,border-color .3s}
+.brands li:hover{background:var(--orange);border-color:var(--orange);color:#14181c}
+.bcols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.bcols h3{font-size:1.25rem;margin-bottom:20px;color:var(--wood)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:16px}
+.tile{position:relative;overflow:hidden;background:var(--slate-2);transition:transform .5s var(--ease)}
+.tile:hover{transform:translateY(-4px)}
+.tile .face{position:absolute;inset:0;transition:transform .8s var(--ease)}
+.tile:hover .face{transform:scale(1.06)}
+.tile figcaption{position:absolute;left:0;bottom:0;right:0;padding:48px 20px 18px;background:linear-gradient(transparent,rgba(16,22,27,.85));color:var(--cream);font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:flex-end;font-size:1.05rem}
+.tile figcaption small{font-family:var(--body);font-size:.7rem;letter-spacing:.16em;color:var(--orange);font-weight:600}
+.t1{grid-column:span 7;grid-row:span 3}.t2{grid-column:span 5;grid-row:span 2}.t3{grid-column:span 5;grid-row:span 2}.t4{grid-column:span 4;grid-row:span 2}.t5{grid-column:span 4;grid-row:span 2}.t6{grid-column:span 4;grid-row:span 2}
+.f-kitchen{background:
+  linear-gradient(var(--wood-d),var(--wood-d)) 0 100%/100% 6% no-repeat,
+  repeating-linear-gradient(90deg,transparent 0 calc(25% - 3px),rgba(0,0,0,.35) calc(25% - 3px) 25%) 0 62%/100% 32% no-repeat,
+  linear-gradient(#2d3b47,#2d3b47) 0 62%/100% 32% no-repeat,
+  linear-gradient(var(--cream-2),var(--cream-2)) 0 56%/100% 6% no-repeat,
+  repeating-linear-gradient(90deg,transparent 0 calc(25% - 3px),rgba(0,0,0,.35) calc(25% - 3px) 25%) 0 6%/100% 36% no-repeat,
+  linear-gradient(#3b4b58,#3b4b58) 0 6%/100% 36% no-repeat,
+  repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 1px,transparent 1px 22px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 44px),#4b5d6b}
+.f-bath{background:repeating-linear-gradient(0deg,rgba(29,39,48,.22) 0 2px,transparent 2px 28px),repeating-linear-gradient(90deg,transparent 0 56px,rgba(29,39,48,.22) 56px 58px),linear-gradient(135deg,#e9e0d2,#cfd8dc)}
+.f-quartz{background:radial-gradient(ellipse at 20% 30%,rgba(255,255,255,.7),transparent 50%),repeating-linear-gradient(115deg,transparent 0 40px,rgba(80,90,100,.22) 40px 41px,transparent 41px 90px),repeating-linear-gradient(60deg,transparent 0 70px,rgba(80,90,100,.14) 70px 72px),linear-gradient(135deg,#f2efe9,#d7d3cb)}
+.f-floor{background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,transparent 2px 64px),repeating-linear-gradient(0deg,rgba(0,0,0,.0) 0 90px,rgba(0,0,0,.28) 90px 92px),linear-gradient(100deg,#9b6a3f,#c79a69 45%,#a97a4c)}
+.f-herring{background:repeating-linear-gradient(45deg,#a87a4d 0 18px,#8d6238 18px 20px,#c19062 20px 38px,#8d6238 38px 40px)}
+.f-cab{background:repeating-linear-gradient(90deg,transparent 0 calc(33.3% - 2px),rgba(0,0,0,.4) calc(33.3% - 2px) 33.3%),radial-gradient(circle at 16% 50%,var(--orange) 0 5px,transparent 6px),radial-gradient(circle at 49% 50%,var(--orange) 0 5px,transparent 6px),radial-gradient(circle at 82% 50%,var(--orange) 0 5px,transparent 6px),linear-gradient(#e4dccd,#d6ccb9)}
+.note{font-size:.85rem;color:var(--muted);margin-top:20px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(244,238,229,.2)}
+.step{padding:40px 32px 40px 0;border-right:1px solid rgba(244,238,229,.2);padding-left:32px}
+.step:first-child{padding-left:0}.step:last-child{border-right:0}
+.step b{font-family:var(--display);font-size:4rem;line-height:1;color:var(--orange);font-weight:800;display:block;padding-bottom:12px}
+.step h3{font-size:1.5rem;margin-bottom:12px}
+.step p{color:#b7c0c7}
+
+/* quote band */
+.quote{background:var(--orange);color:#14181c;padding:96px 0;position:relative;overflow:hidden}
+.quote::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.05) 0 2px,transparent 2px 22px)}
+.quote .wrap{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.quote h2{font-size:clamp(2.4rem,5.5vw,4.4rem);max-width:14ch;margin-bottom:16px}
+.quote p{font-size:1.1rem;max-width:48ch}
+.quote .btn{background:var(--slate);border-color:var(--slate);color:var(--cream)}
+.quote .btn:hover{background:#0f161b;border-color:#0f161b}
+.quote .btn.ghost{background:transparent;color:#14181c;border-color:#14181c}
+.quote .btn.ghost:hover{background:#14181c;color:var(--orange)}
+.quote .btns{flex-direction:column;align-items:flex-start}
+
+/* page header */
+.phead{background:var(--slate);color:var(--cream);padding:176px 0 88px;position:relative;overflow:hidden}
+.phead::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border:60px solid rgba(183,133,85,.14);transform:rotate(45deg)}
+.phead h1{font-size:clamp(3.2rem,8vw,6.2rem);margin-bottom:24px;position:relative}
+.phead .lead{position:relative}
+
+/* services page */
+.group{display:grid;grid-template-columns:1fr 2fr;gap:56px;padding:64px 0;border-top:1px solid rgba(22,29,35,.15)}
+.group:first-of-type{border-top:0}
+.group h2{font-size:clamp(2rem,3.6vw,2.8rem);margin:0 0 16px}
+.group > div > p{color:var(--muted)}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:24px 0;border-bottom:1px solid rgba(22,29,35,.15);transition:padding .4s var(--ease),background .4s}
+.rows li:first-child{border-top:1px solid rgba(22,29,35,.15)}
+.rows li:hover{padding-left:16px}
+.rows h3{font-size:1.3rem;padding:0}
+.rows p{grid-column:1;color:var(--muted);font-size:.98rem;max-width:56ch}
+.tag{align-self:start;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--wood-d);color:var(--wood-d);padding:6px 12px;white-space:nowrap}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.split h2{max-width:14ch}
+.split p+p{margin-top:16px}
+.blueprint{aspect-ratio:1/1;background:var(--slate);position:relative;overflow:hidden}
+.blueprint svg{width:100%;height:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:stretch}
+.visit{background:var(--slate);color:var(--cream);padding:48px 40px;display:flex;flex-direction:column;gap:28px}
+.visit h2{font-size:2rem;margin:0}
+.visit dl div{padding:16px 0;border-top:1px solid rgba(255,255,255,.15)}
+.visit dt{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--wood);font-weight:600;margin-bottom:4px}
+.visit dd{font-size:1.05rem}
+.visit dd a{text-decoration:none;border-bottom:2px solid var(--orange)}
+.map{min-height:460px;background:var(--cream-2);border:1px solid rgba(22,29,35,.15)}
+.map iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(.35) contrast(1.05)}
+
+/* footer */
+.foot{background:#12191f;color:#b7c0c7;padding:80px 0 32px;font-size:.95rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot h4{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;color:var(--cream);font-size:.9rem;margin-bottom:16px}
+.foot .fname{font-family:var(--display);font-weight:800;text-transform:uppercase;color:var(--cream);font-size:1.4rem;line-height:1.1;margin-bottom:16px}
+.foot a{text-decoration:none}
+.foot li+li{margin-top:8px}
+.foot a:hover{color:var(--orange)}
+.fine{padding-top:28px;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap{grid-template-columns:1fr}
+  .art{justify-self:start;max-width:420px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .group{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:860px){
+  .nav .l,.nav .btn{display:none}
+  .burger{display:block}
+  .sec{padding:80px 0}
+  .split,.cgrid,.quote .wrap,.bcols{grid-template-columns:1fr}
+  .split{gap:40px}
+  .grid3{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid rgba(244,238,229,.2);padding:32px 0}
+  .facts ul{grid-template-columns:1fr}
+  .facts li{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:20px 0}
+  .facts li:first-child{border-top:0}
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
+  .gal .tile{grid-column:span 1;grid-row:span 2}
+  .gal .t1{grid-column:span 2;grid-row:span 2}
+  .hero{padding:136px 0 72px;min-height:0}
+  .phead{padding:136px 0 64px}
+  .visit{padding:36px 24px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .grid4{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:space-between}
+  .btns{width:100%}
+  .mark span small{display:none}
+  .rows li{grid-template-columns:1fr}
+  .tag{justify-self:start;grid-row:2}
+  .rows p{grid-row:3}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .draw{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><b>Express Tile KBF<br>Kitchen &amp; Bath &amp; Flooring</b><i></i></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#/" aria-label="Express Tile KBF Kitchen &amp; Bath &amp; Flooring, home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="#b78555" stroke-width="2"/><path d="M1 17h32M17 1v32" stroke="#b78555" stroke-width="1.5"/><rect x="17" y="1" width="16" height="16" fill="#ff6a13"/></svg>
+      <span>Express Tile KBF<small>Kitchen &amp; Bath &amp; Flooring</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="l" href="#/" data-link="home">Home</a>
+      <a class="l" href="#/services" data-link="services">Services</a>
+      <a class="l" href="#/about" data-link="about">About</a>
+      <a class="l" href="#/contact" data-link="contact">Contact</a>
+      <a class="btn sm" href="tel:+12018035388">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mpanel" aria-label="Open menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="mpanel" id="mpanel" role="dialog" aria-modal="true" aria-label="Menu">
+  <a class="l" href="#/" data-link="home">Home</a>
+  <a class="l" href="#/services" data-link="services">Services</a>
+  <a class="l" href="#/about" data-link="about">About</a>
+  <a class="l" href="#/contact" data-link="contact">Contact</a>
+  <a class="btn" href="tel:+12018035388">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div>
+
+<div id="main">
+
+<!-- HOME -->
+<main data-page="home" class="is-active">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Saddle Brook, NJ &middot; Showroom</p>
+        <h1 tabindex="-1">Build the room you <em>picture.</em></h1>
+        <p class="lead">Cabinets, countertops, tile and flooring under one roof on Market Street. Compare real materials, talk it through with a designer, and start with a free design consultation.</p>
+        <div class="btns">
+          <a class="btn" href="tel:+12018035388">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="#/services">See what we do <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 560" fill="none">
+          <defs>
+            <pattern id="tl" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="none" stroke="#b78555" stroke-opacity=".45" stroke-width="1"/></pattern>
+          </defs>
+          <rect x="20" y="20" width="480" height="520" stroke="#b78555" stroke-opacity=".35"/>
+          <rect x="48" y="196" width="424" height="140" fill="url(#tl)"/>
+          <g stroke="#f4eee5" stroke-width="2" class="draw">
+            <rect x="48" y="60" width="130" height="120"/><rect x="60" y="72" width="106" height="96"/>
+            <rect x="195" y="60" width="130" height="120"/><rect x="207" y="72" width="106" height="96"/>
+            <rect x="342" y="60" width="130" height="120"/><rect x="354" y="72" width="106" height="96"/>
+            <rect x="48" y="352" width="130" height="150"/><rect x="60" y="364" width="106" height="126"/>
+            <rect x="195" y="352" width="130" height="150"/><rect x="207" y="364" width="106" height="126"/>
+            <rect x="342" y="352" width="130" height="150"/><rect x="354" y="364" width="106" height="126"/>
+          </g>
+          <rect x="36" y="336" width="448" height="16" fill="#b78555"/>
+          <g fill="#ff6a13"><rect x="150" y="152" width="4" height="22" /><rect x="297" y="152" width="4" height="22"/><rect x="444" y="152" width="4" height="22"/><rect x="72" y="376" width="22" height="4"/><rect x="219" y="376" width="22" height="4"/><rect x="366" y="376" width="22" height="4"/></g>
+          <g stroke="#ff6a13" stroke-width="2"><path d="M48 534h424M48 526v16M472 526v16"/></g>
+          <text x="260" y="526" fill="#ff6a13" font-family="Inter, sans-serif" font-size="12" letter-spacing="3" text-anchor="middle" opacity="0"></text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Visit details">
+    <div class="wrap"><ul>
+      <li><small>Showroom</small><b>124 Market Street<br>Saddle Brook, NJ 07663</b></li>
+      <li><small>Hours</small><b>Mon&ndash;Sat<br>8:30 am &ndash; 6:00 pm</b></li>
+      <li><small>Call</small><b><a href="tel:+12018035388">(201) 803-5388</a></b></li>
+    </ul></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sechead">
+        <div class="reveal"><p class="eyebrow">What we do</p><h2>One showroom. The whole room.</h2></div>
+        <a class="tlink reveal" href="#/services">All services <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid4">
+        <article class="card reveal" style="--i:0">
+          <svg class="ico" viewBox="0 0 52 52" fill="none" stroke="#161d23" stroke-width="2" aria-hidden="true"><rect x="4" y="6" width="44" height="18"/><rect x="4" y="30" width="44" height="16"/><path d="M26 6v18M26 30v16"/><path d="M22 15h-3M33 15h-3" stroke="#ff6a13" stroke-width="3"/></svg>
+          <span class="n">01</span><h3>Kitchen cabinets</h3><p>Shaker, modern, traditional and transitional styles in light, medium and dark finishes.</p>
+        </article>
+        <article class="card reveal" style="--i:1">
+          <svg class="ico" viewBox="0 0 52 52" fill="none" stroke="#161d23" stroke-width="2" aria-hidden="true"><rect x="4" y="18" width="44" height="10"/><path d="M10 28v18M42 28v18M4 38h44" /><path d="M14 18l8-8M30 18l10-8" stroke="#ff6a13" stroke-width="3"/></svg>
+          <span class="n">02</span><h3>Countertops</h3><p>Quartz, granite and marble surfaces, with templating and installation handled for you.</p>
+        </article>
+        <article class="card reveal" style="--i:2">
+          <svg class="ico" viewBox="0 0 52 52" fill="none" stroke="#161d23" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="40" height="40"/><path d="M6 19h40M6 32h40M19 6v40M32 6v40"/><rect x="19" y="19" width="13" height="13" fill="#ff6a13" stroke="none"/></svg>
+          <span class="n">03</span><h3>Tile &amp; flooring</h3><p>Floor and wall tile, backsplash and flooring options to carry the design through the room.</p>
+        </article>
+        <article class="card reveal" style="--i:3">
+          <svg class="ico" viewBox="0 0 52 52" fill="none" stroke="#161d23" stroke-width="2" aria-hidden="true"><path d="M8 44V8h24l12 12v24z"/><path d="M14 30h24M14 37h14"/><path d="M14 22h10" stroke="#ff6a13" stroke-width="3"/></svg>
+          <span class="n">04</span><h3>Free design consultation</h3><p>Sit down with a designer to plan your space, your style and your budget.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="reveal"><p class="eyebrow">Brands in the showroom</p><h2>50+ cabinet brands to compare.</h2>
+      <p class="lead" style="margin-bottom:40px">See finishes, doors and surfaces side by side instead of choosing from a screen.</p></div>
+      <div class="bcols">
+        <div class="reveal"><h3>Cabinetry</h3>
+          <ul class="brands"><li>Fabuwood</li><li>St. Martin Cabinetry</li><li>Forevermark</li><li>Tedd Wood Cabinetry</li><li>Designers Choice Cabinetry</li><li>Tribeca Cabinetry</li><li>CNC Cabinetry</li><li>21st Century</li><li>J&amp;K Cabinetry</li><li>Fieldstone Cabinetry</li></ul></div>
+        <div class="reveal" style="--i:2"><h3>Countertops</h3>
+          <ul class="brands"><li>Cambria</li><li>Dekton</li><li>Caesarstone</li><li>Silestone</li><li>MSI</li><li>Reliance Surfaces</li><li>Compac</li><li>Linnstone</li><li>Vicostone</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wood">
+    <div class="wrap">
+      <div class="sechead">
+        <div class="reveal"><p class="eyebrow">Project types</p><h2>Rooms we help finish.</h2></div>
+      </div>
+      <div class="gal">
+        <figure class="tile t1 reveal"><div class="face f-kitchen"></div><figcaption>Kitchens <small>Cabinets + counters</small></figcaption></figure>
+        <figure class="tile t2 reveal" style="--i:1"><div class="face f-bath"></div><figcaption>Baths <small>Wall + floor tile</small></figcaption></figure>
+        <figure class="tile t3 reveal" style="--i:2"><div class="face f-quartz"></div><figcaption>Countertops <small>Quartz, granite, marble</small></figcaption></figure>
+        <figure class="tile t4 reveal"><div class="face f-floor"></div><figcaption>Flooring <small>Whole rooms</small></figcaption></figure>
+        <figure class="tile t5 reveal" style="--i:1"><div class="face f-herring"></div><figcaption>Patterns <small>Tile layouts</small></figcaption></figure>
+        <figure class="tile t6 reveal" style="--i:2"><div class="face f-cab"></div><figcaption>Cabinet details <small>Doors + hardware</small></figcaption></figure>
+      </div>
+      <p class="note">Illustrations of project categories, not photographs of completed jobs.</p>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="reveal"><p class="eyebrow">What to expect</p><h2>Simple from first visit to finish.</h2></div>
+      <div class="steps" style="margin-top:48px">
+        <div class="step reveal"><b>1</b><h3>Visit or call</h3><p>Stop by the showroom during opening hours or call ahead to talk through your project.</p></div>
+        <div class="step reveal" style="--i:1"><b>2</b><h3>Plan and choose</h3><p>Look at cabinets, surfaces and tile in person, and plan the layout with a designer.</p></div>
+        <div class="step reveal" style="--i:2"><b>3</b><h3>Order and install</h3><p>Confirm your selections and move toward installation with a clear plan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" aria-labelledby="q1">
+    <div class="wrap">
+      <div class="reveal"><p class="eyebrow" style="color:#14181c">Request a quote</p><h2 id="q1">Tell us about your project.</h2><p>Call or come by the showroom. Bring your room measurements, photos or inspiration and we&rsquo;ll take it from there.</p></div>
+      <div class="btns reveal" style="--i:1">
+        <a class="btn" href="tel:+12018035388">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="#/contact">Visit the showroom <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main data-page="services">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1 tabindex="-1">Everything for the room.</h1>
+      <p class="lead">Cabinets, countertops, tile and flooring, with design help from the first idea to the final install. Ask in shop for details on any item.</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:64px">
+    <div class="wrap">
+      <div class="group reveal">
+        <div><h2>Cabinets</h2><p>Kitchen cabinets from many manufacturers, on display so you can open the doors and compare.</p></div>
+        <ul class="rows">
+          <li><h3>Shaker cabinets</h3><span class="tag">Ask in shop</span><p>Clean framed doors that suit almost any kitchen.</p></li>
+          <li><h3>Modern / frameless</h3><span class="tag">Ask in shop</span><p>Flat, streamlined fronts with a minimal profile.</p></li>
+          <li><h3>Traditional &amp; transitional</h3><span class="tag">Ask in shop</span><p>Classic detail, or a blend of classic and contemporary.</p></li>
+          <li><h3>Light, medium &amp; dark finishes</h3><span class="tag">Ask in shop</span><p>Browse the full range of colors across brands.</p></li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <div><h2>Countertops</h2><p>Durable, good-looking surfaces chosen in person, then templated and installed.</p></div>
+        <ul class="rows">
+          <li><h3>Quartz</h3><span class="tag">Ask in shop</span><p>Engineered stone in a wide spread of colors and patterns.</p></li>
+          <li><h3>Granite</h3><span class="tag">Ask in shop</span><p>Natural stone with character in every slab.</p></li>
+          <li><h3>Marble</h3><span class="tag">Ask in shop</span><p>Classic veining for kitchens and baths.</p></li>
+          <li><h3>Templating &amp; installation</h3><span class="tag">Ask in shop</span><p>Measured to your space and fitted professionally.</p></li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <div><h2>Tile &amp; flooring</h2><p>The surfaces underfoot and on the walls that pull a room together.</p></div>
+        <ul class="rows">
+          <li><h3>Floor tile</h3><span class="tag">Ask in shop</span><p>Options for kitchens, baths, entries and more.</p></li>
+          <li><h3>Wall tile &amp; backsplash</h3><span class="tag">Ask in shop</span><p>Pattern, color and texture for the walls that get noticed.</p></li>
+          <li><h3>Flooring</h3><span class="tag">Ask in shop</span><p>Ask about flooring materials available for your project.</p></li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <div><h2>Design &amp; planning</h2><p>Practical help before you commit to anything.</p></div>
+        <ul class="rows">
+          <li><h3>Free design consultation</h3><span class="tag">No charge</span><p>Plan around your space, your style and your budget.</p></li>
+          <li><h3>Kitchen &amp; bath remodel planning</h3><span class="tag">Ask in shop</span><p>Talk through layouts, materials and next steps.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="quote">
+    <div class="wrap">
+      <div class="reveal"><h2>Ready for a quote?</h2><p>Call or stop by with your measurements and ideas.</p></div>
+      <div class="btns reveal" style="--i:1"><a class="btn" href="tel:+12018035388">Call now <span class="arr" aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="#/contact">Visit the showroom <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main data-page="about">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1 tabindex="-1">A showroom built around your project.</h1>
+      <p class="lead">Express Tile KBF Kitchen &amp; Bath &amp; Flooring is a kitchen, bath and flooring showroom at 124 Market Street in Saddle Brook, New Jersey.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">What we do</p>
+        <h2>See it. Touch it. Decide.</h2>
+        <p>We bring cabinets, countertops, tile and flooring together in one place, so you can compare materials in person and plan with a designer.</p>
+        <p>Whether you&rsquo;re remodeling a kitchen, updating a bathroom or reworking a whole home, the goal is the same: a space that works the way you live.</p>
+        <p style="margin-top:32px"><a class="btn dark ghost" href="#/contact">Find the showroom <span class="arr" aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <div class="blueprint reveal" style="--i:1" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none">
+          <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#b78555" stroke-opacity=".25"/></pattern></defs>
+          <rect width="400" height="400" fill="url(#g)"/>
+          <g stroke="#f4eee5" stroke-width="2"><rect x="60" y="60" width="280" height="280"/><path d="M60 160h120v180M180 160h160"/><path d="M220 60v60h120"/></g>
+          <path d="M60 372h280M60 364v16M340 364v16" stroke="#ff6a13" stroke-width="2"/>
+          <circle cx="260" cy="250" r="34" stroke="#b78555" stroke-width="2"/><circle cx="260" cy="250" r="6" fill="#ff6a13"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="reveal"><p class="eyebrow">Our approach</p><h2>What to expect from us.</h2></div>
+      <div class="grid3" style="margin-top:48px">
+        <article class="card reveal" style="background:var(--slate-2);color:var(--cream);border-color:rgba(255,255,255,.12)"><span class="n">01</span><h3>Clear guidance</h3><p style="color:#b7c0c7">Plain answers about materials, options and next steps.</p></article>
+        <article class="card reveal" style="--i:1;background:var(--slate-2);color:var(--cream);border-color:rgba(255,255,255,.12)"><span class="n">02</span><h3>Materials in person</h3><p style="color:#b7c0c7">Real samples and displays, so color and finish are never a guess.</p></article>
+        <article class="card reveal" style="--i:2;background:var(--slate-2);color:var(--cream);border-color:rgba(255,255,255,.12)"><span class="n">03</span><h3>Planned around you</h3><p style="color:#b7c0c7">Your space, your style and your budget set the direction.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="quote">
+    <div class="wrap">
+      <div class="reveal"><h2>Start with a conversation.</h2><p>Call us or visit the showroom to talk about your project.</p></div>
+      <div class="btns reveal" style="--i:1"><a class="btn" href="tel:+12018035388">Call now <span class="arr" aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="#/services">View services <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main data-page="contact">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 tabindex="-1">Come see it in person.</h1>
+      <p class="lead">Visit the showroom in Saddle Brook, or call to ask about your project and request a quote.</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:72px">
+    <div class="wrap cgrid">
+      <div class="visit reveal">
+        <h2>Visit the showroom</h2>
+        <dl>
+          <div><dt>Address</dt><dd>124 Market Street<br>Saddle Brook, NJ 07663</dd></div>
+          <div><dt>Hours</dt><dd>Monday to Saturday<br>8:30 am &ndash; 6:00 pm<br>Sunday closed</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+12018035388">(201) 803-5388</a></dd></div>
+        </dl>
+        <div class="btns">
+          <a class="btn" href="tel:+12018035388">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=124+Market+Street+Saddle+Brook+NJ+07663" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="map reveal" style="--i:1">
+        <iframe title="Map showing 124 Market Street, Saddle Brook, NJ" src="https://maps.google.com/maps?q=124%20Market%20Street%2C%20Saddle%20Brook%2C%20NJ%2007663&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="quote">
+    <div class="wrap">
+      <div class="reveal"><h2>Request a quote.</h2><p>Bring measurements, photos or ideas. We&rsquo;ll help you plan the next step.</p></div>
+      <div class="btns reveal" style="--i:1"><a class="btn" href="tel:+12018035388">Call now <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <p class="fname">Express Tile KBF<br>Kitchen &amp; Bath &amp; Flooring</p>
+        <p>Cabinets, countertops, tile and flooring in Saddle Brook, NJ.</p>
+      </div>
+      <div><h4>Visit</h4><p>124 Market Street<br>Saddle Brook, NJ 07663</p><p style="margin-top:12px"><a href="tel:+12018035388">(201) 803-5388</a></p></div>
+      <div><h4>Hours</h4><p>Mon&ndash;Sat<br>8:30 am &ndash; 6:00 pm<br>Sunday closed</p></div>
+      <div><h4>Pages</h4><ul>
+        <li><a href="#/">Home</a></li><li><a href="#/services">Services</a></li><li><a href="#/about">About</a></li><li><a href="#/contact">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="fine"><span>&copy; Express Tile KBF Kitchen &amp; Bath &amp; Flooring</span><span>This is a free preview made for the business.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var NAME='Express Tile KBF Kitchen & Bath & Flooring';
+  var routes={'':'home','/':'home','/services':'services','/about':'about','/contact':'contact'};
+  var titles={home:'Home',services:'Services',about:'About',contact:'Contact'};
+  var descs={
+    home:'Express Tile KBF Kitchen & Bath & Flooring in Saddle Brook, NJ. Cabinets, countertops, tile and flooring in one showroom at 124 Market Street. Free design consultation. Call (201) 803-5388.',
+    services:'Cabinets, quartz, granite and marble countertops, tile, flooring and free design consultation at Express Tile KBF in Saddle Brook, NJ.',
+    about:'Express Tile KBF Kitchen & Bath & Flooring is a kitchen, bath and flooring showroom at 124 Market Street, Saddle Brook, NJ.',
+    contact:'Visit Express Tile KBF at 124 Market Street, Saddle Brook, NJ. Open Monday to Saturday 8:30 am to 6:00 pm. Call (201) 803-5388.'
+  };
+  var pages=Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+  var links=Array.prototype.slice.call(document.querySelectorAll('[data-link]'));
+  var metaDesc=document.querySelector('meta[name="description"]');
+  var burger=document.getElementById('burger');
+  var panel=document.getElementById('mpanel');
+  var hdr=document.getElementById('hdr');
+  var first=true;
+
+  function closeMenu(returnFocus){
+    if(!panel.classList.contains('open'))return;
+    panel.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Open menu');
+    document.body.style.overflow='';
+    if(returnFocus)burger.focus();
+  }
+  function openMenu(){
+    panel.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    burger.setAttribute('aria-label','Close menu');
+    document.body.style.overflow='hidden';
+    var a=panel.querySelector('a');
+    if(a)setTimeout(function(){a.focus();},60);
+  }
+  burger.addEventListener('click',function(){
+    if(panel.classList.contains('open'))closeMenu(true);else openMenu();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!panel.classList.contains('open'))return;
+    if(e.key==='Escape'){closeMenu(true);return;}
+    if(e.key==='Tab'){
+      var f=[burger].concat(Array.prototype.slice.call(panel.querySelectorAll('a')));
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}
+      else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}
+    }
+  });
+
+  function route(){
+    var h=(location.hash||'').replace(/^#/,'');
+    var key=routes.hasOwnProperty(h)?routes[h]:'home';
+    pages.forEach(function(p){
+      var on=p.getAttribute('data-page')===key;
+      p.classList.remove('enter');
+      p.classList.toggle('is-active',on);
+      if(on){void p.offsetWidth;p.classList.add('enter');}
+    });
+    links.forEach(function(a){
+      if(a.getAttribute('data-link')===key)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    document.title=titles[key]+' | '+NAME;
+    if(metaDesc)metaDesc.setAttribute('content',descs[key]);
+    closeMenu(false);
+    window.scrollTo(0,0);
+    var active=document.querySelector('[data-page="'+key+'"]');
+    var hd=active&&active.querySelector('h1');
+    if(hd&&!first){try{hd.focus({preventScroll:true});}catch(e){hd.focus();}}
+    first=false;
+    observeReveals();
+  }
+
+  var io=null;
+  function observeReveals(){
+    var els=document.querySelectorAll('.reveal:not(.in)');
+    if(!('IntersectionObserver' in window)){
+      Array.prototype.forEach.call(els,function(el){el.classList.add('in');});
+      return;
+    }
+    if(!io){
+      io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+        });
+      },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    }
+    Array.prototype.forEach.call(els,function(el){io.observe(el);});
+  }
+
+  function onScroll(){hdr.classList.toggle('scrolled',window.scrollY>24);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  window.addEventListener('hashchange',route);
+  route();
+
+  // intro curtain, once per visit
+  try{
+    var curtain=document.getElementById('curtain');
+    if(!sessionStorage.getItem('seenIntro')){
+      sessionStorage.setItem('seenIntro','1');
+      curtain.classList.add('show');
+      setTimeout(function(){curtain.classList.add('out');},1000);
+      setTimeout(function(){curtain.classList.remove('show');},1800);
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
