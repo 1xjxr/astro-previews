@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Westchester Kitchen &amp; Bath</title>
+<meta name="description" content="Westchester Kitchen &amp; Bath: kitchen and bath design, cabinetry, countertops, fixtures and flooring. Showroom on Saw Mill River Road, Yonkers, NY 10710.">
+<meta name="theme-color" content="#1c262e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('js');
+try { if (!sessionStorage.getItem('wkb-intro')) { document.documentElement.classList.add('curtain-on'); } } catch (e) {}
+</script>
+<style>
+:root{
+  --slate:#1c262e; --slate2:#2a3641; --slate3:#3a4856;
+  --wood:#b07d4f; --wood-d:#8a5a33; --sand:#e9dcc9;
+  --cream:#f5f0e8; --paper:#fbf9f5; --ink:#161c21;
+  --orange:#ff6b1a; --orange-d:#c24a07;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --max:1200px;
+  --display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --body:'Barlow',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
+.skip{position:fixed;left:16px;top:-80px;z-index:400;background:var(--orange);color:var(--ink);padding:12px 20px;font-weight:600;transition:top .3s var(--ease)}
+.skip:focus{top:16px}
+.grain{position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* curtain */
+.curtain{position:fixed;inset:0;z-index:500;background:var(--slate);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#fff}
+.curtain-on .curtain{display:flex;animation:curtainOut .7s var(--ease) 1s forwards}
+.curtain b{font-family:var(--display);font-size:clamp(2rem,6vw,3.5rem);letter-spacing:.04em;text-transform:uppercase;padding-bottom:.1em;animation:rise .7s var(--ease) both}
+.curtain i{display:block;width:64px;height:6px;background:var(--orange);transform-origin:left;animation:bar 1s var(--ease) both}
+@keyframes curtainOut{to{transform:translateY(-100%);visibility:hidden}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* header */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;height:80px;color:#fff;transition:background .4s var(--ease),box-shadow .4s var(--ease),height .4s var(--ease)}
+.header.scrolled{background:rgba(28,38,46,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08);height:68px}
+.header .in{max-width:var(--max);margin:0 auto;height:100%;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.mark{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.mark svg{width:30px;height:30px;flex:none}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.nl{position:relative;font-weight:500;font-size:.98rem;padding:8px 0;letter-spacing:.02em}
+.nav a.nl::after,.ulink::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a.nl:hover::after,.nav a.nl[aria-current=page]::after,.ulink:hover::after{transform:scaleX(1)}
+.burger{display:none;width:48px;height:48px;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.burger span{display:block;width:26px;height:2px;background:#fff;transition:transform .4s var(--ease),opacity .3s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:90;background:var(--slate);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:100px 32px 40px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+.panel.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.panel a.pl{display:block;font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,11vw,3.6rem);text-transform:uppercase;padding:6px 0;line-height:1.15;border-bottom:1px solid rgba(255,255,255,.1)}
+.panel a.pl[aria-current=page]{color:var(--orange)}
+.panel .btn{margin-top:32px;align-self:flex-start}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;font-weight:600;font-size:1rem;letter-spacing:.02em;border:2px solid transparent;border-radius:2px;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease),border-color .3s var(--ease)}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--orange);color:var(--ink)}
+.btn-or:hover{background:#ff8340}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--slate3)}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.header .btn{min-height:44px;padding:10px 20px}
+
+/* layout */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.sec{padding:112px 0}
+.dark{background:var(--slate);color:#fff}
+.cream{background:var(--cream)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-d);margin-bottom:20px}
+.eyebrow::before{content:"";width:32px;height:3px;background:currentColor}
+.dark .eyebrow,.hero .eyebrow,.phead .eyebrow{color:var(--orange)}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+h1{font-size:clamp(3.5rem,8.4vw,6.75rem);line-height:.95;padding-bottom:.1em;font-weight:800}
+h2{font-size:clamp(2.4rem,5vw,4rem);padding-bottom:.08em}
+h3{font-size:1.6rem;line-height:1.1;padding-bottom:.05em}
+.lead{font-size:1.2rem;max-width:60ch;line-height:1.6}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.sechead p{max-width:46ch;color:#4a5560}
+.dark .sechead p{color:#b9c4cd}
+.ulink{position:relative;display:inline-block;font-weight:600;padding-bottom:4px}
+
+/* hero */
+.page{min-height:60vh}
+.hero{position:relative;background:var(--slate);color:#fff;padding:156px 0 96px;overflow:hidden}
+.hero::before,.phead::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 90%);mask-image:linear-gradient(180deg,#000,transparent 90%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero .lead{color:#c8d1d9;margin:28px 0 40px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.art{width:100%;max-width:540px;justify-self:end}
+.art .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s var(--ease) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.phead{position:relative;background:var(--slate);color:#fff;padding:168px 0 88px;overflow:hidden}
+.phead .wrap{position:relative}
+.phead .lead{color:#c8d1d9;margin-top:24px}
+.phead::after{content:"";position:absolute;right:0;bottom:0;width:min(32vw,360px);height:12px;background:var(--orange)}
+
+/* facts */
+.facts{background:#fff;border-bottom:1px solid #e3ddd2}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:28px 24px;border-left:1px solid #e3ddd2}
+.fact:first-child{border-left:0;padding-left:0}
+.fact small{display:block;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wood-d);font-weight:600;margin-bottom:4px}
+.fact span,.fact a{font-weight:500;line-height:1.4;display:block}
+
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:1px solid #e3ddd2;padding:32px 28px;border-radius:2px;position:relative;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(22,28,33,.35);border-color:var(--wood)}
+.card::before{content:"";position:absolute;left:0;top:0;height:4px;width:48px;background:var(--orange);transition:width .5s var(--ease)}
+.card:hover::before{width:100%}
+.card .ic{width:48px;height:48px;color:var(--wood-d);margin-bottom:24px}
+.card p{color:#4a5560;margin-top:12px;font-size:1rem}
+.more{margin-top:48px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--slate2);border-radius:2px}
+.tile svg{width:100%;height:100%;transition:transform .8s var(--ease)}
+.tile:hover svg{transform:scale(1.06)}
+.tile figcaption{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:10px 18px;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:1.1rem;line-height:1}
+.tile figcaption::before{content:"";width:10px;height:10px;background:var(--orange)}
+.galnote{margin-top:24px;color:#9eabb6;font-size:.95rem}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.who li{display:flex;gap:20px;padding:24px 0;border-top:1px solid #d9d1c4}
+.who li:last-child{border-bottom:1px solid #d9d1c4}
+.who b{font-family:var(--display);font-size:1.6rem;text-transform:uppercase;min-width:150px;line-height:1.1}
+.who span{color:#4a5560}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #d9d1c4}
+.step{padding:40px 32px 40px 0;border-right:1px solid #d9d1c4;margin-right:32px}
+.step:last-child{border-right:0;margin-right:0}
+.step .n{font-family:var(--display);font-weight:800;font-size:5.5rem;line-height:1;color:transparent;-webkit-text-stroke:2px var(--wood);padding-bottom:.08em}
+.step p{margin-top:12px;color:#4a5560}
+
+/* quote band */
+.quote{background:var(--orange);color:var(--ink);padding:96px 0}
+.quote .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.quote p{margin-top:20px;font-size:1.15rem;max-width:52ch}
+.check{background:var(--ink);color:#fff;padding:36px 32px;border-radius:2px}
+.check h3{color:var(--orange);margin-bottom:16px}
+.check li{display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.14);font-size:1rem}
+.check li svg{width:20px;height:20px;flex:none;color:var(--orange);margin-top:4px}
+.check .btn{margin-top:24px}
+
+/* services */
+.group{margin-bottom:72px}
+.group:last-of-type{margin-bottom:0}
+.group > h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:8px}
+.group > p{color:#4a5560;margin-bottom:24px;max-width:60ch}
+.srow{display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 16px;border-top:1px solid #d9d1c4;transition:background .4s var(--ease),padding .4s var(--ease)}
+.srow:last-child{border-bottom:1px solid #d9d1c4}
+.srow:hover{background:#fff;padding-left:28px}
+.srow .no{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--wood-d)}
+.srow p{color:#4a5560;margin-top:6px;max-width:62ch;font-size:1rem}
+.tag{display:inline-block;border:1.5px solid var(--wood-d);color:var(--wood-d);padding:6px 14px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;border-radius:100px}
+
+/* about */
+.area{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.area li{background:#fff;border:1px solid #d9d1c4;padding:8px 16px;font-size:.95rem;font-weight:500;border-radius:100px}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:stretch}
+.visit{background:var(--slate);color:#fff;padding:40px 36px;border-radius:2px;display:flex;flex-direction:column;gap:24px}
+.visit dl div{padding:16px 0;border-top:1px solid rgba(255,255,255,.14)}
+.visit dt{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:4px}
+.visit dd{font-size:1.1rem}
+.mapbox{min-height:420px;background:var(--slate2);border-radius:2px;overflow:hidden}
+.mapbox iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:grayscale(.3)}
+.follow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.follow span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.8}
+.soc{width:48px;height:48px;border:1.5px solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.soc:hover{transform:translateY(-4px);background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.soc svg{width:22px;height:22px}
+
+/* footer */
+.footer{background:var(--ink);color:#c8d1d9;padding:80px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer h4{font-family:var(--display);color:#fff;text-transform:uppercase;letter-spacing:.1em;font-size:1.1rem;margin-bottom:16px}
+.footer .mark{color:#fff;margin-bottom:16px}
+.footer li{padding:4px 0}
+.footer a:hover{color:var(--orange)}
+.footer .follow{margin-top:20px;color:#fff}
+.legal{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:.9rem;color:#8d9aa5}
+
+/* motion */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.js .reveal.in{opacity:1;transform:none}
+.page-enter{animation:pageIn .35s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.is-hidden{display:none !important}
+
+/* responsive */
+@media (max-width:1020px){
+  .nav .nl,.header .btn{display:none}
+  .burger{display:flex}
+  .hero .wrap,.split,.quote .wrap,.cgrid{grid-template-columns:1fr}
+  .art{justify-self:start;max-width:480px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .facts .wrap{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(3){border-left:0;padding-left:0}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .sec{padding:80px 0}
+  .hero{padding:128px 0 72px}
+  .phead{padding:136px 0 64px}
+  .grid3,.steps,.gal{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .step{border-right:0;margin-right:0;border-bottom:1px solid #d9d1c4;padding-right:0}
+  .step:last-child{border-bottom:0}
+  .srow{grid-template-columns:44px 1fr}
+  .srow .tag{grid-column:2;justify-self:start}
+  .who li{flex-direction:column;gap:6px}
+  .quote{padding:72px 0}
+  .visit{padding:32px 24px}
+}
+@media (max-width:520px){
+  .grid4,.fgrid{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr}
+  .facts .wrap{grid-template-columns:1fr}
+  .fact{border-left:0;padding-left:0;border-top:1px solid #e3ddd2}
+  .fact:first-child{border-top:0}
+  .mark{font-size:1.05rem;gap:8px}
+  .mark svg{width:26px;height:26px}
+  .btn{width:100%;justify-content:space-between}
+  .header .in{padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .js .reveal{opacity:1;transform:none}
+  .curtain-on .curtain{display:none}
+  .art .draw{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content-anchor">Skip to content</a>
+<div class="curtain" aria-hidden="true"><b>Westchester Kitchen &amp; Bath</b><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="header" id="header">
+  <div class="in">
+    <a class="mark" href="#/" aria-label="Westchester Kitchen and Bath, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#ff6b1a"/><path d="M7 9h18M7 9v14M13 15h12v8H13z" fill="none" stroke="#161c21" stroke-width="2.4"/></svg>
+      <span>Westchester Kitchen &amp; Bath</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nl" data-nav="home" href="#/">Home</a>
+      <a class="nl" data-nav="services" href="#/services">Services</a>
+      <a class="nl" data-nav="about" href="#/about">About</a>
+      <a class="nl" data-nav="contact" href="#/contact">Contact</a>
+      <a class="btn btn-or" href="tel:+19142078989">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="panel" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="panel" id="panel" aria-hidden="true">
+  <a class="pl" data-nav="home" href="#/">Home</a>
+  <a class="pl" data-nav="services" href="#/services">Services</a>
+  <a class="pl" data-nav="about" href="#/about">About</a>
+  <a class="pl" data-nav="contact" href="#/contact">Contact</a>
+  <a class="btn btn-or" href="tel:+19142078989">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+</div>
+
+<span id="content-anchor"></span>
+
+<!-- HOME -->
+<main class="page" data-page="home" id="page-home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow reveal">Design showroom &middot; Yonkers, NY</p>
+        <h1 tabindex="-1" class="reveal" style="--d:1">Kitchens &amp; baths, from <em>sketch</em> to finish.</h1>
+        <p class="lead reveal" style="--d:2">Design, cabinetry, countertops, fixtures and flooring under one roof. Work with the team in our Yonkers showroom, whether you are a homeowner, contractor or builder.</p>
+        <div class="btns reveal" style="--d:3">
+          <a class="btn btn-or" href="tel:+19142078989">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#/contact">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <svg class="art reveal" style="--d:2" viewBox="0 0 520 460" aria-hidden="true" fill="none">
+        <defs>
+          <pattern id="tl" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0 .5h28M0 7.5h28M14 .5v7M0 7.5v7M28 7.5v7" stroke="rgba(255,255,255,.12)" stroke-width="1"/></pattern>
+        </defs>
+        <g stroke="#cfd8df" stroke-width="2">
+          <rect x="40" y="176" width="444" height="74" fill="url(#tl)" stroke="none"/>
+          <g class="draw">
+            <rect x="40" y="60" width="110" height="110"/><rect x="48" y="68" width="94" height="94"/>
+            <rect x="154" y="60" width="110" height="110"/><rect x="162" y="68" width="94" height="94"/>
+            <rect x="290" y="60" width="120" height="110"/><path d="M350 60v110M290 115h120"/>
+            <rect x="414" y="60" width="70" height="110"/><rect x="422" y="68" width="54" height="94"/>
+            <path d="M138 100v26M166 100v26M470 100v26"/>
+            <rect x="40" y="266" width="110" height="130"/><rect x="48" y="274" width="94" height="114"/>
+            <rect x="154" y="266" width="110" height="130"/><path d="M154 309h110M154 352h110"/>
+            <rect x="268" y="266" width="142" height="130"/><path d="M339 266v130"/>
+            <rect x="414" y="266" width="70" height="130"/><rect x="422" y="274" width="54" height="114"/>
+            <rect x="34" y="396" width="456" height="14"/>
+            <path d="M205 330h8M205 288h8M205 372h8M330 320v14M348 320v14"/>
+            <path d="M320 250v-34q0-16 16-16h12q10 0 10 12v12" stroke="#ff6b1a" stroke-width="3"/>
+            <path d="M296 250h86" stroke-width="2"/>
+          </g>
+        </g>
+        <rect x="30" y="250" width="464" height="16" fill="#b07d4f"/>
+        <g stroke="#ff6b1a" stroke-width="2">
+          <path d="M40 436h444M40 428v16M484 428v16M16 60v350M8 60h16M8 410h16"/>
+          <circle cx="262" cy="436" r="4" fill="#ff6b1a"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Quick facts">
+    <div class="wrap">
+      <div class="fact reveal"><small>Showroom</small><span>616 Saw Mill River Road<br>Yonkers, NY 10710</span></div>
+      <div class="fact reveal" style="--d:1"><small>Phone</small><a href="tel:+19142078989">(914) 207-8989</a></div>
+      <div class="fact reveal" style="--d:2"><small>Hours</small><span>Stop by during opening hours</span></div>
+      <div class="fact reveal" style="--d:3"><small>Service area</small><span>Westchester County and beyond</span></div>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="sechead">
+        <div><p class="eyebrow reveal">What we do</p><h2 class="reveal" style="--d:1">One team for the whole room</h2></div>
+        <p class="reveal" style="--d:2">From the first layout to the last fixture, plan and source everything in one place.</p>
+      </div>
+      <div class="grid4">
+        <article class="card reveal">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 8h36v32H6zM6 22h36M24 22v18"/></svg>
+          <h3>Kitchen &amp; bath design</h3><p>3D renderings and detailed floor plans your contractor or builder can work from.</p>
+        </article>
+        <article class="card reveal" style="--d:1">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6h16v36H6zM26 6h16v36H26zM18 22v6M30 22v6"/></svg>
+          <h3>Cabinetry</h3><p>Stock, semi-stock or custom cabinets for the kitchen or the bathroom.</p>
+        </article>
+        <article class="card reveal" style="--d:2">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 18h40v8H4zM8 26v14M40 26v14M12 18v-6h24v6"/></svg>
+          <h3>Countertops</h3><p>Made-to-order counters in quartz, marble, slate or butcher block.</p>
+        </article>
+        <article class="card reveal" style="--d:3">
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 30l10-8 10 8 10-8 10 8M4 40l10-8 10 8 10-8 10 8M24 4v10M18 14h12"/></svg>
+          <h3>Fixtures &amp; flooring</h3><p>Lighting, faucets and floors chosen to bring the whole space together.</p>
+        </article>
+      </div>
+      <p class="more reveal"><a class="ulink" href="#/services">See all services<span style="display:inline-block;margin-left:10px">&rarr;</span></a></p>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="sechead">
+        <div><p class="eyebrow reveal">Project types</p><h2 class="reveal" style="--d:1">Materials and finishes to explore</h2></div>
+        <p class="reveal" style="--d:2">Come into the showroom to see samples and talk through what suits your space.</p>
+      </div>
+      <div class="gal">
+        <figure class="tile reveal"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#2a3641"/><g fill="#b07d4f"><rect x="10" y="12" width="56" height="50"/><rect x="72" y="12" width="56" height="50"/><rect x="134" y="12" width="56" height="50"/></g><g fill="none" stroke="#8a5a33" stroke-width="2"><rect x="16" y="18" width="44" height="38"/><rect x="78" y="18" width="44" height="38"/><rect x="140" y="18" width="44" height="38"/></g><rect x="0" y="82" width="200" height="8" fill="#e9dcc9"/><g fill="#3a4856"><rect x="10" y="90" width="56" height="52"/><rect x="72" y="90" width="56" height="52"/><rect x="134" y="90" width="56" height="52"/></g><g fill="#ff6b1a"><rect x="34" y="98" width="8" height="3"/><rect x="96" y="98" width="8" height="3"/><rect x="158" y="98" width="8" height="3"/></g></svg><figcaption>Kitchens</figcaption></figure>
+        <figure class="tile reveal" style="--d:1"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="sb" width="30" height="16" patternUnits="userSpaceOnUse"><rect width="30" height="16" fill="#e9eef1"/><path d="M0 .5h30M15 .5v8M0 8.5h30M0 8.5v8M30 8.5v8" stroke="#b9c4cd" stroke-width="1"/></pattern></defs><rect width="200" height="150" fill="url(#sb)"/><ellipse cx="100" cy="62" rx="34" ry="42" fill="#1c262e"/><ellipse cx="100" cy="62" rx="29" ry="37" fill="#cfd8df"/><rect x="0" y="118" width="200" height="32" fill="#b07d4f"/><path d="M100 118v-14q0-8 8-8h8" fill="none" stroke="#ff6b1a" stroke-width="4"/></svg><figcaption>Bathrooms</figcaption></figure>
+        <figure class="tile reveal" style="--d:2"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#3a4856"/><g fill="#e9dcc9"><rect x="14" y="14" width="52" height="122"/><rect x="74" y="14" width="52" height="122"/><rect x="134" y="14" width="52" height="122"/></g><g fill="none" stroke="#b07d4f" stroke-width="2.5"><rect x="22" y="24" width="36" height="102"/><rect x="82" y="24" width="36" height="102"/><rect x="142" y="24" width="36" height="102"/></g><g fill="#ff6b1a"><rect x="58" y="70" width="3" height="18"/><rect x="78" y="70" width="3" height="18"/></g></svg><figcaption>Cabinetry</figcaption></figure>
+        <figure class="tile reveal"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="mb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1ece4"/><stop offset=".5" stop-color="#d9d3ca"/><stop offset="1" stop-color="#eee9e1"/></linearGradient></defs><rect width="200" height="150" fill="url(#mb)"/><g fill="none" stroke="#7d8790" stroke-width="1.4" opacity=".7"><path d="M-10 40C40 30 60 80 110 70S170 20 210 40"/><path d="M20 160C50 110 90 120 120 90S170 60 200 70"/></g><path d="M-10 110C30 100 70 130 120 120S180 100 210 110" fill="none" stroke="#b07d4f" stroke-width="1.2" opacity=".8"/></svg><figcaption>Countertops</figcaption></figure>
+        <figure class="tile reveal" style="--d:1"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#b07d4f"/><g fill="none" stroke="#8a5a33" stroke-width="2"><path d="M0 30h200M0 60h200M0 90h200M0 120h200"/><path d="M50 0v30M140 30v30M80 60v30M170 90v30M30 120v30M110 0v30M20 60v30M120 90v30M80 120v30"/></g><rect width="200" height="150" fill="#ff6b1a" opacity=".05"/></svg><figcaption>Flooring</figcaption></figure>
+        <figure class="tile reveal" style="--d:2"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#2a3641"/><path d="M60 0v40" stroke="#cfd8df" stroke-width="2"/><path d="M40 70q20-30 40 0z" fill="#e9dcc9"/><circle cx="60" cy="76" r="5" fill="#ff6b1a"/><path d="M140 140v-50q0-20 20-20h6" fill="none" stroke="#cfd8df" stroke-width="6" stroke-linecap="round"/><path d="M166 70v10" stroke="#ff6b1a" stroke-width="4"/><rect x="0" y="136" width="200" height="14" fill="#b07d4f"/></svg><figcaption>Fixtures</figcaption></figure>
+      </div>
+      <p class="galnote reveal">Illustrative tiles, not project photos. Ask in the showroom to see real samples.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow reveal">Who we work with</p>
+        <h2 class="reveal" style="--d:1">Built around your project, not a template</h2>
+        <p class="lead reveal" style="--d:2" style="margin-top:20px">Every kitchen and bath has different needs. We start by listening, then design around how you actually use the space.</p>
+      </div>
+      <ul class="who">
+        <li class="reveal"><b>Homeowners</b><span>Redesign a family kitchen or plan the master bath you have been picturing.</span></li>
+        <li class="reveal" style="--d:1"><b>Contractors</b><span>Get layouts, renderings and materials sorted before the crew arrives.</span></li>
+        <li class="reveal" style="--d:2"><b>Builders</b><span>Plan kitchens and baths for new builds and multi-unit projects.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="sechead"><div><p class="eyebrow reveal">What to expect</p><h2 class="reveal" style="--d:1">Three clear steps</h2></div></div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><h3>Talk it through</h3><p>Share your plans, your space and your questions. Visit the showroom or call ahead.</p></div>
+        <div class="step reveal" style="--d:1"><div class="n">02</div><h3>Design and select</h3><p>Review layouts and renderings, then choose cabinets, counters, fixtures and flooring.</p></div>
+        <div class="step reveal" style="--d:2"><div class="n">03</div><h3>Order and install</h3><p>Materials are ordered and installation is planned, so the project moves forward with a clear scope.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" aria-labelledby="qh-home">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow reveal" style="color:var(--ink)">Request a quote</p>
+        <h2 id="qh-home" class="reveal" style="--d:1">Planning a kitchen or bath?</h2>
+        <p class="reveal" style="--d:2">Call the showroom and tell us about your project. Pricing is discussed once we understand the scope.</p>
+        <div class="btns reveal" style="--d:3;margin-top:32px">
+          <a class="btn btn-dark" href="tel:+19142078989">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line" href="#/contact">Visit the showroom <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="check reveal" style="--d:2">
+        <h3>Helpful to have ready</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Kitchen, bath, or both</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Rough measurements or a floor plan</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Photos or ideas you like</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Your timeline and who is building</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main class="page" data-page="services" id="page-services">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1 tabindex="-1">Everything for the kitchen and bath</h1>
+      <p class="lead">Design, products and installation, planned together. Pricing depends on the project, so ask in the showroom.</p>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="group">
+        <h2 class="reveal">Design &amp; planning</h2>
+        <p class="reveal">Know what you are building before anything is ordered.</p>
+        <div class="srow reveal"><span class="no">01</span><div><h3>Kitchen design</h3><p>Layouts shaped around how your household cooks, gathers and stores things.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="srow reveal"><span class="no">02</span><div><h3>Bathroom design</h3><p>From a guest bath refresh to a full master suite, planned from sketches to finishes.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="srow reveal"><span class="no">03</span><div><h3>3D renderings &amp; floor plans</h3><p>Walk through your new space on screen, with detailed plans ready for your contractor or builder.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="srow reveal"><span class="no">04</span><div><h3>Design consultation</h3><p>Talk through ideas, budget questions and materials with a designer in the showroom.</p></div><span class="tag">Ask in shop</span></div>
+      </div>
+
+      <div class="group">
+        <h2 class="reveal">Cabinetry &amp; countertops</h2>
+        <p class="reveal">The pieces that define the room, matched to your style and your space.</p>
+        <div class="srow reveal"><span class="no">05</span><div><h3>Cabinetry</h3><p>Stock, semi-stock or custom cabinets, designed and installed for kitchens and bathrooms.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="srow reveal"><span class="no">06</span><div><h3>Countertops</h3><p>Made-to-order counters in quartz, marble, slate or butcher block.</p></div><span class="tag">Ask in shop</span></div>
+      </div>
+
+      <div class="group">
+        <h2 class="reveal">Fixtures &amp; flooring</h2>
+        <p class="reveal">The finishing details that bring everything together.</p>
+        <div class="srow reveal"><span class="no">07</span><div><h3>Fixtures</h3><p>Lighting and faucets chosen to complete your kitchen or bathroom.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="srow reveal"><span class="no">08</span><div><h3>Flooring</h3><p>Sourcing and installation of vinyl, hardwood, ceramic or laminate flooring.</p></div><span class="tag">Ask in shop</span></div>
+        <div class="srow reveal"><span class="no">09</span><div><h3>Installation</h3><p>Help carrying the project from the design table through to completion.</p></div><span class="tag">Ask in shop</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap" style="grid-template-columns:1fr auto">
+      <div>
+        <h2 class="reveal">Not sure where to start?</h2>
+        <p class="reveal" style="--d:1">Call or stop by. We will help you figure out the next step.</p>
+      </div>
+      <div class="btns reveal" style="--d:2">
+        <a class="btn btn-dark" href="tel:+19142078989">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main class="page" data-page="about" id="page-about">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1 tabindex="-1">A kitchen and bath showroom in Yonkers</h1>
+      <p class="lead">Westchester Kitchen &amp; Bath helps homeowners, contractors and builders design and complete kitchen and bathroom projects.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow reveal">What we do</p>
+        <h2 class="reveal" style="--d:1">Design, products and installation together</h2>
+      </div>
+      <div class="reveal" style="--d:2">
+        <p class="lead">Our showroom at 616 Saw Mill River Road in Yonkers is where samples are kept, consultations happen and ideas take shape.</p>
+        <p style="margin-top:20px;max-width:62ch;color:#4a5560">Our in-house designers work with you from sketches to finishes, so the result fits your décor and works for your family. Cabinetry, countertops, fixtures and flooring are all part of the same conversation.</p>
+        <h3 style="margin-top:40px">Where we work</h3>
+        <ul class="area">
+          <li>Westchester County, NY</li><li>Putnam County, NY</li><li>New York, NY</li><li>Long Island, NY</li><li>Fairfield County, CT</li><li>Bergen County, NJ</li><li>Hudson County, NJ</li><li>Essex County, NJ</li><li>Morris County, NJ</li><li>Passaic County, NJ</li><li>Union County, NJ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="sechead"><div><p class="eyebrow reveal">Our approach</p><h2 class="reveal" style="--d:1">What to expect when you work with us</h2></div></div>
+      <div class="grid3">
+        <article class="card reveal"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 10h36v22H18l-8 8v-8H6z"/></svg><h3>Listen first</h3><p>No one-size-fits-all. We start with your needs, then build the design from there.</p></article>
+        <article class="card reveal" style="--d:1"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6h36v36H6zM6 20h36M20 20v22"/></svg><h3>Clear plans</h3><p>Layouts and renderings make decisions easier before work begins.</p></article>
+        <article class="card reveal" style="--d:2"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 40L40 8M28 8h12v12M8 24v16h16"/></svg><h3>Right materials</h3><p>Samples to see and touch, so choices feel right in your own space.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap" style="grid-template-columns:1fr auto">
+      <div><h2 class="reveal">Let us talk about your project</h2><p class="reveal" style="--d:1">Call the showroom or stop by to start the conversation.</p></div>
+      <div class="btns reveal" style="--d:2"><a class="btn btn-dark" href="tel:+19142078989">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main class="page" data-page="contact" id="page-contact">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 tabindex="-1">Visit the showroom or request a quote</h1>
+      <p class="lead">Call us, stop by, or bring your plans. We are on Saw Mill River Road in Yonkers.</p>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="cgrid">
+        <div class="visit reveal">
+          <h2 style="font-size:2.6rem">Visit us</h2>
+          <dl>
+            <div><dt>Address</dt><dd>616 Saw Mill River Road<br>Yonkers, NY 10710</dd></div>
+            <div><dt>Phone</dt><dd><a class="ulink" href="tel:+19142078989">(914) 207-8989</a></dd></div>
+            <div><dt>Hours</dt><dd>Stop by during opening hours. Call ahead if you would like to confirm.</dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn btn-or" href="tel:+19142078989">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=616+Saw+Mill+River+Road,+Yonkers,+NY+10710" target="_blank" rel="noopener noreferrer">Get directions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="follow"><span>Follow us</span>
+            <a class="soc" href="https://www.facebook.com/Westchester-Kitchen-Bath-917764421593800" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.8c0-.9.4-1.7 1.8-1.7h1.5V4.3S15.3 4 14.2 4c-2.6 0-4.2 1.6-4.2 4.4v2.4H7.3V14H10v8h3.5z"/></svg></a>
+          </div>
+        </div>
+        <div class="mapbox reveal" style="--d:1">
+          <iframe title="Map showing Westchester Kitchen and Bath, 616 Saw Mill River Road, Yonkers" src="https://maps.google.com/maps?q=616%20Saw%20Mill%20River%20Road%2C%20Yonkers%2C%20NY%2010710&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow reveal" style="color:var(--ink)">Request a quote</p>
+        <h2 class="reveal" style="--d:1">Tell us what you are planning</h2>
+        <p class="reveal" style="--d:2">Call the showroom, or stop by with what you have. Quotes depend on the scope of your project.</p>
+        <div class="btns reveal" style="--d:3;margin-top:32px"><a class="btn btn-dark" href="tel:+19142078989">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="check reveal" style="--d:2">
+        <h3>Bring along if you can</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Measurements or a floor plan</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Photos of the current space</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Inspiration and style ideas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Your contractor or builder details</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="mark" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#ff6b1a"/><path d="M7 9h18M7 9v14M13 15h12v8H13z" fill="none" stroke="#161c21" stroke-width="2.4"/></svg><span>Westchester Kitchen &amp; Bath</span></a>
+        <p>Kitchen and bath design, cabinetry, countertops, fixtures and flooring.</p>
+        <div class="follow"><span>Follow us</span>
+          <a class="soc" href="https://www.facebook.com/Westchester-Kitchen-Bath-917764421593800" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.8c0-.9.4-1.7 1.8-1.7h1.5V4.3S15.3 4 14.2 4c-2.6 0-4.2 1.6-4.2 4.4v2.4H7.3V14H10v8h3.5z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Visit</h4><ul><li>616 Saw Mill River Road</li><li>Yonkers, NY 10710</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+19142078989">(914) 207-8989</a></li><li>Stop by during opening hours</li></ul></div>
+      <div><h4>Pages</h4><ul><li><a href="#/">Home</a></li><li><a href="#/services">Services</a></li><li><a href="#/about">About</a></li><li><a href="#/contact">Contact</a></li></ul></div>
+    </div>
+    <p class="legal">This is a free preview website made for Westchester Kitchen &amp; Bath.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var BIZ = 'Westchester Kitchen & Bath';
+  var names = { home: 'Home', services: 'Services', about: 'About', contact: 'Contact' };
+  var pages = [].slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks = [].slice.call(document.querySelectorAll('[data-nav]'));
+  var header = document.getElementById('header');
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('panel');
+  var first = true;
+
+  /* curtain */
+  try {
+    if (document.documentElement.classList.contains('curtain-on')) {
+      sessionStorage.setItem('wkb-intro', '1');
+      setTimeout(function () { var c = document.querySelector('.curtain'); if (c) { c.style.display = 'none'; } }, 1800);
+    }
+  } catch (e) {}
+
+  /* menu */
+  function openMenu() {
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Close menu');
+    document.body.style.overflow = 'hidden';
+    var f = panel.querySelector('a');
+    if (f) { f.focus(); }
+  }
+  function closeMenu(returnFocus) {
+    if (!panel.classList.contains('open')) { return; }
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open menu');
+    document.body.style.overflow = '';
+    if (returnFocus) { burger.focus(); }
+  }
+  burger.addEventListener('click', function () {
+    if (panel.classList.contains('open')) { closeMenu(true); } else { openMenu(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!panel.classList.contains('open')) { return; }
+    if (e.key === 'Escape') { closeMenu(true); return; }
+    if (e.key === 'Tab') {
+      var items = [burger].concat([].slice.call(panel.querySelectorAll('a')));
+      var i = items.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+    }
+  });
+
+  /* header scroll */
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 20); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* router */
+  function route() {
+    var h = (location.hash || '').replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '');
+    if (h === '' || !Object.prototype.hasOwnProperty.call(names, h)) { h = 'home'; }
+    pages.forEach(function (p) {
+      var on = p.getAttribute('data-page') === h;
+      p.classList.toggle('is-hidden', !on);
+      p.classList.remove('page-enter');
+      if (on) {
+        void p.offsetWidth;
+        p.classList.add('page-enter');
+      }
+    });
+    navLinks.forEach(function (a) {
+      if (a.getAttribute('data-nav') === h) { a.setAttribute('aria-current', 'page'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+    document.title = names[h] + ' | ' + BIZ;
+    closeMenu(false);
+    window.scrollTo(0, 0);
+    var cur = document.querySelector('[data-page="' + h + '"]');
+    var head = cur ? cur.querySelector('h1') : null;
+    if (head) { try { head.focus({ preventScroll: true }); } catch (e) { head.focus(); } }
+    first = false;
+    observeReveals();
+  }
+
+  /* reveals */
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }
+  function observeReveals() {
+    var els = document.querySelectorAll('.reveal:not(.in)');
+    for (var i = 0; i < els.length; i++) {
+      if (io) { io.observe(els[i]); } else { els[i].classList.add('in'); }
+    }
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
