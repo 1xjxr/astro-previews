@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exhibit | Stone surfaces in Paramus, NJ</title>
+<meta name="description" content="The Exhibit in Paramus, NJ: granite, marble, quartz, quartzite and porcelain surfaces for kitchens, baths and building projects. Get directions and request a quote.">
+<meta name="theme-color" content="#1c2329">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#1c2329;--slate2:#28313a;--slate3:#3a454f;
+  --wood:#b0814f;--wood-d:#7a5430;--wood-l:#d9bf9d;
+  --cream:#f3eee6;--paper:#faf7f2;--stone:#e9e2d6;
+  --orange:#ff6a13;--orange-d:#d9520a;
+  --ink:#1c2329;--muted:#566069;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --max:1200px;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;line-height:1.02;margin:0;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(3.5rem,9.5vw,6.75rem);font-weight:800;padding-bottom:.12em}
+h2{font-size:clamp(2.25rem,5vw,3.75rem);padding-bottom:.1em}
+h3{font-size:1.75rem;padding-bottom:.05em}
+p{margin:0 0 16px;max-width:65ch}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:16px;top:-80px;background:var(--orange);color:var(--slate);padding:12px 20px;font-weight:600;z-index:400;text-decoration:none}
+.skip:focus{top:16px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--head);font-weight:600;font-size:1.05rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:24px}
+.eyebrow::before{content:"";width:32px;height:3px;background:currentColor}
+.band{padding:112px 0}
+.band.dark{background:var(--slate);color:var(--cream)}
+.band.cream{background:var(--cream)}
+.band.wood{background:var(--wood-d);color:var(--cream)}
+.lead{font-size:1.2rem;color:var(--muted)}
+.dark .lead,.wood .lead{color:#c9d0d6}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head p{margin:16px 0 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 28px;font-family:var(--head);font-weight:700;font-size:1.15rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.btn .arr{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn-primary{background:var(--orange);color:var(--slate)}
+.btn-primary:hover{background:#ff8340}
+.btn-ghost{border-color:currentColor;color:var(--cream)}
+.btn-ghost:hover{background:var(--cream);color:var(--slate)}
+.btn-dark{background:var(--slate);color:var(--cream)}
+.btn-dark:hover{background:var(--slate3)}
+.btn-line{border-color:var(--slate);color:var(--slate)}
+.btn-line:hover{background:var(--slate);color:var(--cream)}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.ulink{position:relative;text-decoration:none;font-weight:600}
+.ulink::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.ulink:hover::after{transform:scaleX(1)}
+
+/* curtain */
+.curtain{display:none}
+.js.curtain-on .curtain{display:grid;position:fixed;inset:0;z-index:500;background:var(--slate);color:var(--cream);place-items:center;transition:transform .7s var(--ease);}
+.curtain.up{transform:translateY(-100%)}
+.curtain span{font-family:var(--head);font-weight:800;font-size:clamp(2.5rem,8vw,5rem);text-transform:uppercase;letter-spacing:.04em;padding-bottom:.1em;animation:rise .6s var(--ease) both}
+.curtain span i{font-style:normal;color:var(--orange)}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;color:var(--cream);transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.hdr.scrolled{background:rgba(28,35,41,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:1.65rem;letter-spacing:.06em;text-transform:uppercase}
+.mark b{width:24px;height:24px;background:var(--orange);display:block;clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%)}
+.nav{display:none;gap:36px}
+.nav a{position:relative;text-decoration:none;font-family:var(--head);font-weight:600;font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.hdr .btn{display:none;min-height:44px;padding:8px 20px;font-size:1rem}
+.burger{width:48px;height:48px;background:none;border:0;color:inherit;cursor:pointer;display:grid;place-content:center;gap:7px}
+.burger span{display:block;width:28px;height:3px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(10px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:90;background:var(--slate);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:96px 32px 40px;gap:8px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+.menu.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.menu a.ml{font-family:var(--head);font-weight:800;font-size:clamp(2.75rem,12vw,4.5rem);text-transform:uppercase;text-decoration:none;line-height:1.1;padding:4px 0 8px;border-bottom:1px solid rgba(255,255,255,.1)}
+.menu a.ml[aria-current=page]{color:var(--orange)}
+.menu .btn{margin-top:32px;align-self:flex-start}
+@media(min-width:960px){.nav{display:flex}.hdr .btn{display:inline-flex}.burger{display:none}}
+
+/* pages */
+.page{display:block}
+.page.is-hidden{display:none}
+.page.enter{animation:rise .35s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.page h1:focus{outline:none}
+
+/* hero */
+.hero{position:relative;background:var(--slate);color:var(--cream);padding:168px 0 96px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 500px at 85% 20%,rgba(176,129,79,.28),transparent 60%),repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px)}
+.hero-grid{display:grid;gap:56px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lead{font-size:1.25rem;margin-top:24px;max-width:48ch}
+.hero-art{position:relative;max-width:520px;width:100%;margin:0 auto}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+@media(min-width:960px){.hero-grid{grid-template-columns:7fr 5fr}}
+.slab{animation:sway 8s var(--ease) infinite alternate;transform-origin:50% 100%}
+@keyframes sway{from{transform:rotate(0)}to{transform:rotate(.6deg)}}
+
+/* facts */
+.facts{background:var(--wood-d);color:var(--cream)}
+.facts .wrap{display:grid;gap:0}
+.fact{padding:24px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.fact:last-child{border-bottom:0}
+.fact small{display:block;font-family:var(--head);font-weight:600;font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;color:var(--wood-l)}
+.fact strong{font-family:var(--head);font-size:1.5rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+@media(min-width:760px){.facts .wrap{grid-template-columns:repeat(3,1fr)}.fact{border-bottom:0;border-right:1px solid rgba(255,255,255,.18);padding:28px 32px}.fact:first-child{padding-left:0}.fact:last-child{border-right:0}}
+
+/* cards */
+.grid{display:grid;gap:24px}
+@media(min-width:640px){.g2,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid #ded6c8;padding:32px;position:relative;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.card::before{content:"";position:absolute;left:-1px;top:-1px;width:48px;height:5px;background:var(--orange);transition:width .4s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(28,35,41,.4);border-color:var(--wood)}
+.card:hover::before{width:calc(100% + 2px)}
+.card .num{font-family:var(--head);font-weight:700;font-size:1rem;letter-spacing:.2em;color:var(--wood-d);display:block;margin-bottom:24px}
+.card h3{margin-bottom:12px}
+.card p{color:var(--muted);margin:0}
+.dark .card{background:var(--slate2);border-color:rgba(255,255,255,.1)}
+.dark .card p{color:#b9c1c8}
+.dark .card .num{color:var(--wood-l)}
+
+/* gallery */
+.gal{display:grid;gap:16px}
+@media(min-width:640px){.gal{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.gal{grid-template-columns:repeat(12,1fr)}.gal .t1{grid-column:span 7}.gal .t2{grid-column:span 5}.gal .t3{grid-column:span 5}.gal .t4{grid-column:span 7}}
+.tile{position:relative;margin:0;overflow:hidden;background:var(--slate2);aspect-ratio:4/3}
+@media(min-width:960px){.tile{aspect-ratio:auto;min-height:340px}}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tile:hover svg{transform:scale(1.05)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 20px;background:linear-gradient(transparent,rgba(28,35,41,.92));color:var(--cream);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.tile figcaption b{font-family:var(--head);font-size:1.9rem;text-transform:uppercase;letter-spacing:.04em;line-height:1}
+.tile figcaption span{font-size:.9rem;color:var(--wood-l)}
+.note{font-size:.95rem;color:var(--muted);margin-top:24px}
+
+/* steps */
+.steps{display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:32px 0;border-top:1px solid rgba(255,255,255,.16)}
+.step:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--head);font-size:3rem;font-weight:800;color:var(--orange);line-height:1}
+.step h3{margin-bottom:8px}
+.step p{margin:0;color:#c9d0d6}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:32px}.step{grid-template-columns:1fr;border:0!important;border-top:3px solid var(--orange)!important;padding:24px 0 0}.step::before{margin-bottom:16px}}
+
+/* quote */
+.quote{display:grid;gap:48px;align-items:center}
+@media(min-width:900px){.quote{grid-template-columns:1fr 1fr}}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(28,35,41,.15);font-weight:500}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;background:var(--orange);clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%)}
+.panel{background:var(--slate);color:var(--cream);padding:40px;position:relative}
+.panel::after{content:"";position:absolute;right:0;bottom:0;width:64px;height:64px;background:var(--orange);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.panel h3{font-size:2.25rem;margin-bottom:16px}
+.panel p{color:#c9d0d6}
+
+/* closing cta */
+.cta{background:var(--orange);color:var(--slate);padding:80px 0;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 24px,rgba(28,35,41,.06) 24px 48px)}
+.cta .wrap{position:relative;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.cta h2{max-width:14ch}
+.cta .btn{margin:0}
+
+/* page head */
+.phead{background:var(--slate);color:var(--cream);padding:176px 0 80px;position:relative;overflow:hidden;isolation:isolate}
+.phead::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 360px at 90% 0,rgba(176,129,79,.3),transparent 65%),repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px)}
+.phead h1{font-size:clamp(3.5rem,8vw,6rem)}
+.phead p{font-size:1.2rem;color:#c9d0d6;margin-top:24px}
+
+/* service rows */
+.group{margin-bottom:72px}
+.group:last-child{margin-bottom:0}
+.group>h2{font-size:clamp(2rem,4vw,2.75rem);display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.group>h2::after{content:"";flex:1;height:2px;background:var(--wood-l)}
+.row{display:grid;gap:8px 32px;padding:28px 0;border-bottom:1px solid #d8cfbf;align-items:baseline;transition:padding .4s var(--ease),background .4s var(--ease)}
+.row:hover{padding-left:16px;background:linear-gradient(90deg,rgba(255,106,19,.08),transparent)}
+.row h3{font-size:2rem}
+.row p{margin:0;color:var(--muted)}
+.tag{justify-self:start;font-family:var(--head);font-weight:600;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--wood);color:var(--wood-d);padding:4px 14px;white-space:nowrap}
+@media(min-width:800px){.row{grid-template-columns:3fr 5fr auto}.tag{justify-self:end}}
+
+/* about */
+.split{display:grid;gap:56px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
+.art-box{background:var(--slate);aspect-ratio:1/1;max-width:520px;width:100%;position:relative;overflow:hidden}
+.art-box svg{width:100%;height:100%}
+.know{border-left:6px solid var(--orange);background:#fff;padding:32px;margin-top:32px}
+.know h3{margin-bottom:12px}
+.know ul{margin:0;padding-left:20px;color:var(--muted)}
+.know li{margin-bottom:8px}
+
+/* contact */
+.visit{display:grid;gap:32px}
+@media(min-width:900px){.visit{grid-template-columns:5fr 7fr}}
+.vcard{background:var(--slate);color:var(--cream);padding:40px}
+.vcard dl{margin:24px 0 0}
+.vcard dt{font-family:var(--head);font-weight:600;font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-top:24px}
+.vcard dd{margin:4px 0 0;font-size:1.15rem}
+.map{min-height:380px;border:0;width:100%;height:100%;background:var(--stone);display:block;filter:grayscale(.4) contrast(1.05)}
+.mapbox{min-height:380px;border:6px solid var(--slate)}
+
+/* footer */
+.ftr{background:#14191d;color:#b9c1c8;padding:72px 0 32px}
+.ftr .cols{display:grid;gap:40px}
+@media(min-width:800px){.ftr .cols{grid-template-columns:2fr 1fr 1.4fr}}
+.ftr .mark{color:var(--cream);margin-bottom:16px}
+.ftr h4{font-size:1.1rem;letter-spacing:.18em;color:var(--cream);margin-bottom:16px}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ftr a{text-decoration:none}
+.ftr a:hover{color:var(--orange)}
+.ftr p{margin:0 0 8px}
+.ftr .small{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:.9rem;color:#8b949c}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:600px){.band{padding:80px 0}.hero{padding-top:128px}.phead{padding-top:136px}.card,.panel,.vcard{padding:24px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .js.curtain-on .curtain{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="curtain" aria-hidden="true"><span>The Exhibit<i>.</i></span></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#/" aria-label="The Exhibit, home"><b aria-hidden="true"></b>The Exhibit</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/services" data-nav="services">Services</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=The+Exhibit+Paramus+NJ" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <a class="ml" href="#/" data-nav="home">Home</a>
+  <a class="ml" href="#/services" data-nav="services">Services</a>
+  <a class="ml" href="#/about" data-nav="about">About</a>
+  <a class="ml" href="#/contact" data-nav="contact">Contact</a>
+  <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=The+Exhibit+Paramus+NJ" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div>
+
+<div id="content">
+
+<!-- HOME -->
+<main class="page" data-page="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Stone &amp; surfaces &middot; Paramus, NJ</span>
+        <h1 tabindex="-1">Stone, chosen <em>in person.</em></h1>
+        <p class="lead">Granite, marble, quartz, quartzite and porcelain for kitchens, baths and building projects. See the material, then plan the job.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=The+Exhibit+Paramus+NJ" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="#/services">See services <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f2ea"/><stop offset="1" stop-color="#d8d1c3"/></linearGradient>
+            <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a454f"/><stop offset="1" stop-color="#171d22"/></linearGradient>
+            <linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9bf9d"/><stop offset="1" stop-color="#9a6c3f"/></linearGradient>
+            <linearGradient id="gQ" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d98a2"/><stop offset="1" stop-color="#56616b"/></linearGradient>
+            <pattern id="sp" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#8b949c" opacity=".6"/><circle cx="10" cy="10" r="1.2" fill="#c9d0d6" opacity=".5"/><circle cx="11" cy="2" r=".8" fill="#b0814f" opacity=".6"/></pattern>
+            <clipPath id="c1"><rect x="50" y="90" width="98" height="400"/></clipPath>
+            <clipPath id="c2"><rect x="156" y="70" width="98" height="420"/></clipPath>
+            <clipPath id="c3"><rect x="262" y="100" width="98" height="390"/></clipPath>
+            <clipPath id="c4"><rect x="368" y="80" width="98" height="410"/></clipPath>
+          </defs>
+          <rect x="20" y="40" width="480" height="470" fill="#28313a"/>
+          <g class="slab">
+            <g transform="rotate(-2 99 490)"><rect x="50" y="90" width="98" height="400" fill="url(#gM)"/><g clip-path="url(#c1)" fill="none" stroke="#7c8791" stroke-width="2" opacity=".7"><path d="M40 150 C80 190 60 260 120 300 S150 400 160 440"/><path d="M60 100 C70 170 110 190 100 260 S70 380 90 500" stroke-width="1"/></g></g>
+            <g transform="rotate(-1 205 490)"><rect x="156" y="70" width="98" height="420" fill="url(#gG)"/><rect x="156" y="70" width="98" height="420" fill="url(#sp)" clip-path="url(#c2)"/></g>
+            <g transform="rotate(1 311 490)"><rect x="262" y="100" width="98" height="390" fill="url(#gW)"/><g clip-path="url(#c3)" fill="none" stroke="#7a5430" stroke-width="2" opacity=".55"><path d="M250 140 C290 170 300 230 340 250 S380 340 370 420"/><path d="M270 120 C300 200 280 300 320 380 S340 460 330 500" stroke-width="1"/></g></g>
+            <g transform="rotate(2 417 490)"><rect x="368" y="80" width="98" height="410" fill="url(#gQ)"/><g clip-path="url(#c4)" fill="none" stroke="#e9e2d6" stroke-width="1.5" opacity=".5"><path d="M360 120 C400 160 430 150 470 220"/><path d="M360 300 C410 280 440 340 470 330"/></g></g>
+          </g>
+          <rect x="20" y="486" width="480" height="24" fill="#0f1417"/>
+          <rect x="36" y="478" width="448" height="10" fill="#ff6a13"/>
+          <path d="M36 478 L36 510 M484 478 L484 510" stroke="#0f1417" stroke-width="6"/>
+          <g fill="#ff6a13"><rect x="20" y="40" width="64" height="8"/><rect x="20" y="40" width="8" height="64"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="At a glance">
+    <div class="wrap">
+      <div class="fact"><small>Location</small><strong>Paramus, NJ</strong></div>
+      <div class="fact"><small>Hours</small><strong>Stop by during opening hours</strong></div>
+      <div class="fact"><small>Materials</small><strong>Granite, marble, quartz, porcelain</strong></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">Services</span><h2>Surfaces for<br>the whole build</h2></div>
+        <a class="btn btn-line" href="#/services">All services <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal"><span class="num">01</span><h3>Granite &amp; marble</h3><p>Natural stone with real depth and variation, for counters, vanities and feature surfaces.</p></article>
+        <article class="card reveal" style="--d:.08s"><span class="num">02</span><h3>Quartz &amp; quartzite</h3><p>Hard-working surfaces for busy kitchens, in a wide range of tones and patterns.</p></article>
+        <article class="card reveal" style="--d:.16s"><span class="num">03</span><h3>Porcelain</h3><p>Large-format slabs for counters, walls and floors where durability matters.</p></article>
+        <article class="card reveal" style="--d:.24s"><span class="num">04</span><h3>Specialty surfaces</h3><p>Recycled and low silica options for projects with particular requirements.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cream">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">Project types</span><h2>Where stone<br>goes to work</h2></div>
+        <p class="lead" style="max-width:40ch">From kitchen counters to repairs, the same careful choice of material applies.</p>
+      </div>
+      <div class="gal">
+        <figure class="tile t1 reveal"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#28313a"/><g fill="#3a454f" stroke="#1c2329" stroke-width="2"><rect x="24" y="24" width="110" height="86"/><rect x="146" y="24" width="110" height="86"/><rect x="268" y="24" width="108" height="86"/></g><path d="M200 110 V150" stroke="#ff6a13" stroke-width="3"/><path d="M180 170 Q200 130 220 170Z" fill="#ff6a13"/><rect y="196" width="400" height="16" fill="#e9e2d6"/><path d="M40 204 C90 198 120 210 190 202 S300 208 380 200" stroke="#9a8f7e" fill="none"/><rect y="212" width="400" height="88" fill="#7a5430"/><g stroke="#5a3d20" stroke-width="3"><path d="M100 212V300M200 212V300M300 212V300"/></g><g fill="#d9bf9d"><rect x="86" y="244" width="10" height="4"/><rect x="204" y="244" width="10" height="4"/><rect x="304" y="244" width="10" height="4"/></g></svg><figcaption><b>Kitchens</b><span>Illustrative</span></figcaption></figure>
+        <figure class="tile t2 reveal" style="--d:.1s"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#3a454f"/><circle cx="200" cy="100" r="62" fill="#28313a" stroke="#b0814f" stroke-width="6"/><path d="M160 80 C185 70 200 100 240 70" stroke="#566069" stroke-width="3" fill="none"/><rect x="96" y="186" width="208" height="14" fill="#e9e2d6"/><rect x="108" y="200" width="184" height="100" fill="#b0814f"/><path d="M200 200V300" stroke="#7a5430" stroke-width="3"/><ellipse cx="200" cy="184" rx="44" ry="8" fill="#c9d0d6"/><path d="M200 184 V156 h22" stroke="#ff6a13" stroke-width="6" fill="none" stroke-linecap="round"/></svg><figcaption><b>Baths</b><span>Illustrative</span></figcaption></figure>
+        <figure class="tile t3 reveal"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#28313a"/><rect x="40" y="130" width="170" height="130" fill="#3a454f"/><path d="M28 134 L125 70 L222 134Z" fill="#566069"/><rect x="70" y="170" width="36" height="90" fill="#1c2329"/><rect x="140" y="160" width="40" height="40" fill="#d9bf9d"/><rect x="210" y="170" width="150" height="90" fill="none" stroke="#ff6a13" stroke-width="4" stroke-dasharray="12 8"/><path d="M200 170 L285 120 L370 170" fill="none" stroke="#ff6a13" stroke-width="4" stroke-dasharray="12 8"/><rect y="260" width="400" height="40" fill="#7a5430"/></svg><figcaption><b>Additions</b><span>Illustrative</span></figcaption></figure>
+        <figure class="tile t4 reveal" style="--d:.1s"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#3a454f"/><rect x="60" y="50" width="280" height="190" fill="#e9e2d6"/><path d="M60 100 C120 120 150 90 200 140 S300 150 340 200" stroke="#9a8f7e" stroke-width="2" fill="none"/><path d="M180 50 L200 100 L176 140 L214 190 L196 240" stroke="#7a5430" stroke-width="4" fill="none"/><g transform="rotate(-8 200 150)"><rect x="160" y="110" width="84" height="60" fill="none" stroke="#ff6a13" stroke-width="4" stroke-dasharray="10 6"/></g><g stroke="#ff6a13" stroke-width="3"><path d="M60 270H340M60 262V278M130 266V274M200 262V278M270 266V274M340 262V278"/></g></svg><figcaption><b>Repairs</b><span>Illustrative</span></figcaption></figure>
+      </div>
+      <p class="note">Tiles are illustrations of project types, not past work.</p>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom:56px"><span class="eyebrow">What to expect</span><h2>Three steps,<br>no guesswork</h2></div>
+      <div class="steps">
+        <div class="step reveal"><div><h3>Tell us the job</h3><p>Share what you are building or replacing, and the look you have in mind.</p></div></div>
+        <div class="step reveal" style="--d:.1s"><div><h3>See the stone</h3><p>Look at real material in person, compare tones and patterns, and narrow the choice.</p></div></div>
+        <div class="step reveal" style="--d:.2s"><div><h3>Plan the next move</h3><p>Leave with a clear idea of the material and what your project needs.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quote">
+    <div class="wrap quote">
+      <div class="reveal">
+        <span class="eyebrow">Request a quote</span>
+        <h2>Bring the plan.<br>We'll talk it through.</h2>
+        <p class="lead" style="margin-top:24px">Pricing depends on the stone you choose and the details of your project, so the best quote starts with a conversation. Bring what you have:</p>
+        <ul class="check" style="margin-top:16px">
+          <li>Rough measurements or a sketch</li>
+          <li>Photos of the space</li>
+          <li>Colors or finishes you like</li>
+        </ul>
+      </div>
+      <div class="panel reveal" style="--d:.1s">
+        <h3>Start with a visit</h3>
+        <p>Stop by during opening hours and tell us about your project. Slabs are heavy, so it helps to check before bringing children or pets.</p>
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=The+Exhibit+Paramus+NJ" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap"><h2>Ready to pick your stone?</h2><a class="btn btn-dark" href="#/contact">Plan your visit <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main class="page" data-page="services">
+  <section class="phead">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h1 tabindex="-1">What we offer</h1>
+      <p>Stone and surface materials for building projects, with straight answers on what suits the job.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="group reveal">
+        <h2>Natural stone</h2>
+        <div class="row"><h3>Granite</h3><p>Durable natural stone with distinctive grain, a long-standing choice for kitchen counters.</p><span class="tag">Ask in shop</span></div>
+        <div class="row"><h3>Marble</h3><p>Classic veined stone for vanities, feature walls and statement surfaces.</p><span class="tag">Ask in shop</span></div>
+        <div class="row"><h3>Quartzite</h3><p>Natural stone known for hardness, with the look of marble and granite.</p><span class="tag">Ask in shop</span></div>
+      </div>
+      <div class="group reveal">
+        <h2>Engineered surfaces</h2>
+        <div class="row"><h3>Quartz</h3><p>Consistent color and pattern, built for everyday use in kitchens and baths.</p><span class="tag">Ask in shop</span></div>
+        <div class="row"><h3>Porcelain</h3><p>Large-format slabs for counters, walls and floors, suited to demanding spaces.</p><span class="tag">Ask in shop</span></div>
+        <div class="row"><h3>Recycled surfaces</h3><p>Surfaces made with recycled content for projects that call for it.</p><span class="tag">Ask in shop</span></div>
+        <div class="row"><h3>Low silica surfaces</h3><p>Options with reduced silica content. Ask about what is available.</p><span class="tag">Ask in shop</span></div>
+      </div>
+      <div class="group reveal">
+        <h2>Project support</h2>
+        <div class="row"><h3>Material guidance</h3><p>Help comparing stone types, finishes and what suits each room.</p><span class="tag">Ask in shop</span></div>
+        <div class="row"><h3>Slab viewing</h3><p>See material in person before you decide, and compare options side by side.</p><span class="tag">Ask in shop</span></div>
+        <div class="row"><h3>Project quotes</h3><p>Bring your plans and measurements and talk through what the job needs.</p><span class="tag">Ask in shop</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap"><h2>Have a project in mind?</h2><a class="btn btn-dark" href="#/contact">Request a quote <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main class="page" data-page="about">
+  <section class="phead">
+    <div class="wrap">
+      <span class="eyebrow">About</span>
+      <h1 tabindex="-1">Built on good material</h1>
+      <p>The Exhibit supplies stone and surface materials for building projects in Paramus, NJ.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">What we do</span>
+        <h2>Stone for kitchens, baths and beyond</h2>
+        <p class="lead" style="margin-top:24px">We help people choose granite, marble, quartz, quartzite, porcelain and specialty surfaces, whether the project is a new build, an addition or a repair.</p>
+        <p class="lead">You can find us in Paramus, New Jersey. Stop by during opening hours to see the material in person.</p>
+        <div class="know">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Stone slabs are extremely heavy. Ask before visiting with children or pets.</li>
+            <li>Pricing depends on the stone you select and the details of your project.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="art-box reveal" style="--d:.1s" aria-hidden="true">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="aw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9bf9d"/><stop offset="1" stop-color="#7a5430"/></linearGradient><linearGradient id="am" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f2ea"/><stop offset="1" stop-color="#c9c1b0"/></linearGradient></defs>
+          <rect width="400" height="400" fill="#28313a"/>
+          <g fill="none" stroke="#3a454f" stroke-width="1"><path d="M0 100H400M0 200H400M0 300H400M100 0V400M200 0V400M300 0V400"/></g>
+          <rect x="60" y="60" width="150" height="270" fill="url(#am)"/>
+          <path d="M60 130 C110 150 120 210 170 230 S200 290 210 320" stroke="#7c8791" stroke-width="2" fill="none"/>
+          <rect x="190" y="110" width="150" height="220" fill="url(#aw)"/>
+          <path d="M190 160 C240 180 260 240 300 250 S330 300 340 310" stroke="#5a3d20" stroke-width="2" fill="none" opacity=".6"/>
+          <rect x="40" y="320" width="320" height="14" fill="#ff6a13"/>
+          <path d="M60 60 H110 M60 60 V110" stroke="#ff6a13" stroke-width="8"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="band dark">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom:56px"><span class="eyebrow">Our approach</span><h2>What you can expect</h2></div>
+      <div class="grid g3">
+        <article class="card reveal"><span class="num">01</span><h3>Clear guidance</h3><p>Plain answers about materials, finishes and what suits each space.</p></article>
+        <article class="card reveal" style="--d:.1s"><span class="num">02</span><h3>See it first</h3><p>Natural stone varies from slab to slab, so choosing in person makes sense.</p></article>
+        <article class="card reveal" style="--d:.2s"><span class="num">03</span><h3>Fit for the job</h3><p>The right material is the one that suits how the space will be used.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap"><h2>Come see the stone.</h2><a class="btn btn-dark" href="#/contact">Plan your visit <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main class="page" data-page="contact">
+  <section class="phead">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1 tabindex="-1">Visit The Exhibit</h1>
+      <p>Stop by, look at the material and tell us about your project.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="visit">
+        <div class="vcard reveal">
+          <h3>Plan your visit</h3>
+          <dl>
+            <dt>Location</dt><dd>Paramus, NJ</dd>
+            <dt>Hours</dt><dd>Stop by during opening hours</dd>
+          </dl>
+          <div class="btns"><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=The+Exhibit+Paramus+NJ" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+        </div>
+        <div class="mapbox reveal" style="--d:.1s">
+          <iframe class="map" title="Map showing The Exhibit in Paramus, NJ" src="https://maps.google.com/maps?q=The+Exhibit+Paramus+NJ&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band cream">
+    <div class="wrap quote">
+      <div class="reveal">
+        <span class="eyebrow">Request a quote</span>
+        <h2>What to bring</h2>
+        <p class="lead" style="margin-top:24px">The more you share, the more useful the conversation. Pricing depends on the stone and the project.</p>
+      </div>
+      <ul class="check reveal" style="--d:.1s">
+        <li>Rough measurements or a sketch of the space</li>
+        <li>Photos of the room or site</li>
+        <li>Colors, finishes or styles you like</li>
+        <li>Your timeline and any special requirements</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="mark" href="#/"><b aria-hidden="true"></b>The Exhibit</a>
+        <p>Stone and surface materials for building projects.</p>
+        <p>Paramus, NJ</p>
+        <p>Stop by during opening hours.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/services">Services</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>Paramus, NJ</p>
+        <p><a class="ulink" href="https://www.google.com/maps/search/?api=1&amp;query=The+Exhibit+Paramus+NJ" target="_blank" rel="noopener">Get directions</a></p>
+      </div>
+    </div>
+    <p class="small">This is a free preview website made for The Exhibit.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var pages=[].slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
+  var hdr=document.getElementById('hdr');
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('menu');
+  var base='The Exhibit';
+  var titles={home:base+' | Stone surfaces in Paramus, NJ',services:'Services | '+base,about:'About | '+base,contact:'Contact | '+base};
+  var routes={'':'home','/':'home','/services':'services','/about':'about','/contact':'contact'};
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* curtain, once per visit */
+  try{
+    if(!sessionStorage.getItem('exhibit-seen')&&!reduce){
+      sessionStorage.setItem('exhibit-seen','1');
+      root.classList.add('curtain-on');
+      var c=document.querySelector('.curtain');
+      setTimeout(function(){c.classList.add('up')},1000);
+      setTimeout(function(){root.classList.remove('curtain-on')},1700);
+    }
+  }catch(e){}
+
+  /* menu */
+  function setMenu(open){
+    menu.classList.toggle('open',open);
+    menu.setAttribute('aria-hidden',open?'false':'true');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    document.body.style.overflow=open?'hidden':'';
+    if(open){var f=menu.querySelector('a');if(f)f.focus();}
+  }
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  document.addEventListener('keydown',function(e){
+    if(!menu.classList.contains('open'))return;
+    if(e.key==='Escape'){setMenu(false);burger.focus();return;}
+    if(e.key==='Tab'){
+      var items=[burger].concat([].slice.call(menu.querySelectorAll('a')));
+      var i=items.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();items[items.length-1].focus();}
+      else if(!e.shiftKey&&i===items.length-1){e.preventDefault();items[0].focus();}
+    }
+  });
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+
+  /* header */
+  function onScroll(){hdr.classList.toggle('scrolled',window.scrollY>24)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* reveal */
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    [].forEach.call(document.querySelectorAll('.reveal'),function(el){io.observe(el)});
+  }else{
+    [].forEach.call(document.querySelectorAll('.reveal'),function(el){el.classList.add('in')});
+  }
+
+  /* router */
+  var first=true;
+  function route(){
+    var h=location.hash.replace(/^#/,'');
+    var key=routes.hasOwnProperty(h)?routes[h]:'home';
+    pages.forEach(function(p){
+      var on=p.getAttribute('data-page')===key;
+      p.classList.toggle('is-hidden',!on);
+      p.classList.remove('enter');
+      if(on){void p.offsetWidth;if(!first)p.classList.add('enter');}
+    });
+    navLinks.forEach(function(a){
+      if(a.getAttribute('data-nav')===key)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    document.title=titles[key];
+    setMenu(false);
+    window.scrollTo(0,0);
+    var cur=document.querySelector('[data-page="'+key+'"]');
+    var h1=cur&&cur.querySelector('h1');
+    if(h1&&!first){try{h1.focus({preventScroll:true})}catch(e){h1.focus()}}
+    first=false;
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>
