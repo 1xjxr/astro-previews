@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | West End Floor Supplies</title>
+<meta name="description" content="West End Floor Supplies on West 106th Street, New York: hardwood, luxury vinyl, laminate, tile and stone, plus sanding, installation and finishing supplies and tool repair. Call +1 212-222-9115.">
+<meta name="theme-color" content="#1b252d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('js');
+try { if (!sessionStorage.getItem('wefs-intro')) { document.documentElement.classList.add('intro'); } } catch (e) {}
+</script>
+<style>
+:root{
+  --slate:#1b252d; --slate2:#26323c; --slate3:#33414d;
+  --wood:#a8723c; --wood-l:#d3a96d;
+  --paper:#f7f3ec; --sand:#ece4d6; --white:#fff;
+  --orange:#ff6b14; --orange-d:#b84505;
+  --ink:#1b252d; --muted:#53606a; --muted-d:#a9b5be;
+  --line:rgba(27,37,45,.14); --line-d:rgba(255,255,255,.14);
+  --e:cubic-bezier(.2,.8,.2,1);
+  --max:1200px; --pad:clamp(20px,4vw,40px);
+  --head:'Archivo','Arial Black',Arial,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;padding-bottom:.08em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:16px;top:-80px;z-index:300;background:var(--orange);color:var(--slate);padding:12px 20px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+.grain{position:fixed;inset:0;z-index:250;pointer-events:none;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* curtain */
+.curtain{display:none;position:fixed;inset:0;z-index:400;background:var(--slate);color:var(--white);align-items:center;justify-content:center;transition:transform .7s var(--e)}
+.intro .curtain{display:flex}
+.curtain.done{transform:translateY(-101%)}
+.curtain .cm{font-family:var(--head);font-weight:900;font-size:clamp(28px,6vw,56px);letter-spacing:-.02em;text-align:center;padding:0 24px 8px;animation:cin .7s var(--e) both}
+.curtain .cm i{display:block;width:64px;height:6px;background:var(--orange);margin:16px auto 0;transform-origin:left;animation:bar .9s var(--e) both}
+@keyframes cin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* header */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;color:var(--white);transition:background .4s var(--e),box-shadow .4s var(--e)}
+.site-header.scrolled{background:rgba(27,37,45,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-d)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+.brand b{display:block;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-d);margin-top:2px}
+.mark{width:34px;height:34px;flex:none;background:var(--orange);position:relative;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.mark::before,.mark::after{content:"";position:absolute;left:7px;right:7px;height:4px;background:var(--slate)}
+.mark::before{top:9px}.mark::after{top:19px;right:14px}
+.nav{display:flex;align-items:center;gap:32px}
+.nav ul{display:flex;gap:28px}
+.nav a.lnk,.panel a.lnk{position:relative;text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+.nav a.lnk::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--e)}
+.nav a.lnk:hover::after,.nav a.lnk[aria-current="page"]::after{transform:scaleX(1)}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--line-d);background:transparent;color:inherit;border-radius:4px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2px;background:currentColor;transition:transform .35s var(--e),opacity .2s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:30px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:90;background:var(--slate);color:var(--white);padding:110px var(--pad) 40px;display:flex;flex-direction:column;gap:8px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--e),transform .35s var(--e),visibility 0s .35s;overflow-y:auto}
+.panel.open{visibility:visible;opacity:1;transform:none;transition:opacity .35s var(--e),transform .35s var(--e)}
+.panel a.lnk{font-family:var(--head);font-weight:800;font-size:clamp(34px,9vw,52px);letter-spacing:-.02em;padding:10px 0;border-bottom:1px solid var(--line-d)}
+.panel a.lnk[aria-current="page"]{color:var(--orange)}
+.panel .btn{margin-top:24px;align-self:flex-start}
+.panel .pmeta{margin-top:auto;padding-top:32px;color:var(--muted-d);font-size:15px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;font-family:var(--head);font-weight:800;font-size:15px;letter-spacing:.02em;text-decoration:none;border:2px solid var(--orange);background:var(--orange);color:var(--slate);border-radius:3px;cursor:pointer;transition:background .3s var(--e),color .3s var(--e),transform .3s var(--e),border-color .3s var(--e)}
+.btn .arr{display:inline-block;transition:transform .35s var(--e)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn:hover{background:#ff8340;border-color:#ff8340}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:var(--white);color:var(--slate);border-color:var(--white)}
+.btn.dark{background:var(--slate);border-color:var(--slate);color:var(--white)}
+.btn.dark:hover{background:var(--slate3);border-color:var(--slate3)}
+.btn.sm{min-height:44px;padding:10px 20px;font-size:14px}
+.tlink{display:inline-flex;gap:10px;align-items:center;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .4s var(--e)}
+.tlink:hover{background-size:100% 2px}
+.tlink .arr{transition:transform .35s var(--e)}
+.tlink:hover .arr{transform:translateX(5px)}
+
+/* pages */
+.js .page{display:none}
+.js .page.is-active{display:block}
+.page.enter{animation:pageIn .35s var(--e) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.section{padding:clamp(72px,10vw,128px) 0}
+.dark{background:var(--slate);color:var(--white)}
+.dark2{background:var(--slate2);color:var(--white)}
+.sand{background:var(--sand)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-d);margin-bottom:20px}
+.eyebrow::before{content:"";width:32px;height:3px;background:currentColor}
+.dark .eyebrow,.dark2 .eyebrow,.hero .eyebrow,.phead .eyebrow{color:var(--orange)}
+.h2{font-size:clamp(34px,5vw,60px)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.6;max-width:62ch;color:var(--muted)}
+.dark .lead,.dark2 .lead,.hero .lead,.phead .lead{color:var(--muted-d)}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:clamp(40px,5vw,64px)}
+.shead .h2{max-width:16ch}
+
+/* hero */
+.hero,.phead{position:relative;background:var(--slate);color:var(--white);overflow:hidden}
+.hero::before,.phead::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px);background-size:64px 64px;opacity:.35;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero{padding:clamp(130px,16vw,190px) 0 clamp(64px,8vw,104px)}
+.hgrid{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:40px;align-items:center}
+.hcopy{grid-column:span 7}
+.hero h1{font-size:clamp(56px,8.4vw,108px);line-height:.98;letter-spacing:-.035em;padding-bottom:.12em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lead{margin-top:28px;max-width:54ch}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.hart{grid-column:span 5;position:relative}
+.plank{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform:rotate(1.5deg)}
+.plank svg{width:100%;height:100%}
+.chip{position:absolute;left:-24px;bottom:56px;background:var(--paper);color:var(--slate);padding:16px 22px;border-left:6px solid var(--orange);font-family:var(--head);font-weight:800;font-size:15px;line-height:1.35;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);z-index:2}
+.chip small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted)}
+
+/* page head */
+.phead{padding:clamp(130px,15vw,180px) 0 clamp(56px,7vw,88px)}
+.phead .wrap{position:relative}
+.phead h1{font-size:clamp(44px,7vw,92px);letter-spacing:-.03em;max-width:15ch}
+.phead .lead{margin-top:24px}
+
+/* facts */
+.facts{background:var(--sand);border-bottom:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:28px 28px 28px 0;display:flex;flex-direction:column;gap:4px}
+.fact+.fact{padding-left:28px;border-left:1px solid var(--line)}
+.fact span{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-d)}
+.fact strong,.fact a{font-weight:600;font-size:17px;line-height:1.4;text-decoration:none}
+
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--wood);padding:32px 28px;border-radius:3px;transition:transform .35s var(--e),box-shadow .35s var(--e),border-color .35s var(--e)}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(27,37,45,.45);border-top-color:var(--orange)}
+.card .num{font-family:var(--head);font-weight:900;font-size:14px;letter-spacing:.14em;color:var(--orange-d)}
+.card h3{font-size:24px;margin:28px 0 12px}
+.card p{color:var(--muted);font-size:16px}
+.card.d{background:var(--slate2);border-color:var(--line-d);border-top-color:var(--wood);color:var(--white)}
+.card.d p{color:var(--muted-d)}
+.card.d .num{color:var(--orange)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:var(--slate3)}
+.tex{position:absolute;inset:0;transition:transform 1s var(--e)}
+.tile:hover .tex{transform:scale(1.07)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(14,20,25,.85));pointer-events:none}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;color:var(--white)}
+.tile figcaption b{font-family:var(--head);font-weight:800;font-size:21px;letter-spacing:-.01em}
+.tile figcaption span{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--orange)}
+.t-solid{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,transparent 0 41px,rgba(0,0,0,.4) 41px 43px),linear-gradient(135deg,#b57c46,#8c5c30)}
+.t-eng{background:repeating-linear-gradient(0deg,rgba(255,255,255,.1) 0 2px,transparent 2px 8px),repeating-linear-gradient(90deg,transparent 0 55px,rgba(0,0,0,.3) 55px 57px),linear-gradient(135deg,#dbb67c,#bf9356)}
+.t-lvp{background:repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 2px,transparent 2px 38px),repeating-linear-gradient(-45deg,rgba(0,0,0,.22) 0 2px,transparent 2px 38px),linear-gradient(135deg,#938a7e,#6d655b)}
+.t-lam{background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(60,40,20,.35) 31px 33px),repeating-linear-gradient(100deg,rgba(255,255,255,.12) 0 3px,transparent 3px 14px),linear-gradient(135deg,#d2b78e,#b79a6d)}
+.t-tile{background:linear-gradient(90deg,transparent 0 62px,rgba(27,37,45,.35) 62px 64px) 0 0/64px 64px,linear-gradient(0deg,transparent 0 62px,rgba(27,37,45,.35) 62px 64px) 0 0/64px 64px,linear-gradient(135deg,#dfe5e8,#b8c3c9)}
+.t-stone{background:linear-gradient(112deg,transparent 38%,rgba(80,92,104,.4) 38.4%,transparent 39.2%),linear-gradient(98deg,transparent 58%,rgba(80,92,104,.3) 58.3%,transparent 59%),linear-gradient(130deg,transparent 18%,rgba(120,130,140,.35) 18.4%,transparent 19.4%),linear-gradient(75deg,transparent 72%,rgba(80,92,104,.25) 72.3%,transparent 73%),linear-gradient(135deg,#f1ede6,#d5cfc5)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--slate)}
+.step{padding:32px 32px 8px 0}
+.step+.step{padding-left:32px;border-left:1px solid var(--line)}
+.step .n{font-family:var(--head);font-weight:900;font-size:clamp(56px,6vw,84px);line-height:1;color:var(--orange);letter-spacing:-.04em;padding-bottom:.1em}
+.step h3{font-size:25px;margin:8px 0 12px}
+.step p{color:var(--muted);max-width:34ch}
+
+/* quote */
+.quote{display:grid;grid-template-columns:repeat(12,1fr);gap:48px;align-items:start}
+.quote .qc{grid-column:span 6}
+.quote .qk{grid-column:7/13}
+.qcard{background:var(--slate);color:var(--white);padding:36px;border-radius:3px;border-top:6px solid var(--orange)}
+.qcard h3{font-size:22px;margin-bottom:20px}
+.qcard li{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line-d);color:var(--muted-d)}
+.qcard li::before{content:"";flex:none;width:12px;height:12px;margin-top:8px;border:2px solid var(--orange);transform:rotate(45deg)}
+.qcard li strong{color:var(--white);font-weight:600}
+.qcard .actions{margin-top:28px}
+
+/* band */
+.band{background:var(--orange);color:var(--slate);padding:clamp(56px,7vw,88px) 0}
+.band .bg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px}
+.band h2{font-size:clamp(32px,4.6vw,56px);max-width:18ch}
+.band p{margin-top:12px;font-weight:500;max-width:48ch}
+.band .btn{background:var(--slate);border-color:var(--slate);color:var(--white)}
+.band .btn:hover{background:var(--slate3);border-color:var(--slate3)}
+.band .btn.ghost{background:transparent;color:var(--slate)}
+.band .btn.ghost:hover{background:var(--slate);color:var(--white)}
+
+/* service rows */
+.group{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;padding:clamp(40px,5vw,64px) 0;border-top:2px solid var(--slate)}
+.group:first-of-type{border-top:0;padding-top:0}
+.ghead{grid-column:span 4}
+.ghead h2{font-size:clamp(30px,3.4vw,42px)}
+.ghead p{margin-top:12px;color:var(--muted);max-width:30ch}
+.rows{grid-column:span 8}
+.row{display:grid;grid-template-columns:48px 1fr auto;gap:8px 24px;align-items:baseline;padding:24px 16px;border-bottom:1px solid var(--line);transition:background .3s var(--e),transform .3s var(--e)}
+.row:hover{background:var(--white);transform:translateX(6px)}
+.row .i{font-family:var(--head);font-weight:900;font-size:14px;color:var(--orange-d);letter-spacing:.1em}
+.row h3{font-size:22px}
+.row p{grid-column:2;color:var(--muted);font-size:16px;max-width:52ch}
+.tag{grid-column:3;grid-row:1;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--slate);padding:6px 12px;border-radius:99px;white-space:nowrap}
+
+/* about */
+.about2{display:grid;grid-template-columns:repeat(12,1fr);gap:48px;align-items:start}
+.about2 .big{grid-column:span 7;font-family:var(--head);font-weight:800;font-size:clamp(28px,3.6vw,46px);line-height:1.12;letter-spacing:-.02em;padding-bottom:.1em}
+.about2 .big em{font-style:normal;color:var(--orange-d)}
+.about2 .txt{grid-column:8/13;display:grid;gap:20px;color:var(--muted)}
+.ico{width:48px;height:48px;color:var(--orange-d);margin-bottom:8px}
+.card.d .ico{color:var(--orange)}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;align-items:stretch}
+.visit{grid-column:span 5;background:var(--slate);color:var(--white);padding:clamp(28px,4vw,44px);border-radius:3px;border-top:6px solid var(--orange)}
+.visit h2{font-size:32px;margin-bottom:24px}
+.visit dl{margin:0;display:grid;gap:22px}
+.visit dt{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.visit dd{margin:0;font-size:18px;line-height:1.5}
+.visit dd a{text-decoration:none;font-weight:600}
+.hours{display:grid;gap:6px}
+.hours div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line-d);padding-bottom:6px;font-size:17px}
+.hours span:last-child{color:var(--muted-d);text-align:right}
+.visit .actions{margin-top:32px}
+.map{grid-column:span 7;min-height:440px;border-radius:3px;overflow:hidden;border:1px solid var(--line);background:var(--sand)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:grayscale(.35) contrast(1.05)}
+
+/* footer */
+.foot{background:var(--slate);color:var(--white);padding:72px 0 32px;border-top:6px solid var(--orange)}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot h4{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.foot p,.foot li{color:var(--muted-d);font-size:15px;line-height:1.7}
+.foot a{text-decoration:none}
+.foot li a{display:inline-block;padding:4px 0;color:var(--white)}
+.foot li a:hover,.foot p a:hover{color:var(--orange)}
+.foot .brand{margin-bottom:16px}
+.fbottom{margin-top:56px;padding-top:24px;border-top:1px solid var(--line-d);color:var(--muted-d);font-size:14px}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--e),transform .8s var(--e);transition-delay:calc(var(--d,0)*90ms)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.done{transition:transform .35s var(--e),box-shadow .35s var(--e),border-color .35s var(--e),background .3s var(--e);transition-delay:0s}
+
+/* responsive */
+@media (max-width:1020px){
+  .nav ul,.nav>.btn{display:none}
+  .burger{display:block}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .hcopy,.hart{grid-column:1/-1}
+  .hart{max-width:480px;margin:16px auto 0;width:100%}
+  .chip{left:8px}
+  .quote .qc,.quote .qk{grid-column:1/-1}
+  .ghead,.rows{grid-column:1/-1}
+  .about2 .big,.about2 .txt{grid-column:1/-1}
+  .visit,.map{grid-column:1/-1}
+  .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .fgrid{grid-template-columns:1fr}
+  .fact,.fact+.fact{padding:20px 0;border-left:0}
+  .fact+.fact{border-top:1px solid var(--line)}
+  .grid3,.grid4,.tiles{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:28px 0 8px;border-left:0}
+  .step+.step{border-top:1px solid var(--line)}
+  .row{grid-template-columns:36px 1fr;padding:22px 4px}
+  .tag{grid-column:2;grid-row:auto;justify-self:start;margin-top:8px}
+  .fcols{grid-template-columns:1fr}
+  .actions .btn{width:100%;justify-content:space-between}
+  .map,.map iframe{min-height:340px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .curtain{display:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cm">West End Floor Supplies<i></i></div></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap hbar">
+    <a class="brand" href="#/" aria-label="West End Floor Supplies, home"><span class="mark" aria-hidden="true"></span><span>West End<b>Floor Supplies</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a class="lnk" href="#/">Home</a></li>
+        <li><a class="lnk" href="#/services">Services</a></li>
+        <li><a class="lnk" href="#/about">About</a></li>
+        <li><a class="lnk" href="#/contact">Contact</a></li>
+      </ul>
+      <a class="btn sm" href="tel:+12122229115">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="panel" id="panel" aria-label="Menu">
+  <a class="lnk" href="#/">Home</a>
+  <a class="lnk" href="#/services">Services</a>
+  <a class="lnk" href="#/about">About</a>
+  <a class="lnk" href="#/contact">Contact</a>
+  <a class="btn" href="tel:+12122229115">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+  <p class="pmeta">57 West 106th Street, New York, NY 10025<br>Mon&ndash;Fri 7:00 AM&ndash;4:30 PM &middot; Sat 7:00 AM&ndash;12:00 PM</p>
+</div>
+
+<div id="main">
+
+<!-- HOME -->
+<main class="page is-active" data-page="home" aria-labelledby="h-home">
+  <section class="hero">
+    <div class="wrap hgrid">
+      <div class="hcopy">
+        <p class="eyebrow reveal">Contractor flooring supply &middot; West 106th Street</p>
+        <h1 id="h-home" tabindex="-1" class="reveal" style="--d:1">Stocked for <em>the job.</em></h1>
+        <p class="lead reveal" style="--d:2">West End Floor Supplies is the contractor's source for prefinished, unfinished, solid and engineered hardwood and luxury vinyl, with the sanding, installation and finishing supplies to go with it.</p>
+        <div class="actions reveal" style="--d:3">
+          <a class="btn" href="tel:+12122229115">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="#/services">See what we stock <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="hart reveal" style="--d:2" aria-hidden="true">
+        <div class="plank">
+          <svg viewBox="0 0 480 600" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <pattern id="pl" width="240" height="120" patternUnits="userSpaceOnUse">
+                <rect x="0" y="0" width="150" height="24" fill="#b57c46"/><rect x="150" y="0" width="90" height="24" fill="#9a6736"/>
+                <rect x="0" y="24" width="60" height="24" fill="#a8723c"/><rect x="60" y="24" width="180" height="24" fill="#c68d52"/>
+                <rect x="0" y="48" width="200" height="24" fill="#9a6736"/><rect x="200" y="48" width="40" height="24" fill="#b57c46"/>
+                <rect x="0" y="72" width="110" height="24" fill="#c68d52"/><rect x="110" y="72" width="130" height="24" fill="#a8723c"/>
+                <rect x="0" y="96" width="30" height="24" fill="#b57c46"/><rect x="30" y="96" width="210" height="24" fill="#8f5f31"/>
+                <g fill="none" stroke="#2a1a0c" stroke-opacity=".38" stroke-width="1.5">
+                  <path d="M0 24H240M0 48H240M0 72H240M0 96H240M0 120H240"/>
+                  <path d="M150 0V24M60 24V48M200 48V72M110 72V96M30 96V120"/>
+                </g>
+                <g stroke="#fff" stroke-opacity=".07" stroke-width="1"><path d="M10 12H120M80 36H220M20 60H150M130 84H230M60 108H190"/></g>
+              </pattern>
+              <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+              </linearGradient>
+              <pattern id="tk" width="20" height="48" patternUnits="userSpaceOnUse">
+                <path d="M1 0V22M11 0V12" stroke="#1b252d" stroke-width="2"/>
+              </pattern>
+            </defs>
+            <rect width="480" height="600" fill="url(#pl)"/>
+            <rect width="480" height="600" fill="url(#sh)"/>
+            <rect x="0" y="500" width="480" height="48" fill="#ff6b14"/>
+            <rect x="0" y="500" width="480" height="48" fill="url(#tk)"/>
+            <rect x="0" y="548" width="480" height="52" fill="#1b252d" fill-opacity=".35"/>
+          </svg>
+        </div>
+        <div class="chip">Prefinished &middot; Unfinished<small>Solid &middot; Engineered &middot; Vinyl</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Store facts">
+    <div class="wrap fgrid">
+      <div class="fact"><span>Address</span><strong>57 West 106th Street<br>New York, NY 10025</strong></div>
+      <div class="fact"><span>Hours</span><strong>Mon&ndash;Fri 7:00 AM&ndash;4:30 PM<br>Sat 7:00 AM&ndash;12:00 PM</strong></div>
+      <div class="fact"><span>Phone</span><a href="tel:+12122229115">+1 212-222-9115</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="shead">
+        <div><p class="eyebrow reveal">What we do</p><h2 class="h2 reveal" style="--d:1">Flooring, tools and the supplies between them.</h2></div>
+        <a class="tlink reveal" style="--d:2" href="#/services">All services <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid4">
+        <article class="card reveal" style="--d:0"><span class="num">01</span><h3>Hardwood flooring</h3><p>Prefinished, unfinished, solid and engineered boards for the job in front of you.</p></article>
+        <article class="card reveal" style="--d:1"><span class="num">02</span><h3>Vinyl, laminate, tile &amp; stone</h3><p>Luxury vinyl plank, laminate, tile and natural stone for floors beyond wood.</p></article>
+        <article class="card reveal" style="--d:2"><span class="num">03</span><h3>Install &amp; finish supplies</h3><p>Sanding, installation and finishing supplies from trusted flooring manufacturers.</p></article>
+        <article class="card reveal" style="--d:3"><span class="num">04</span><h3>Tool &amp; machine repair</h3><p>A full repair service so your tools and machines get back to work.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="shead">
+        <div><p class="eyebrow reveal">The range</p><h2 class="h2 reveal" style="--d:1">Pick your surface.</h2></div>
+        <p class="lead reveal" style="--d:2">From classic boards to stone and tile, ask the counter what fits your project.</p>
+      </div>
+      <div class="tiles">
+        <figure class="tile reveal" style="--d:0"><div class="tex t-solid" aria-hidden="true"></div><figcaption><b>Hardwood</b><span>01</span></figcaption></figure>
+        <figure class="tile reveal" style="--d:1"><div class="tex t-eng" aria-hidden="true"></div><figcaption><b>Engineered</b><span>02</span></figcaption></figure>
+        <figure class="tile reveal" style="--d:2"><div class="tex t-lvp" aria-hidden="true"></div><figcaption><b>Luxury vinyl plank</b><span>03</span></figcaption></figure>
+        <figure class="tile reveal" style="--d:0"><div class="tex t-lam" aria-hidden="true"></div><figcaption><b>Laminate</b><span>04</span></figcaption></figure>
+        <figure class="tile reveal" style="--d:1"><div class="tex t-tile" aria-hidden="true"></div><figcaption><b>Tile</b><span>05</span></figcaption></figure>
+        <figure class="tile reveal" style="--d:2"><div class="tex t-stone" aria-hidden="true"></div><figcaption><b>Marble &amp; stone</b><span>06</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow reveal">What to expect</p>
+      <h2 class="h2 reveal" style="--d:1" >Get in, get out, get onto the job.</h2>
+      <div class="steps" style="margin-top:56px">
+        <div class="step reveal" style="--d:0"><div class="n">1</div><h3>Tell us the job</h3><p>Call or stop by with the scope: the floor type, the space and your timeline.</p></div>
+        <div class="step reveal" style="--d:1"><div class="n">2</div><h3>Get straight advice</h3><p>Our counter team talks flooring products, tools and supplies and points you to the right ones.</p></div>
+        <div class="step reveal" style="--d:2"><div class="n">3</div><h3>Load up and go</h3><p>Pick up what you need quickly and get back to work. Ask us about delivery.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand" id="quote">
+    <div class="wrap quote">
+      <div class="qc">
+        <p class="eyebrow reveal">Request a quote</p>
+        <h2 class="h2 reveal" style="--d:1">Tell us the job. We'll tell you what it takes.</h2>
+        <p class="lead reveal" style="--d:2" >Pricing depends on the material and the project, so we quote it with you. The fastest way is a call.</p>
+        <div class="actions reveal" style="--d:3"><a class="btn dark" href="tel:+12122229115">Call for a quote <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+      <div class="qk reveal" style="--d:2">
+        <div class="qcard">
+          <h3>Have these ready</h3>
+          <ul>
+            <li><span><strong>The floor you have in mind.</strong> Hardwood, vinyl, laminate, tile or stone.</span></li>
+            <li><span><strong>The size of the space.</strong> A rough measurement is a good start.</span></li>
+            <li><span><strong>Your tools and supplies list.</strong> Sanding, installation and finishing.</span></li>
+            <li><span><strong>Your timeline.</strong> So we can plan around your schedule.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap bg">
+      <div><h2>Your next floor starts on West 106th.</h2><p>Open Monday to Friday from 7:00 AM and Saturday mornings.</p></div>
+      <div class="actions" style="margin:0"><a class="btn" href="tel:+12122229115">Call now <span class="arr" aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="#/contact">Visit the shop <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main class="page" data-page="services" aria-labelledby="h-services">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1 id="h-services" tabindex="-1">Everything for the floor.</h1>
+      <p class="lead">Flooring materials, the tools and supplies to install and finish them, and repair for the machines you rely on. Ask in shop for availability and pricing.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="group">
+        <div class="ghead reveal"><h2>Hardwood</h2><p>Boards for every kind of project.</p></div>
+        <div class="rows">
+          <article class="row reveal"><span class="i">01</span><h3>Prefinished hardwood</h3><span class="tag">Ask in shop</span><p>Factory-finished boards that are ready to install.</p></article>
+          <article class="row reveal" style="--d:1"><span class="i">02</span><h3>Unfinished hardwood</h3><span class="tag">Ask in shop</span><p>Raw boards you sand and finish on site to suit the job.</p></article>
+          <article class="row reveal" style="--d:2"><span class="i">03</span><h3>Solid hardwood</h3><span class="tag">Ask in shop</span><p>Traditional solid boards, made to be sanded and refinished over time.</p></article>
+          <article class="row reveal" style="--d:3"><span class="i">04</span><h3>Engineered hardwood</h3><span class="tag">Ask in shop</span><p>Layered construction with a real wood surface for versatile installs.</p></article>
+        </div>
+      </div>
+      <div class="group">
+        <div class="ghead reveal"><h2>Vinyl, laminate, tile &amp; stone</h2><p>Hard surfaces beyond wood.</p></div>
+        <div class="rows">
+          <article class="row reveal"><span class="i">05</span><h3>Luxury vinyl plank</h3><span class="tag">Ask in shop</span><p>Durable plank flooring in a wide range of looks.</p></article>
+          <article class="row reveal" style="--d:1"><span class="i">06</span><h3>Laminate</h3><span class="tag">Ask in shop</span><p>Practical laminate flooring for everyday spaces.</p></article>
+          <article class="row reveal" style="--d:2"><span class="i">07</span><h3>Tile</h3><span class="tag">Ask in shop</span><p>Tile flooring for floors that need to stand up to use.</p></article>
+          <article class="row reveal" style="--d:3"><span class="i">08</span><h3>Marble &amp; natural stone</h3><span class="tag">Ask in shop</span><p>Natural stone for projects that call for a premium finish.</p></article>
+        </div>
+      </div>
+      <div class="group">
+        <div class="ghead reveal"><h2>Tools, supplies &amp; repair</h2><p>What the crew needs from first cut to final coat.</p></div>
+        <div class="rows">
+          <article class="row reveal"><span class="i">09</span><h3>Sanding supplies</h3><span class="tag">Ask in shop</span><p>Sanding supplies and tools from leading flooring manufacturers.</p></article>
+          <article class="row reveal" style="--d:1"><span class="i">10</span><h3>Installation supplies</h3><span class="tag">Ask in shop</span><p>The supplies and tools to install flooring properly.</p></article>
+          <article class="row reveal" style="--d:2"><span class="i">11</span><h3>Finishing supplies</h3><span class="tag">Ask in shop</span><p>Finishing products and supplies for a clean, finished floor.</p></article>
+          <article class="row reveal" style="--d:3"><span class="i">12</span><h3>Floor care</h3><span class="tag">Ask in shop</span><p>Cleaners, spray mops and microfiber pads for hardwood, vinyl, stone and tile floors.</p></article>
+          <article class="row reveal" style="--d:4"><span class="i">13</span><h3>Tool &amp; machine repair</h3><span class="tag">Ask in shop</span><p>A full repair service for your tools and machines.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap bg">
+      <div><h2>Not sure what the job needs?</h2><p>Call the counter and talk it through.</p></div>
+      <div class="actions" style="margin:0"><a class="btn" href="tel:+12122229115">Call now <span class="arr" aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="#/contact">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main class="page" data-page="about" aria-labelledby="h-about">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1 id="h-about" tabindex="-1">A flooring supplier built around the trade.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap about2">
+      <p class="big reveal">West End Floor Supplies is the <em>contractor's source</em> for hardwood, luxury vinyl and the supplies to install and finish them.</p>
+      <div class="txt reveal" style="--d:1">
+        <p>We are a flooring supply store at 57 West 106th Street in New York. We stock prefinished, unfinished, solid and engineered hardwood, luxury vinyl, laminate, tile and natural stone.</p>
+        <p>Alongside the materials, we carry sanding, installation and finishing supplies and tools, and we repair tools and machines. Whether you are a contractor or taking on a floor yourself, the aim is the same: the right product, fast.</p>
+        <a class="tlink" href="#/services">See the full range <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <p class="eyebrow reveal">Our approach</p>
+      <h2 class="h2 reveal" style="--d:1;margin-bottom:56px;max-width:18ch">What to expect when you walk in.</h2>
+      <div class="grid3">
+        <article class="card d reveal" style="--d:0">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 38V14l16-8 16 8v24"/><path d="M18 38V24h12v14"/></svg>
+          <h3>Knowledgeable advice</h3><p>Talk to people who understand flooring products, tools and supplies and can point you to the right ones.</p></article>
+        <article class="card d reveal" style="--d:1">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="26" r="16"/><path d="M24 14v12l8 5"/></svg>
+          <h3>Quick service</h3><p>Built for people on a clock. Get what you need and get onto the job.</p></article>
+        <article class="card d reveal" style="--d:2">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 18l18-10 18 10-18 10z"/><path d="M6 26l18 10 18-10"/><path d="M6 34l18 10 18-10"/></svg>
+          <h3>Stocked and serviced</h3><p>Flooring, installation and finishing supplies under one roof, plus repair for your tools and machines.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap bg">
+      <div><h2>Come see what's on the shelves.</h2><p>57 West 106th Street, New York.</p></div>
+      <div class="actions" style="margin:0"><a class="btn" href="tel:+12122229115">Call now <span class="arr" aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="#/contact">Hours &amp; directions <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main class="page" data-page="contact" aria-labelledby="h-contact">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 id="h-contact" tabindex="-1">Visit the shop or call ahead.</h1>
+      <p class="lead">Call for a quote, ask about a product, or stop by during opening hours.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap cgrid">
+      <div class="visit reveal">
+        <h2>Visit us</h2>
+        <dl>
+          <div><dt>Address</dt><dd>57 West 106th Street<br>New York, NY 10025</dd></div>
+          <div><dt>Hours</dt><dd class="hours">
+            <div><span>Monday&ndash;Friday</span><span>7:00 AM &ndash; 4:30 PM</span></div>
+            <div><span>Saturday</span><span>7:00 AM &ndash; 12:00 PM</span></div>
+            <div><span>Sunday</span><span>Closed</span></div>
+          </dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+12122229115">+1 212-222-9115</a></dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="tel:+12122229115">Call now <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=57+West+106th+Street%2C+New+York%2C+NY+10025" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="map reveal" style="--d:1">
+        <iframe title="Map showing West End Floor Supplies at 57 West 106th Street, New York" src="https://maps.google.com/maps?q=57%20West%20106th%20Street%2C%20New%20York%2C%20NY%2010025&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand" style="padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)">
+    <div class="wrap quote">
+      <div class="qc">
+        <p class="eyebrow reveal">Request a quote</p>
+        <h2 class="h2 reveal" style="--d:1">Call with the details of the job.</h2>
+        <div class="actions reveal" style="--d:2"><a class="btn dark" href="tel:+12122229115">Call for a quote <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+      <div class="qk reveal" style="--d:2">
+        <div class="qcard">
+          <h3>Helpful to mention</h3>
+          <ul>
+            <li><span><strong>Floor type</strong> and the look you want.</span></li>
+            <li><span><strong>Approximate size</strong> of the space.</span></li>
+            <li><span><strong>Tools or supplies</strong> you need alongside.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span><span>West End<b>Floor Supplies</b></span></a>
+        <p>The contractor's source for flooring, tools and supplies.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>57 West 106th Street<br>New York, NY 10025</p>
+        <p style="margin-top:12px"><a href="tel:+12122229115">+1 212-222-9115</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Mon&ndash;Fri: 7:00 AM &ndash; 4:30 PM<br>Sat: 7:00 AM &ndash; 12:00 PM<br>Sun: Closed</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/services">Services</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">This is a free preview website made for West End Floor Supplies.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var NAME = 'West End Floor Supplies';
+  var TITLES = { home: 'Home', services: 'Services', about: 'About', contact: 'Contact' };
+  var ROUTES = { '': 'home', '/': 'home', '/services': 'services', '/about': 'about', '/contact': 'contact' };
+  var pages = document.querySelectorAll('[data-page]');
+  var header = document.getElementById('siteHeader');
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('panel');
+  var first = true;
+
+  function currentKey() {
+    var h = (location.hash || '').replace(/^#/, '');
+    return ROUTES.hasOwnProperty(h) ? ROUTES[h] : 'home';
+  }
+
+  function closeMenu(returnFocus) {
+    panel.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open menu');
+    document.body.classList.remove('lock');
+    if (returnFocus) { burger.focus(); }
+  }
+  function openMenu() {
+    panel.classList.add('open');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Close menu');
+    document.body.classList.add('lock');
+    var firstLink = panel.querySelector('a');
+    if (firstLink) { firstLink.focus(); }
+  }
+  burger.addEventListener('click', function () {
+    if (panel.classList.contains('open')) { closeMenu(true); } else { openMenu(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!panel.classList.contains('open')) { return; }
+    if (e.key === 'Escape') { closeMenu(true); return; }
+    if (e.key === 'Tab') {
+      var items = Array.prototype.slice.call(panel.querySelectorAll('a')).concat([burger]);
+      var idx = items.indexOf(document.activeElement);
+      if (e.shiftKey && idx <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && idx === items.length - 1) { e.preventDefault(); items[0].focus(); }
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1020 && panel.classList.contains('open')) { closeMenu(false); }
+  });
+
+  function route() {
+    var key = currentKey();
+    var active = null;
+    pages.forEach(function (p) {
+      var on = p.getAttribute('data-page') === key;
+      p.classList.toggle('is-active', on);
+      p.classList.remove('enter');
+      if (on) { active = p; }
+    });
+    if (!active) { return; }
+    void active.offsetWidth;
+    active.classList.add('enter');
+    document.title = TITLES[key] + ' | ' + NAME;
+    document.querySelectorAll('.nav a.lnk, .panel a.lnk').forEach(function (a) {
+      var href = a.getAttribute('href');
+      var k = ROUTES[href.replace(/^#/, '')];
+      if (k === key) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
+    });
+    closeMenu(false);
+    window.scrollTo(0, 0);
+    var h = active.querySelector('h1');
+    if (h && !first) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+    first = false;
+    window.setTimeout(observe, 60);
+  }
+
+  /* scroll reveal */
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var el = en.target;
+          el.classList.add('in');
+          io.unobserve(el);
+          window.setTimeout(function () { el.classList.add('done'); }, 1100);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }
+  function observe() {
+    var els = document.querySelectorAll('.reveal:not(.in)');
+    els.forEach(function (el) {
+      if (io) { io.observe(el); } else { el.classList.add('in'); el.classList.add('done'); }
+    });
+  }
+
+  /* header blur on scroll */
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* intro curtain, once per visit */
+  var curtain = document.getElementById('curtain');
+  if (document.documentElement.classList.contains('intro')) {
+    window.setTimeout(function () {
+      curtain.classList.add('done');
+      window.setTimeout(function () { document.documentElement.classList.remove('intro'); }, 800);
+    }, 1000);
+    try { sessionStorage.setItem('wefs-intro', '1'); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
