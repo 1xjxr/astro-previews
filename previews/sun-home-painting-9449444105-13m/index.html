@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painting contractor in North Bergen, NJ | Sun Home Painting</title>
+<meta name="description" content="Sun Home Painting is a painting contractor at 40 74th Street, North Bergen, NJ. Interior and exterior painting, repairs and surface prep. Call +1 646-256-7866.">
+<meta name="theme-color" content="#1d272f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --s9:#141c22;--s8:#1d272f;--s7:#2b3741;--s5:#5c6b77;
+  --wood:#b98a5b;--woodd:#8a5a33;--cream:#f3ede3;--paper:#faf7f2;--sand:#e8dccb;
+  --or:#ff6a13;--ord:#e55a07;--ink:#1a2229;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:'Archivo','Arial Black',Arial,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--head);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;padding-bottom:.08em}
+p{margin:0 0 16px;max-width:65ch}
+[tabindex="-1"]:focus{outline:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:2px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:400;background:var(--or);color:var(--s9);padding:12px 20px;font-weight:600;text-decoration:none;border-radius:4px;transition:top .3s var(--ease)}
+.skip:focus{top:16px}
+.grain{position:fixed;inset:0;z-index:250;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* intro curtain */
+.curtain{position:fixed;inset:0;z-index:300;background:var(--s9);display:none;place-items:center;color:#fff}
+.curtain div{display:flex;align-items:center;gap:16px;font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,5vw,2.5rem);letter-spacing:-.01em;opacity:0;animation:cin .6s var(--ease) .1s forwards}
+.curtain svg{width:44px;height:44px;color:var(--or)}
+html.intro .curtain{display:grid;animation:cout .55s var(--ease) 1s forwards}
+@keyframes cin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes cout{to{transform:translateY(-100%);visibility:hidden}}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;color:#fff;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.hdr.scrolled{background:rgba(20,28,34,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;white-space:nowrap}
+.mark svg{width:32px;height:32px;color:var(--or)}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.lnk{position:relative;text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 0}
+.nav a.lnk::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a.lnk:hover::after,.nav a.lnk[aria-current="page"]::after{transform:scaleX(1)}
+.burger{display:none;width:48px;height:48px;border:0;background:transparent;color:#fff;cursor:pointer;position:relative;border-radius:50%}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:23px;transform:rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:90;background:var(--s9);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:96px 24px 40px;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+.panel.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.panel a.pl{font-family:var(--head);font-weight:800;font-size:clamp(2rem,9vw,3rem);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center}
+.panel a.pl[aria-current="page"]{color:var(--or)}
+.panel .btn{margin-top:32px;align-self:flex-start}
+body.lock{overflow:hidden}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 28px;border-radius:4px;font-family:var(--body);font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.btn::after{content:"\2192";content:"\2192" / "";transition:transform .35s var(--ease)}
+.btn:hover::after{transform:translateX(6px)}
+.btn-or{background:var(--or);color:var(--s9)}
+.btn-or:hover{background:#ff8238}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--s8);color:#fff}
+.btn-dark:hover{background:var(--s7)}
+.btn-line{border-color:var(--s8);color:var(--s8)}
+.btn-line:hover{background:var(--s8);color:#fff}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:.95rem}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+
+/* pages */
+.is-hidden{display:none!important}
+.page-enter{animation:pin .35s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:24px}
+.eyebrow::before{content:"";width:32px;height:3px;background:currentColor}
+.sec{padding:112px 0}
+.dark{background:var(--s8);color:#fff}
+.dark p{color:rgba(255,255,255,.78)}
+.cream{background:var(--cream)}
+h2.big{font-size:clamp(2.25rem,5vw,3.75rem)}
+.lead{font-size:1.2rem;line-height:1.6}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.sechead h2{margin:0}
+.tlink{display:inline-flex;gap:8px;font-weight:600;text-decoration:none;position:relative;padding-bottom:4px}
+.tlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--or);transform:scaleX(.3);transform-origin:left;transition:transform .4s var(--ease)}
+.tlink:hover::after{transform:scaleX(1)}
+
+/* hero */
+.hero{position:relative;background:var(--s8);color:#fff;padding:160px 0 96px;overflow:hidden;background-image:linear-gradient(135deg,rgba(255,255,255,.035) 25%,transparent 25% 50%,rgba(255,255,255,.035) 50% 75%,transparent 75%);background-size:48px 48px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--or) 0 48px,var(--wood) 48px 96px)}
+.hero .wrap{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(3.5rem,9vw,6.875rem);line-height:1;letter-spacing:-.035em;padding-bottom:.12em;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p.lead{color:rgba(255,255,255,.8);max-width:50ch}
+.art{width:100%;max-width:460px;justify-self:end}
+.paint-sweep{transform-box:fill-box;transform-origin:left;animation:sweep 1.6s var(--ease) .5s both}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.roller{animation:roll 1.6s var(--ease) .5s both}
+@keyframes roll{from{transform:translateX(-190px)}to{transform:none}}
+
+/* facts */
+.facts{background:var(--woodd);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:32px 24px;border-left:1px solid rgba(255,255,255,.22)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffd9bd;margin-bottom:4px}
+.fact span,.fact a{font-weight:500;font-size:1.05rem}
+.fact a{text-decoration:none;border-bottom:2px solid var(--or)}
+
+/* cards */
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid rgba(26,34,41,.12);border-radius:6px;padding:32px 28px;position:relative;transition:translate .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.card:hover{translate:0 -6px;box-shadow:0 20px 40px -20px rgba(20,28,34,.35);border-color:var(--or)}
+.card .n{font-family:var(--head);font-weight:800;color:var(--or);font-size:.95rem;letter-spacing:.08em;display:block;margin-bottom:24px}
+.card h3{font-size:1.4rem;margin-bottom:8px}
+.card p{font-size:.98rem;color:var(--s5);margin-bottom:20px}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--woodd);color:var(--woodd);border-radius:100px}
+.card .bar{position:absolute;left:0;top:0;height:4px;width:48px;background:var(--or);transition:width .5s var(--ease)}
+.card:hover .bar{width:100%}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tile{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.1);transition:translate .4s var(--ease)}
+.tile:hover{translate:0 -6px}
+.tile::before,.tile::after{content:"";position:absolute;z-index:-1}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 16px;background:linear-gradient(transparent,rgba(10,15,19,.9));display:flex;justify-content:space-between;align-items:flex-end;gap:12px;color:#fff}
+.tile .cap strong{font-family:var(--head);font-size:1.15rem;font-weight:800}
+.tile .cap small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-weight:600}
+.t1{background:linear-gradient(#d8ccb8 0 74%,#7a4f2c 74%)}
+.t1::before{right:0;top:0;width:38%;height:74%;background:var(--or)}
+.t1::after{left:12%;top:14%;width:26%;height:34%;background:var(--s7);border:6px solid var(--cream)}
+.t2{background:linear-gradient(var(--s7) 0 47%,var(--sand) 47% 50%,var(--s7) 50%)}
+.t2::before{left:8%;right:8%;top:10%;height:30%;background:repeating-linear-gradient(90deg,var(--wood) 0 calc(25% - 4px),transparent calc(25% - 4px) 25%)}
+.t2::after{left:8%;right:8%;top:56%;height:26%;background:repeating-linear-gradient(90deg,var(--woodd) 0 calc(33.33% - 4px),transparent calc(33.33% - 4px) 33.33%)}
+.t3{background-color:#cfd8dc;background-image:linear-gradient(#9fb0b8 2px,transparent 2px),linear-gradient(90deg,#9fb0b8 2px,transparent 2px);background-size:36px 36px}
+.t3::before{left:14%;right:14%;bottom:24%;height:28%;background:var(--paper);border:3px solid var(--s5);border-radius:8px 8px 44px 44px}
+.t3::after{left:46%;width:8%;top:22%;height:14%;background:var(--or);border-radius:4px}
+.t4{background:repeating-linear-gradient(180deg,var(--woodd) 0 22px,#6e4425 22px 24px)}
+.t4::before{left:0;right:0;top:0;height:14%;background:var(--s9)}
+.t4::after{left:40%;width:20%;bottom:0;height:52%;background:var(--or);border:4px solid var(--cream);border-bottom:0}
+.t5{background:var(--sand)}
+.t5::before{left:30%;right:30%;top:10%;bottom:0;background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) 50% 12%/64% 34% no-repeat,linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) 50% 82%/64% 36% no-repeat,var(--s7);border:10px solid var(--or);border-bottom:0}
+.t6{background:var(--sand)}
+.t6::before{left:10%;top:50%;width:80%;height:3px;background:var(--s5);transform:rotate(-14deg)}
+.t6::after{left:34%;top:22%;width:32%;height:40%;background:var(--paper);border:3px dashed var(--or)}
+.note{margin-top:24px;font-size:.9rem;color:rgba(255,255,255,.6)}
+
+/* steps */
+.steps{counter-reset:s}
+.step{border-top:3px solid var(--s8);padding-top:24px}
+.step .n{font-family:var(--head);font-weight:900;font-size:4.5rem;line-height:1;color:var(--or);display:block;margin-bottom:16px;padding-bottom:.06em}
+.step h3{font-size:1.5rem}
+
+/* quote */
+.quote{background:var(--s7);color:#fff;position:relative;overflow:hidden}
+.quote::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,106,19,.14)}
+.quote .wrap{position:relative;display:grid;grid-template-columns:6fr 5fr;gap:64px;align-items:center}
+.quote p{color:rgba(255,255,255,.82)}
+.check{background:var(--cream);color:var(--ink);border-radius:6px;padding:32px;border-top:6px solid var(--or)}
+.check h3{font-size:1.3rem}
+.check ul{list-style:none;margin:0;padding:0}
+.check li{display:flex;gap:16px;padding:14px 0;border-top:1px solid rgba(26,34,41,.14);font-size:.98rem}
+.check li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border:2px solid var(--or);border-radius:3px;background:linear-gradient(var(--or),var(--or)) center/8px 8px no-repeat}
+
+/* page header */
+.phead{background:var(--s8);color:#fff;padding:176px 0 80px;position:relative;overflow:hidden;background-image:linear-gradient(135deg,rgba(255,255,255,.035) 25%,transparent 25% 50%,rgba(255,255,255,.035) 50% 75%,transparent 75%);background-size:48px 48px}
+.phead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--or) 0 48px,var(--wood) 48px 96px)}
+.phead h1{font-size:clamp(3.25rem,8vw,5.75rem);line-height:1.02;letter-spacing:-.035em;padding-bottom:.12em;margin-bottom:16px}
+.phead p{color:rgba(255,255,255,.8);font-size:1.2rem}
+.group{margin-bottom:72px}
+.group:last-child{margin-bottom:0}
+.group h2{font-size:1.9rem;display:flex;align-items:center;gap:16px;margin-bottom:32px}
+.group h2::after{content:"";flex:1;height:1px;background:rgba(26,34,41,.2)}
+.row{display:grid;grid-template-columns:48px 1fr auto;gap:24px;align-items:start;padding:28px 0;border-bottom:1px solid rgba(26,34,41,.14);transition:padding .4s var(--ease),background .4s var(--ease)}
+.row:hover{padding-left:16px;background:rgba(255,106,19,.06)}
+.row .n{font-family:var(--head);font-weight:800;color:var(--or)}
+.row h3{font-size:1.35rem;margin-bottom:4px}
+.row p{margin:0;color:var(--s5);font-size:.98rem}
+
+/* about + contact */
+.split{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:start}
+.split h2{margin-bottom:0}
+.vc h3{font-size:1.35rem}
+.vc .ic{width:48px;height:48px;border-radius:50%;background:var(--s8);color:var(--or);display:grid;place-items:center;margin-bottom:24px}
+.vc .ic svg{width:24px;height:24px}
+.visit{background:var(--s8);color:#fff;border-radius:6px;padding:40px;border-top:6px solid var(--or)}
+.visit h2{font-size:1.8rem}
+.visit dl{margin:0 0 32px}
+.visit dt{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-top:24px}
+.visit dd{margin:4px 0 0;font-size:1.1rem}
+.visit table{border-collapse:collapse;width:100%;max-width:340px}
+.visit td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.visit td:last-child{text-align:right}
+.visit a.pn{text-decoration:none;border-bottom:2px solid var(--or)}
+.map{margin-top:24px;border-radius:6px;overflow:hidden;border:1px solid rgba(26,34,41,.18);background:var(--sand)}
+.map iframe{display:block;width:100%;height:440px;border:0}
+.cta{background:var(--or);color:var(--s9);padding:80px 0}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cta h2{font-size:clamp(2rem,4vw,3rem);margin:0;max-width:18ch}
+.cta p{margin:8px 0 0}
+
+/* footer */
+.ftr{background:var(--s9);color:rgba(255,255,255,.75);padding:80px 0 32px;font-size:.95rem}
+.ftr .cols{display:grid;grid-template-columns:5fr 3fr 4fr;gap:48px}
+.ftr h4{font-family:var(--body);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
+.ftr .mark{color:#fff;margin-bottom:16px}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr li{margin-bottom:8px}
+.ftr a{text-decoration:none;background:linear-gradient(var(--or),var(--or)) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease),color .3s;padding-bottom:2px}
+.ftr a:hover{background-size:100% 2px;color:#fff}
+.ftr .fine{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem;color:rgba(255,255,255,.55)}
+
+/* reveal */
+html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease) var(--d,0ms),transform .8s var(--ease) var(--d,0ms),translate .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease),padding .4s var(--ease),background .4s var(--ease)}
+html.js .reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1020px){
+  .nav .lnk,.nav .btn{display:none}
+  .burger{display:block}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap,.quote .wrap,.split{grid-template-columns:1fr;gap:48px}
+  .art{justify-self:start;max-width:380px}
+  .tiles,.g3{grid-template-columns:repeat(2,1fr)}
+  .ftr .cols{grid-template-columns:1fr 1fr}
+  .ftr .cols>div:first-child{grid-column:1/-1}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .sec{padding:72px 0}
+  .hero{padding:128px 0 72px}
+  .phead{padding:136px 0 56px}
+  .facts .wrap{grid-template-columns:1fr}
+  .fact{border-left:0;border-top:1px solid rgba(255,255,255,.22);padding:20px 0}
+  .fact:first-child{border-top:0}
+  .g4,.g3,.g2,.tiles{grid-template-columns:1fr}
+  .row{grid-template-columns:32px 1fr}
+  .row .tag{grid-column:2;justify-self:start}
+  .visit{padding:28px 24px}
+  .ftr .cols{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:space-between}
+  .cta .btn{width:auto}
+  .map iframe{height:340px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.js .reveal{opacity:1;transform:none}
+  html.intro .curtain{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="currentColor"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6.1 6.1l3.5 3.5M22.4 22.4l3.5 3.5M25.9 6.1l-3.5 3.5M9.6 22.4l-3.5 3.5"/></g></symbol>
+</svg>
+<a class="skip" href="#content" id="skip">Skip to content</a>
+<div class="curtain" aria-hidden="true"><div><svg><use href="#sun"/></svg>Sun Home Painting</div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#/" aria-label="Sun Home Painting, home"><svg aria-hidden="true"><use href="#sun"/></svg>Sun Home Painting</a>
+    <nav class="nav" aria-label="Main">
+      <a class="lnk" href="#/" data-nav="home">Home</a>
+      <a class="lnk" href="#/services" data-nav="services">Services</a>
+      <a class="lnk" href="#/about" data-nav="about">About</a>
+      <a class="lnk" href="#/contact" data-nav="contact">Contact</a>
+      <a class="btn btn-or btn-sm" href="tel:+16462567866">Call now</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Menu">
+  <a class="pl" href="#/" data-nav="home">Home</a>
+  <a class="pl" href="#/services" data-nav="services">Services</a>
+  <a class="pl" href="#/about" data-nav="about">About</a>
+  <a class="pl" href="#/contact" data-nav="contact">Contact</a>
+  <a class="btn btn-or" href="tel:+16462567866">Call now</a>
+</div>
+
+<div id="content">
+
+<!-- HOME -->
+<main data-page="home" id="page-home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Painting contractor &middot; North Bergen, NJ</div>
+        <h1 id="h-home" tabindex="-1">Clean lines. <em>Lasting</em> color.</h1>
+        <p class="lead">Sun Home Painting handles interior and exterior painting, surface prep and repairs, from a single room to the whole house.</p>
+        <div class="btns">
+          <a class="btn btn-or" href="tel:+16462567866">Call now</a>
+          <a class="btn btn-ghost" href="#/services">See services</a>
+        </div>
+      </div>
+      <svg class="art" viewBox="0 0 480 530" aria-hidden="true" focusable="false">
+        <defs><clipPath id="wallclip"><rect x="70" y="210" width="340" height="260"/></clipPath></defs>
+        <rect x="30" y="470" width="420" height="10" fill="#0f171d"/>
+        <rect x="70" y="210" width="340" height="260" fill="#e8dccb"/>
+        <g clip-path="url(#wallclip)"><rect class="paint-sweep" x="70" y="210" width="190" height="260" fill="#ff6a13"/></g>
+        <polygon points="50,215 240,90 430,215" fill="#8a5a33"/>
+        <polygon points="50,215 240,90 240,110 82,215" fill="#b98a5b"/>
+        <rect x="210" y="350" width="60" height="120" fill="#2b3741"/>
+        <circle cx="258" cy="412" r="4" fill="#ff6a13"/>
+        <rect x="100" y="285" width="64" height="64" fill="#2b3741"/>
+        <path d="M132 285v64M100 317h64" stroke="#f3ede3" stroke-width="4"/>
+        <rect x="335" y="285" width="60" height="64" fill="#2b3741"/>
+        <path d="M365 285v64M335 317h60" stroke="#f3ede3" stroke-width="4"/>
+        <g class="roller">
+          <rect x="225" y="222" width="110" height="34" rx="8" fill="#ff6a13" stroke="#141c22" stroke-width="3"/>
+          <path d="M335 239h16v34h-62v18" fill="none" stroke="#cfc6b8" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="281" y="290" width="16" height="84" rx="6" fill="#b98a5b" stroke="#141c22" stroke-width="3"/>
+        </g>
+        <g><rect x="70" y="492" width="64" height="24" fill="#ff6a13"/><rect x="142" y="492" width="64" height="24" fill="#b98a5b"/><rect x="214" y="492" width="64" height="24" fill="#e8dccb"/><rect x="286" y="492" width="64" height="24" fill="#5c6b77"/><rect x="358" y="492" width="52" height="24" fill="#2b3741" stroke="#5c6b77"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Quick facts">
+    <div class="wrap">
+      <div class="fact"><small>Visit</small><span>40 74th Street, North Bergen, NJ 07047</span></div>
+      <div class="fact"><small>Hours</small><span>Mon to Sat, 8:00 am to 5:00 pm</span></div>
+      <div class="fact"><small>Phone</small><a href="tel:+16462567866">(646) 256-7866</a></div>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="sechead reveal">
+        <div><div class="eyebrow">What we do</div><h2 class="big">Painting, done properly.</h2></div>
+        <a class="tlink" href="#/services">All services <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal"><span class="bar"></span><span class="n">01</span><h3>Interior painting</h3><p>Walls, ceilings, trim and doors, with clean edges and a tidy finish.</p><span class="tag">Ask for a quote</span></article>
+        <article class="card reveal"><span class="bar"></span><span class="n">02</span><h3>Exterior painting</h3><p>Siding, trim, porches and fences, prepped and coated to hold up outdoors.</p><span class="tag">Ask for a quote</span></article>
+        <article class="card reveal"><span class="bar"></span><span class="n">03</span><h3>Cabinet refinishing</h3><p>Give kitchen and bath cabinets a fresh, durable finish without a remodel.</p><span class="tag">Ask for a quote</span></article>
+        <article class="card reveal"><span class="bar"></span><span class="n">04</span><h3>Repairs and prep</h3><p>Patching, caulking and sanding so the paint goes on smooth.</p><span class="tag">Ask for a quote</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="sechead reveal">
+        <div><div class="eyebrow">Project types</div><h2 class="big">The kinds of work we take on.</h2></div>
+      </div>
+      <div class="tiles">
+        <figure class="tile t1 reveal" style="margin:0"><figcaption class="cap"><strong>Living spaces</strong><small>Interior</small></figcaption></figure>
+        <figure class="tile t2 reveal" style="margin:0"><figcaption class="cap"><strong>Kitchens and cabinets</strong><small>Interior</small></figcaption></figure>
+        <figure class="tile t3 reveal" style="margin:0"><figcaption class="cap"><strong>Bathrooms</strong><small>Interior</small></figcaption></figure>
+        <figure class="tile t4 reveal" style="margin:0"><figcaption class="cap"><strong>Exteriors</strong><small>Exterior</small></figcaption></figure>
+        <figure class="tile t5 reveal" style="margin:0"><figcaption class="cap"><strong>Doors and trim</strong><small>Detail</small></figcaption></figure>
+        <figure class="tile t6 reveal" style="margin:0"><figcaption class="cap"><strong>Repairs and prep</strong><small>Fix</small></figcaption></figure>
+      </div>
+      <p class="note">Illustrations of project types, not photos of past jobs.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sechead reveal"><div><div class="eyebrow">What to expect</div><h2 class="big">Three simple steps.</h2></div></div>
+      <div class="grid g3 steps">
+        <div class="step reveal"><span class="n">1</span><h3>Tell us about the job</h3><p>Call and describe the rooms or surfaces, the condition they are in and the look you want.</p></div>
+        <div class="step reveal"><span class="n">2</span><h3>Agree the plan</h3><p>Talk through the scope, the colors, the prep needed and the timing before any work starts.</p></div>
+        <div class="step reveal"><span class="n">3</span><h3>Prep, paint, tidy up</h3><p>Surfaces are prepared, coated with care and the space is left clean.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" id="quote">
+    <div class="sec wrap">
+      <div class="reveal">
+        <div class="eyebrow">Request a quote</div>
+        <h2 class="big">Ready to freshen up your space?</h2>
+        <p class="lead">Call us, tell us about the job and ask for a quote. It helps to have a few details ready.</p>
+        <div class="btns">
+          <a class="btn btn-or" href="tel:+16462567866">Call now</a>
+          <a class="btn btn-ghost" href="#/contact">Visit us</a>
+        </div>
+      </div>
+      <div class="check reveal">
+        <h3>Have these ready</h3>
+        <ul>
+          <li>Which rooms or surfaces need painting</li>
+          <li>Rough size and the current condition</li>
+          <li>Colors or finishes you have in mind</li>
+          <li>When you would like the work done</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main data-page="services" id="page-services">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Services</div>
+      <h1 id="h-services" tabindex="-1">What we paint and repair.</h1>
+      <p>Interior, exterior and everything in between that makes a finish last. Every job is quoted on request, so ask and we will talk it through.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="group">
+        <h2 class="reveal">Interior</h2>
+        <div class="row reveal"><span class="n">01</span><div><h3>Walls and ceilings</h3><p>Smooth, even coats in the colors and finishes you choose.</p></div><span class="tag">Ask for a quote</span></div>
+        <div class="row reveal"><span class="n">02</span><div><h3>Trim, doors and baseboards</h3><p>Sharp detail work on the surfaces you touch and see every day.</p></div><span class="tag">Ask for a quote</span></div>
+        <div class="row reveal"><span class="n">03</span><div><h3>Kitchen cabinet refinishing</h3><p>A durable new finish for kitchen and bathroom cabinets.</p></div><span class="tag">Ask for a quote</span></div>
+        <div class="row reveal"><span class="n">04</span><div><h3>Accent walls and color changes</h3><p>Update a single wall or a whole room with a new palette.</p></div><span class="tag">Ask for a quote</span></div>
+      </div>
+      <div class="group">
+        <h2 class="reveal">Exterior</h2>
+        <div class="row reveal"><span class="n">05</span><div><h3>House exteriors</h3><p>Siding and trim painted to protect and refresh the look of the home.</p></div><span class="tag">Ask for a quote</span></div>
+        <div class="row reveal"><span class="n">06</span><div><h3>Porches, decks and fences</h3><p>Painting, staining and sealing for outdoor wood surfaces.</p></div><span class="tag">Ask for a quote</span></div>
+        <div class="row reveal"><span class="n">07</span><div><h3>Doors, shutters and railings</h3><p>A fresh coat on the details that frame the front of the house.</p></div><span class="tag">Ask for a quote</span></div>
+        <div class="row reveal"><span class="n">08</span><div><h3>Power washing and surface prep</h3><p>Cleaning and preparing surfaces so new paint bonds well.</p></div><span class="tag">Ask for a quote</span></div>
+      </div>
+      <div class="group">
+        <h2 class="reveal">Prep and repair</h2>
+        <div class="row reveal"><span class="n">09</span><div><h3>Drywall patching</h3><p>Holes, dents and cracks repaired and sanded flush.</p></div><span class="tag">Ask for a quote</span></div>
+        <div class="row reveal"><span class="n">10</span><div><h3>Caulking and sealing</h3><p>Gaps closed around trim, windows and joints for a clean finish.</p></div><span class="tag">Ask for a quote</span></div>
+        <div class="row reveal"><span class="n">11</span><div><h3>Wallpaper removal</h3><p>Old wallcovering taken off and walls readied for paint.</p></div><span class="tag">Ask for a quote</span></div>
+        <div class="row reveal"><span class="n">12</span><div><h3>Color guidance</h3><p>Talk through colors and finishes before you commit to a can.</p></div><span class="tag">Ask for a quote</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <div><h2>Not sure what your job needs?</h2><p>Call and describe it. We will help you work out the scope.</p></div>
+      <a class="btn btn-dark" href="tel:+16462567866">Call now</a>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main data-page="about" id="page-about">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h1 id="h-about" tabindex="-1">A local painting contractor.</h1>
+      <p>Sun Home Painting is based at 40 74th Street in North Bergen, New Jersey.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap split">
+      <div class="reveal"><div class="eyebrow">What we do</div><h2 class="big">Paint that looks right and lasts.</h2></div>
+      <div class="reveal">
+        <p class="lead">We paint homes, inside and out, and handle the prep and repair work that a good finish depends on.</p>
+        <p>From a single room refresh to a full exterior, the goal is the same: clean lines, even coverage and a space you are happy to come home to. If you are nearby, stop by or give us a call and describe the job.</p>
+        <div class="btns"><a class="btn btn-dark" href="#/services">See services</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="sechead reveal"><div><div class="eyebrow">Our approach</div><h2 class="big">What to expect from good work.</h2></div></div>
+      <div class="grid g3">
+        <article class="card vc reveal"><span class="bar"></span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/></svg></div><h3>Prep comes first</h3><p>Cleaning, sanding, patching and priming are what make paint last, so they get proper time.</p></article>
+        <article class="card vc reveal"><span class="bar"></span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Clear communication</h3><p>You should know the scope, the colors and the timing before the first brush touches a wall.</p></article>
+        <article class="card vc reveal"><span class="bar"></span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></div><h3>A tidy finish</h3><p>Floors and furniture protected, edges crisp and the space left clean when the job is done.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <div><h2>Have a project in mind?</h2><p>Call and tell us about it.</p></div>
+      <a class="btn btn-dark" href="tel:+16462567866">Call now</a>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main data-page="contact" id="page-contact">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h1 id="h-contact" tabindex="-1">Let us talk about your job.</h1>
+      <p>Call, stop by or ask for a quote. We are in North Bergen, NJ.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="visit reveal">
+          <h2>Visit us</h2>
+          <dl>
+            <dt>Address</dt><dd>40 74th Street<br>North Bergen, NJ 07047</dd>
+            <dt>Phone</dt><dd><a class="pn" href="tel:+16462567866">+1 646-256-7866</a></dd>
+            <dt>Hours</dt>
+            <dd><table><tbody>
+              <tr><td>Monday to Saturday</td><td>8:00 am to 5:00 pm</td></tr>
+              <tr><td>Sunday</td><td>Closed</td></tr>
+            </tbody></table></dd>
+          </dl>
+          <div class="btns" style="margin-top:0">
+            <a class="btn btn-or" href="tel:+16462567866">Call now</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=40+74th+Street%2C+North+Bergen%2C+NJ%2C+07047" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+        <div class="check reveal" id="quote-contact">
+          <div class="eyebrow" style="margin-bottom:16px">Request a quote</div>
+          <h3>Tell us about the job</h3>
+          <p>Call and ask for a quote. Having these details ready makes it quick.</p>
+          <ul>
+            <li>Which rooms or surfaces need painting</li>
+            <li>Rough size and the current condition</li>
+            <li>Colors or finishes you have in mind</li>
+            <li>When you would like the work done</li>
+          </ul>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe title="Map showing 40 74th Street, North Bergen, NJ" src="https://maps.google.com/maps?q=40+74th+Street%2C+North+Bergen%2C+NJ%2C+07047&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="mark" href="#/"><svg aria-hidden="true"><use href="#sun"/></svg>Sun Home Painting</a>
+        <p>Painting contractor in North Bergen, New Jersey.</p>
+        <p>40 74th Street, North Bergen, NJ 07047<br><a href="tel:+16462567866">+1 646-256-7866</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/services">Services</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p style="margin-bottom:4px">Monday to Saturday<br>8:00 am to 5:00 pm</p>
+        <p>Sunday: closed</p>
+      </div>
+    </div>
+    <p class="fine">This is a free website preview made for Sun Home Painting.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var doc=document,root=doc.documentElement;
+  root.classList.add('js');
+  var pages=[].slice.call(doc.querySelectorAll('[data-page]'));
+  var navs=[].slice.call(doc.querySelectorAll('[data-nav]'));
+  var hdr=doc.getElementById('hdr'),burger=doc.getElementById('burger'),panel=doc.getElementById('panel');
+  var meta=doc.querySelector('meta[name="description"]');
+  var homeDesc=meta?meta.getAttribute('content'):'';
+  var routes={'':'home','services':'services','about':'about','contact':'contact'};
+  var titles={
+    home:'Painting contractor in North Bergen, NJ | Sun Home Painting',
+    services:'Services | Sun Home Painting',
+    about:'About | Sun Home Painting',
+    contact:'Contact | Sun Home Painting'
+  };
+  var descs={
+    home:homeDesc,
+    services:'Interior and exterior painting, cabinet refinishing, drywall patching and surface prep from Sun Home Painting in North Bergen, NJ.',
+    about:'Sun Home Painting is a painting contractor based at 40 74th Street, North Bergen, NJ. Learn what to expect from our approach.',
+    contact:'Visit or call Sun Home Painting at 40 74th Street, North Bergen, NJ. Open Monday to Saturday, 8:00 am to 5:00 pm. Phone +1 646-256-7866.'
+  };
+  var menuOpen=false;
+
+  function current(){
+    var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');
+    return Object.prototype.hasOwnProperty.call(routes,h)?routes[h]:'home';
+  }
+
+  function setMenu(open,restore){
+    menuOpen=open;
+    panel.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    doc.body.classList.toggle('lock',open);
+    if(open){
+      var f=panel.querySelector('a');
+      if(f){setTimeout(function(){f.focus();},50);}
+    }else if(restore){
+      burger.focus();
+    }
+  }
+  burger.addEventListener('click',function(){setMenu(!menuOpen,true);});
+  doc.addEventListener('keydown',function(e){
+    if(!menuOpen)return;
+    if(e.key==='Escape'){setMenu(false,true);return;}
+    if(e.key==='Tab'){
+      var items=[burger].concat([].slice.call(panel.querySelectorAll('a')));
+      var first=items[0],last=items[items.length-1];
+      if(e.shiftKey&&doc.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&doc.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  }
+  [].slice.call(doc.querySelectorAll('.reveal')).forEach(function(el){
+    var sibs=[].slice.call(el.parentNode.children).filter(function(c){return c.classList.contains('reveal');});
+    var i=sibs.indexOf(el);
+    el.style.setProperty('--d',((i%4)*80)+'ms');
+    if(io){io.observe(el);}else{el.classList.add('in');}
+  });
+
+  var firstRun=true;
+  function route(){
+    var key=current(),cur=null;
+    pages.forEach(function(p){
+      var on=p.getAttribute('data-page')===key;
+      p.classList.remove('page-enter');
+      p.classList.toggle('is-hidden',!on);
+      if(on)cur=p;
+    });
+    doc.title=titles[key];
+    if(meta)meta.setAttribute('content',descs[key]);
+    navs.forEach(function(a){
+      if(a.getAttribute('data-nav')===key){a.setAttribute('aria-current','page');}
+      else{a.removeAttribute('aria-current');}
+    });
+    if(menuOpen)setMenu(false,false);
+    root.style.scrollBehavior='auto';
+    window.scrollTo(0,0);
+    root.style.scrollBehavior='';
+    if(cur){
+      void cur.offsetWidth;
+      cur.classList.add('page-enter');
+      var h=cur.querySelector('h1');
+      if(h){try{h.focus({preventScroll:true});}catch(e){h.focus();}}
+    }
+    firstRun=false;
+    onScroll();
+  }
+
+  function onScroll(){hdr.classList.toggle('scrolled',(window.pageYOffset||root.scrollTop)>24);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('hashchange',route);
+
+  doc.getElementById('skip').addEventListener('click',function(e){
+    e.preventDefault();
+    var cur=doc.querySelector('[data-page]:not(.is-hidden)');
+    var h=cur&&cur.querySelector('h1');
+    if(h){h.focus();}
+  });
+
+  try{
+    if(!sessionStorage.getItem('shp-intro')){
+      sessionStorage.setItem('shp-intro','1');
+      root.classList.add('intro');
+      setTimeout(function(){root.classList.remove('intro');},1700);
+    }
+  }catch(e){}
+
+  route();
+})();
+</script>
+</body>
+</html>
