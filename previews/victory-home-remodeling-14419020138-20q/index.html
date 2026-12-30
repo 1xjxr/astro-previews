@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Victory Home Remodeling</title>
+<meta name="description" content="Victory Home Remodeling on W Century Rd in Paramus, NJ. Kitchen and bath remodeling, additions and repairs. Call 888-204-7510 to request a quote.">
+<meta name="theme-color" content="#151d24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var d=document.documentElement;d.classList.add('js');
+  try{if(!sessionStorage.getItem('vhr_intro')){d.classList.add('intro');}}catch(e){}
+})();
+</script>
+<style>
+:root{
+  --ink:#151d24; --slate:#1f2a33; --slate2:#2b3a46; --line:rgba(255,255,255,.14);
+  --wood:#b98558; --wood-l:#dcc0a0; --cream:#f4efe7; --cream2:#e9e1d4; --text:#222b33;
+  --orange:#ff6a13; --orange-d:#b9440a;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:'Archivo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --body:'Public Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--text);background:var(--cream);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.05;margin:0;letter-spacing:-.02em;padding-bottom:.12em}
+p{margin:0 0 1em;max-width:65ch}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--orange);color:var(--ink);padding:12px 18px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* curtain */
+.curtain{position:fixed;inset:0;z-index:300;background:var(--ink);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:transform .7s var(--ease),opacity .4s}
+.intro .curtain{display:flex}
+.curtain.out{transform:translateY(-100%)}
+.curtain b{font-family:var(--head);font-weight:800;font-size:clamp(28px,6vw,56px);letter-spacing:-.02em;padding-bottom:.1em}
+.curtain span{display:block;width:72px;height:5px;background:var(--orange);transform-origin:left;animation:bar 1s var(--ease) forwards}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;color:#fff;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.hdr.scrolled{background:rgba(21,29,36,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.mark{font-family:var(--head);font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1}
+.mark i{display:inline-block;width:14px;height:14px;background:var(--orange);transform:rotate(45deg)}
+.mark small{display:block;font-family:var(--body);font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:4px}
+.nav{display:flex;gap:32px}
+.nav a,.panel nav a{text-decoration:none;font-weight:500;font-size:15px;position:relative;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.burger{display:none;width:48px;height:48px;background:none;border:1px solid var(--line);color:#fff;cursor:pointer;border-radius:4px;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:#fff;position:relative;transition:transform .3s var(--ease),background .3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:99;background:var(--ink);color:#fff;padding:104px 24px 32px;display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s;overflow-y:auto}
+.panel.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.panel nav{display:flex;flex-direction:column}
+.panel nav a{font-family:var(--head);font-weight:800;font-size:40px;letter-spacing:-.02em;padding:14px 0;border-bottom:1px solid var(--line)}
+.panel nav a[aria-current=page]{color:var(--orange)}
+.panel .pinfo{font-size:15px;opacity:.8;margin-top:24px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 26px;font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:.01em;text-decoration:none;border:2px solid transparent;border-radius:3px;cursor:pointer;transition:background .3s,color .3s,transform .3s var(--ease),border-color .3s}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--orange);color:var(--ink)}
+.btn-p:hover{background:#ff8040}
+.btn-g{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-g:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-d{background:var(--ink);color:#fff}
+.btn-d:hover{background:#000}
+.btn-o{border-color:var(--ink);color:var(--ink)}
+.btn-o:hover{background:var(--ink);color:#fff}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+
+/* pages */
+.is-hidden{display:none!important}
+.page{display:block}
+.page.page-in{animation:pin .35s var(--ease)}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* section basics */
+.sec{padding:112px 0}
+.dark{background:var(--slate);color:#fff}
+.darker{background:var(--ink);color:#fff}
+.cream2{background:var(--cream2)}
+.eyebrow{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-d);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow::before{content:"";width:32px;height:3px;background:currentColor}
+.dark .eyebrow,.darker .eyebrow,.phead .eyebrow,.hero .eyebrow{color:var(--orange)}
+h2{font-size:clamp(34px,4.6vw,56px);font-weight:800}
+.lead{font-size:19px;opacity:.85}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.shead p{margin:16px 0 0}
+.tlink{font-family:var(--head);font-weight:700;text-decoration:none;display:inline-flex;gap:10px;align-items:center;position:relative;padding:6px 0}
+.tlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(.3);transform-origin:left;transition:transform .35s var(--ease)}
+.tlink:hover::after{transform:scaleX(1)}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;padding:176px 0 112px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(0deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/48px 48px,
+  radial-gradient(900px 500px at 85% 30%,rgba(185,133,88,.28),transparent 70%),
+  linear-gradient(180deg,var(--slate),var(--ink))}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(56px,8.6vw,110px);font-weight:900;line-height:.98;margin-bottom:28px;padding-bottom:.16em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.lead{max-width:50ch;margin-bottom:36px;color:#dfe5ea}
+.hero-art{width:100%;max-width:520px;margin-left:auto}
+.hero-art .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s var(--ease) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.facts{background:var(--wood);color:var(--ink)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:4px}
+.fact+.fact{border-left:1px solid rgba(21,29,36,.25);padding-left:32px}
+.fact b{font-family:var(--head);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.fact span,.fact a{font-weight:500;font-size:16px}
+
+/* service rows */
+.svc-list{border-top:1px solid rgba(21,29,36,.2)}
+.svc{display:grid;grid-template-columns:72px 1fr 1.3fr auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid rgba(21,29,36,.2);transition:padding .4s var(--ease),background .4s}
+.svc:hover{padding-left:12px}
+.svc .n{font-family:var(--head);font-weight:800;color:var(--orange-d);font-size:15px}
+.svc h3{font-size:26px;font-weight:800}
+.svc p{margin:0;font-size:16px;opacity:.85}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border:1px solid currentColor;border-radius:2px;color:var(--orange-d);white-space:nowrap}
+.gtitle{display:flex;align-items:baseline;gap:16px;margin:72px 0 24px}
+.gtitle:first-of-type{margin-top:0}
+.gtitle h2{font-size:clamp(28px,3.4vw,40px)}
+.gtitle span{font-family:var(--head);font-weight:700;color:var(--orange-d);font-size:14px;letter-spacing:.14em}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tile{margin:0;background:var(--slate2);border-radius:4px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease);border:1px solid var(--line)}
+.tile:hover{transform:translateY(-8px);box-shadow:0 24px 40px -20px rgba(0,0,0,.6)}
+.tile svg{width:100%;height:auto;aspect-ratio:4/3.4;transition:transform .8s var(--ease)}
+.tile:hover svg{transform:scale(1.05)}
+.tile .art{overflow:hidden}
+.tile figcaption{padding:18px 20px 20px;border-top:3px solid var(--orange);display:flex;justify-content:space-between;align-items:center;font-family:var(--head);font-weight:700;font-size:19px}
+.tile figcaption small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.6;letter-spacing:.08em;text-transform:uppercase}
+.note{font-size:14px;opacity:.65;margin-top:28px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:#fff;border-radius:4px;padding:36px 32px 40px;border-top:5px solid var(--orange);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.step:hover{transform:translateY(-6px);box-shadow:0 22px 36px -22px rgba(21,29,36,.45)}
+.step .big{font-family:var(--head);font-weight:900;font-size:64px;line-height:1;color:var(--wood);padding-bottom:.1em;display:block;margin-bottom:12px}
+.step h3{font-size:24px;font-weight:800;margin-bottom:10px}
+.step p{margin:0;font-size:16px}
+
+/* cta band */
+.band{background:var(--orange);color:var(--ink);padding:88px 0;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;background:repeating-linear-gradient(45deg,rgba(21,29,36,.1) 0 2px,transparent 2px 14px);border-radius:50%}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;position:relative;z-index:1}
+.band h2{max-width:16ch}
+.band p{margin:12px 0 0;font-weight:500}
+
+/* page header */
+.phead{background:var(--ink);color:#fff;padding:168px 0 88px;position:relative;overflow:hidden;isolation:isolate}
+.phead::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(0deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(180deg,var(--slate),var(--ink))}
+.phead h1{font-size:clamp(44px,7vw,88px);font-weight:900;margin-bottom:20px;padding-bottom:.14em}
+.phead p{font-size:19px;color:#dfe5ea}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.plate{background:var(--slate);color:#fff;border-radius:4px;padding:48px;position:relative;overflow:hidden;border-left:6px solid var(--orange)}
+.plate b{font-family:var(--head);font-weight:900;font-size:clamp(36px,5vw,60px);line-height:1.05;display:block;padding-bottom:.1em}
+.plate b span{color:var(--orange);display:block}
+.plate::after{content:"";position:absolute;inset:auto -40px -40px auto;width:220px;height:220px;background:repeating-linear-gradient(135deg,rgba(185,133,88,.35) 0 3px,transparent 3px 16px)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;padding:36px 32px;border-radius:4px;border:1px solid rgba(21,29,36,.1);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 36px -22px rgba(21,29,36,.45)}
+.card svg{width:44px;height:44px;margin-bottom:20px}
+.card h3{font-size:23px;font-weight:800;margin-bottom:10px}
+.card p{margin:0;font-size:16px}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-items:stretch}
+.visit{background:#fff;border-radius:4px;padding:40px;border-top:5px solid var(--orange)}
+.visit h2{font-size:32px;margin-bottom:24px}
+.visit dl{margin:0 0 28px}
+.visit dt{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-d);margin-top:22px}
+.visit dd{margin:4px 0 0;font-size:17px}
+.visit dd a{text-decoration:none;font-weight:600;border-bottom:2px solid var(--orange)}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:6px 0;border-bottom:1px solid rgba(21,29,36,.12);font-size:16px}
+.hours td:last-child{text-align:right;font-weight:500}
+.map{border-radius:4px;overflow:hidden;min-height:440px;background:var(--cream2);border:1px solid rgba(21,29,36,.15)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;display:block}
+.quote .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.check li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.check li::before{content:"";flex:none;width:12px;height:12px;margin-top:9px;background:var(--orange);transform:rotate(45deg)}
+.qbox{background:var(--slate2);padding:40px;border-radius:4px;border:1px solid var(--line)}
+.qbox h3{font-size:26px;margin-bottom:12px}
+.qbox .row{flex-direction:column;margin-top:24px}
+.qbox .btn{justify-content:space-between}
+
+/* footer */
+.ftr{background:var(--ink);color:#cfd6dc;padding:80px 0 32px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.ftr h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:16px;font-weight:700}
+.ftr .mark{color:#fff;margin-bottom:16px}
+.ftr a{text-decoration:none}
+.ftr li a{display:inline-block;padding:5px 0;position:relative}
+.ftr li a:hover,.ftr p a:hover{color:var(--orange)}
+.ftr p{margin:0 0 6px}
+.fsmall{padding-top:28px;font-size:13px;opacity:.7;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* responsive */
+@media (max-width:1020px){
+  .nav,.hdr .btn-sm.hide-m{display:none}
+  .burger{display:inline-flex}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .svc{grid-template-columns:48px 1fr auto}
+  .svc p{grid-column:2/4;grid-row:2}
+}
+@media (max-width:900px){
+  .hero{padding-top:136px}
+  .hero .wrap,.split,.cgrid,.quote .wrap{grid-template-columns:1fr}
+  .hero-art{margin:16px auto 0;max-width:420px}
+  .steps,.cards{grid-template-columns:1fr}
+  .facts .wrap{grid-template-columns:1fr}
+  .fact+.fact{border-left:0;border-top:1px solid rgba(21,29,36,.25);padding-left:0}
+  .sec{padding:80px 0}
+  .quote .wrap{gap:40px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .gal{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr auto;gap:8px 16px}
+  .svc .n{display:none}
+  .svc p{grid-column:1/3}
+  .visit,.qbox,.plate{padding:28px 24px}
+  .hdr .hdr-r .btn-sm{display:none}
+  .phead{padding:136px 0 64px}
+  .btn{width:100%;justify-content:space-between}
+  .band .row{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .hero-art .draw{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="curtain" id="curtain" aria-hidden="true"><b>Victory Home Remodeling</b><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#/" aria-label="Victory Home Remodeling, home"><i aria-hidden="true"></i><span>Victory<small>Home Remodeling</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-link="home">Home</a>
+      <a href="#/services" data-link="services">Services</a>
+      <a href="#/about" data-link="about">About</a>
+      <a href="#/contact" data-link="contact">Contact</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="btn btn-p btn-sm hide-m" href="tel:+18882047510">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="panel" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="panel" id="panel" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#/" data-link="home">Home</a>
+    <a href="#/services" data-link="services">Services</a>
+    <a href="#/about" data-link="about">About</a>
+    <a href="#/contact" data-link="contact">Contact</a>
+  </nav>
+  <div>
+    <div class="row" style="margin-top:32px"><a class="btn btn-p" href="tel:+18882047510">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <p class="pinfo">115 W Century Rd, Suite 255<br>Paramus, NJ 07652</p>
+  </div>
+</div>
+
+<div id="main">
+<!-- HOME -->
+<main class="page" data-page="home" id="page-home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Home remodeling in Paramus, NJ</div>
+        <h1 tabindex="-1">Your home, <em>rebuilt right.</em></h1>
+        <p class="lead">Kitchens, baths, additions and repairs. Tell us what you want changed and we will talk through the next step.</p>
+        <div class="row">
+          <a class="btn btn-p" href="tel:+18882047510">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-g" href="#/contact">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 520 460" fill="none" aria-hidden="true">
+        <g stroke="rgba(255,255,255,.55)" stroke-width="2">
+          <path class="draw" d="M60 400V210L260 90l200 120v190z"/>
+          <path class="draw" d="M40 400h440"/>
+          <path class="draw" d="M60 210h400M260 90v310"/>
+          <path class="draw" d="M120 400V300h70v100M330 260h90v70h-90zM330 295h90M375 260v70"/>
+        </g>
+        <g stroke="var(--orange)" stroke-width="3">
+          <path class="draw" d="M60 440h400M60 430v20M460 430v20"/>
+          <path class="draw" d="M490 90v310M480 90h20M480 400h20" stroke-width="2"/>
+        </g>
+        <g stroke="var(--wood)" stroke-width="2" opacity=".8">
+          <path class="draw" d="M60 400L260 210l200 190M120 400l140-132 140 132"/>
+        </g>
+        <circle cx="260" cy="90" r="7" fill="var(--orange)"/>
+        <text x="206" y="462" fill="#dfe5ea" font-family="Archivo,sans-serif" font-size="12" letter-spacing="3">PLAN / BUILD / FINISH</text>
+      </svg>
+    </div>
+  </section>
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>Visit</b><span>115 W Century Rd, Suite 255, Paramus, NJ 07652</span></div>
+      <div class="fact"><b>Open</b><span>Mon–Fri 8 AM–9 PM · Sat 8 AM–7 PM · Sun 9 AM–5 PM</span></div>
+      <div class="fact"><b>Call</b><span><a href="tel:+18882047510">888-204-7510</a> · <a href="tel:+18888042643">888-804-2643</a></span></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead reveal">
+        <div><div class="eyebrow">Services</div><h2>What we can help with</h2></div>
+        <a class="tlink" href="#/services">All services <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="svc-list">
+        <div class="svc reveal"><span class="n">01</span><h3>Kitchen remodeling</h3><p>Layout, cabinets, counters and finishes planned around how you cook and live.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal" style="--d:.08s"><span class="n">02</span><h3>Bathroom remodeling</h3><p>Tile, tubs, showers, vanities and fixtures, from a refresh to a full rebuild.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal" style="--d:.16s"><span class="n">03</span><h3>Home additions</h3><p>More room for the way you live, framed and finished to match the house.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal" style="--d:.24s"><span class="n">04</span><h3>Repairs and finishing</h3><p>Drywall, trim, flooring and the small fixes that keep a home in shape.</p><span class="tag">Ask for a quote</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="shead reveal">
+        <div><div class="eyebrow">Kinds of work</div><h2>Project types we take on</h2></div>
+      </div>
+      <div class="gal">
+        <figure class="tile reveal"><div class="art"><svg viewBox="0 0 400 340" aria-hidden="true">
+          <rect width="400" height="340" fill="#2f3f4c"/><rect y="250" width="400" height="90" fill="#1a232b"/>
+          <rect x="24" y="40" width="150" height="86" fill="#b98558"/><path d="M99 40v86M24 83h150" stroke="#8a5f3a" stroke-width="3"/>
+          <rect x="198" y="46" width="96" height="84" fill="#9fb4c2" opacity=".55"/><path d="M246 46v84M198 88h96" stroke="#dfe5ea" stroke-width="4"/>
+          <path d="M318 40h60l-8 40h-44z" fill="#c9ced3"/><rect x="342" y="80" width="12" height="50" fill="#9aa3ab"/>
+          <rect x="24" y="190" width="352" height="12" fill="#efe7d9"/><rect x="24" y="202" width="352" height="78" fill="#8a5f3a"/>
+          <path d="M112 202v78M200 202v78M288 202v78" stroke="#6b4829" stroke-width="3"/>
+          <circle cx="68" cy="236" r="4" fill="#efe7d9"/><circle cx="156" cy="236" r="4" fill="#efe7d9"/><circle cx="244" cy="236" r="4" fill="#efe7d9"/><circle cx="332" cy="236" r="4" fill="#efe7d9"/>
+          <path d="M120 150v-26M270 150v-26" stroke="#ff6a13" stroke-width="3"/><path d="M104 168a16 16 0 0132 0z" fill="#ff6a13"/><path d="M254 168a16 16 0 0132 0z" fill="#ff6a13"/>
+        </svg></div><figcaption>Kitchens <small>Illustration</small></figcaption></figure>
+
+        <figure class="tile reveal" style="--d:.08s"><div class="art"><svg viewBox="0 0 400 340" aria-hidden="true">
+          <defs><pattern id="tl" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#3a4c5a"/><path d="M0 0h40v40H0z" fill="none" stroke="#2a3944" stroke-width="2"/></pattern></defs>
+          <rect width="400" height="340" fill="url(#tl)"/>
+          <circle cx="110" cy="100" r="56" fill="#9fb4c2" opacity=".5" stroke="#b98558" stroke-width="8"/>
+          <path d="M60 280h300v10a50 50 0 01-50 50H110a50 50 0 01-50-50z" fill="#efe7d9" transform="translate(0,-60)"/>
+          <rect x="40" y="205" width="320" height="22" rx="4" fill="#dcc0a0"/>
+          <path d="M290 60v50a30 30 0 0030 30" stroke="#c9ced3" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <circle cx="290" cy="56" r="10" fill="#ff6a13"/>
+          <rect x="60" y="250" width="280" height="8" fill="#b98558"/>
+        </svg></div><figcaption>Baths <small>Illustration</small></figcaption></figure>
+
+        <figure class="tile reveal" style="--d:.16s"><div class="art"><svg viewBox="0 0 400 340" aria-hidden="true">
+          <rect width="400" height="340" fill="#26343f"/>
+          <path d="M0 270h400v70H0z" fill="#1a232b"/>
+          <rect x="40" y="150" width="160" height="120" fill="#b98558"/><path d="M28 152l92-70 92 70z" fill="#8a5f3a"/>
+          <rect x="70" y="190" width="36" height="80" fill="#2b3a46"/><rect x="136" y="180" width="40" height="36" fill="#9fb4c2" opacity=".6"/>
+          <path d="M200 270V176h150v94" fill="rgba(255,106,19,.14)" stroke="#ff6a13" stroke-width="4" stroke-dasharray="10 8"/>
+          <path d="M190 176h170" stroke="#ff6a13" stroke-width="4" stroke-dasharray="10 8"/>
+          <path d="M230 270v-60h40v60M300 200h34v30h-34z" stroke="#ff6a13" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+          <path d="M200 300h150M200 292v16M350 292v16" stroke="#dfe5ea" stroke-width="2"/>
+        </svg></div><figcaption>Additions <small>Illustration</small></figcaption></figure>
+
+        <figure class="tile reveal" style="--d:.24s"><div class="art"><svg viewBox="0 0 400 340" aria-hidden="true">
+          <rect width="400" height="340" fill="#33424e"/>
+          <path d="M0 60h400M0 120h400M0 180h400M0 240h400M0 300h400" stroke="#2a3944" stroke-width="3"/>
+          <rect x="60" y="90" width="120" height="100" fill="#b98558" stroke="#8a5f3a" stroke-width="4"/>
+          <path d="M60 140h120M120 90v100" stroke="#ff6a13" stroke-width="3" stroke-dasharray="8 6"/>
+          <g transform="rotate(-35 280 200)"><rect x="268" y="130" width="16" height="150" rx="4" fill="#dcc0a0"/><rect x="240" y="116" width="72" height="26" rx="4" fill="#c9ced3"/><rect x="240" y="116" width="22" height="26" fill="#9aa3ab"/></g>
+          <circle cx="90" cy="250" r="22" fill="none" stroke="#ff6a13" stroke-width="6"/><rect x="108" y="244" width="74" height="12" fill="#c9ced3"/>
+        </svg></div><figcaption>Repairs <small>Illustration</small></figcaption></figure>
+      </div>
+      <p class="note reveal">Illustrations of the kinds of work we take on. They are not photos of finished projects.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="shead reveal"><div><div class="eyebrow">What to expect</div><h2>Three simple steps</h2></div></div>
+      <div class="steps">
+        <div class="step reveal"><span class="big">1</span><h3>Tell us the plan</h3><p>Call and describe the room, the change you want and your timing. Photos and rough measurements help.</p></div>
+        <div class="step reveal" style="--d:.1s"><span class="big">2</span><h3>Talk through scope</h3><p>We go over what the work involves, the options available and what comes first.</p></div>
+        <div class="step reveal" style="--d:.2s"><span class="big">3</span><h3>Get a quote</h3><p>Ask for a quote on your project and decide when you are ready. No pressure to rush.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div><h2>Planning a project?</h2><p>Call during opening hours and tell us what you have in mind.</p></div>
+      <div class="row"><a class="btn btn-d" href="tel:+18882047510">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-o" href="#/contact">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- SERVICES -->
+<main class="page" data-page="services" id="page-services">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Services</div>
+      <h1 tabindex="-1">Work we take on</h1>
+      <p>From a single room to a new addition. Every project is different, so pricing is handled by quote.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="gtitle reveal"><span>A</span><h2>Kitchens &amp; Baths</h2></div>
+      <div class="svc-list">
+        <div class="svc reveal"><span class="n">01</span><h3>Kitchen remodeling</h3><p>Layout changes, new cabinets, counters, backsplash and lighting.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">02</span><h3>Bathroom remodeling</h3><p>Showers, tubs, vanities, fixtures and full bathroom updates.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">03</span><h3>Cabinets &amp; countertops</h3><p>Installation and replacement to suit the space and your style.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">04</span><h3>Tile work</h3><p>Floors, walls, backsplashes and shower surrounds.</p><span class="tag">Ask for a quote</span></div>
+      </div>
+      <div class="gtitle reveal"><span>B</span><h2>Additions &amp; Structural</h2></div>
+      <div class="svc-list">
+        <div class="svc reveal"><span class="n">05</span><h3>Home additions</h3><p>Extra living space built to blend with the existing house.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">06</span><h3>Basement finishing</h3><p>Turn unused lower levels into usable, comfortable rooms.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">07</span><h3>Framing &amp; layout changes</h3><p>Opening up or reworking interior walls and floor plans.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">08</span><h3>Doors &amp; windows</h3><p>Replacement and installation of interior and exterior units.</p><span class="tag">Ask for a quote</span></div>
+      </div>
+      <div class="gtitle reveal"><span>C</span><h2>Repairs &amp; Finishes</h2></div>
+      <div class="svc-list">
+        <div class="svc reveal"><span class="n">09</span><h3>Drywall repair</h3><p>Patching, skim coating and smooth surfaces ready for paint.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">10</span><h3>Interior painting</h3><p>Clean prep and finish for walls, ceilings and trim.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">11</span><h3>Flooring installation</h3><p>New floors laid out and fitted room by room.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">12</span><h3>Trim &amp; finish carpentry</h3><p>Baseboards, casings, built-ins and detail work.</p><span class="tag">Ask for a quote</span></div>
+        <div class="svc reveal"><span class="n">13</span><h3>General home repairs</h3><p>The fixes and punch-list items that keep a house in good order.</p><span class="tag">Ask for a quote</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div><h2>Not sure where to start?</h2><p>Describe the job and we will point you to the next step.</p></div>
+      <div class="row"><a class="btn btn-d" href="tel:+18882047510">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-o" href="#/contact">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<main class="page" data-page="about" id="page-about">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h1 tabindex="-1">A remodeling contractor in Paramus</h1>
+      <p>Victory Home Remodeling works on homes from its office on W Century Rd.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="eyebrow">What we do</div>
+        <h2 style="margin-bottom:24px">Remodeling, additions and repairs</h2>
+        <p>Victory Home Remodeling is a home remodeling contractor based at 115 W Century Rd, Suite 255, in Paramus, New Jersey. We help homeowners update kitchens and baths, add space and handle repairs.</p>
+        <p>Stop by during opening hours or call to talk through a project. Seven days a week, someone is available to take your questions.</p>
+        <div class="row" style="margin-top:28px"><a class="btn btn-d" href="tel:+18882047510">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="plate reveal" style="--d:.1s" aria-hidden="true"><b>Plan.<span>Build.</span>Finish.</b></div>
+    </div>
+  </section>
+  <section class="sec cream2">
+    <div class="wrap">
+      <div class="shead reveal"><div><div class="eyebrow">Our approach</div><h2>What a good contractor should offer</h2></div></div>
+      <div class="cards">
+        <div class="card reveal"><svg viewBox="0 0 44 44" fill="none" stroke="#b9440a" stroke-width="2.5" aria-hidden="true"><rect x="6" y="6" width="32" height="32"/><path d="M6 16h32M16 16v22"/></svg><h3>A clear scope</h3><p>You should know what the job includes before it starts, and what each choice means for the result.</p></div>
+        <div class="card reveal" style="--d:.1s"><svg viewBox="0 0 44 44" fill="none" stroke="#b9440a" stroke-width="2.5" aria-hidden="true"><path d="M6 22L22 8l16 14v16H6z"/><path d="M18 38V26h8v12"/></svg><h3>Respect for your home</h3><p>Your house is where you live. Work should be tidy, careful and mindful of your daily routine.</p></div>
+        <div class="card reveal" style="--d:.2s"><svg viewBox="0 0 44 44" fill="none" stroke="#b9440a" stroke-width="2.5" aria-hidden="true"><path d="M6 10h32v20H20l-8 8v-8H6z"/></svg><h3>Straight communication</h3><p>Questions get plain answers, and you hear about changes as they come up.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div><h2>Let's talk about your project</h2><p>Call or stop by during opening hours.</p></div>
+      <div class="row"><a class="btn btn-d" href="tel:+18882047510">Call now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn-o" href="#/contact">Visit us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<main class="page" data-page="contact" id="page-contact">
+  <section class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h1 tabindex="-1">Visit, call or request a quote</h1>
+      <p>We are open seven days a week. Call, or come by the office in Paramus.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap cgrid">
+      <div class="visit reveal">
+        <h2>Visit us</h2>
+        <dl>
+          <dt>Address</dt><dd>115 W Century Rd, Suite 255<br>Paramus, NJ 07652</dd>
+          <dt>Phone</dt><dd><a href="tel:+18882047510">888-204-7510</a><br><a href="tel:+18888042643">888-804-2643</a></dd>
+          <dt>Hours</dt>
+          <dd><table class="hours"><tbody>
+            <tr><td>Monday – Friday</td><td>8:00 AM – 9:00 PM</td></tr>
+            <tr><td>Saturday</td><td>8:00 AM – 7:00 PM</td></tr>
+            <tr><td>Sunday</td><td>9:00 AM – 5:00 PM</td></tr>
+          </tbody></table></dd>
+        </dl>
+        <div class="row">
+          <a class="btn btn-p" href="https://www.google.com/maps/dir/?api=1&amp;destination=115+W+Century+Rd+Suite+255+Paramus+NJ+07652" target="_blank" rel="noopener">Get directions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="map reveal" style="--d:.1s"><iframe title="Map of 115 W Century Rd, Suite 255, Paramus, NJ" src="https://maps.google.com/maps?q=115+W+Century+Rd+Suite+255+Paramus+NJ+07652&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+  <section class="sec darker quote" id="quote">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Request a quote</div>
+        <h2 style="margin-bottom:24px">Have this ready when you call</h2>
+        <ul class="check">
+          <li>Which room or area the work is for</li>
+          <li>What you would like changed or repaired</li>
+          <li>Your ideal timing</li>
+          <li>Photos or rough measurements, if you have them</li>
+        </ul>
+      </div>
+      <div class="qbox reveal" style="--d:.1s">
+        <h3>Call to get started</h3>
+        <p>Pick either number during opening hours. We will talk through your project and the next step toward a quote.</p>
+        <div class="row">
+          <a class="btn btn-p" href="tel:+18882047510">Call now: 888-204-7510 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-g" href="tel:+18888042643">Or call 888-804-2643 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="mark" href="#/"><i aria-hidden="true"></i><span>Victory<small>Home Remodeling</small></span></a>
+        <p>115 W Century Rd, Suite 255<br>Paramus, NJ 07652</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/services">Services</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Mon–Fri: 8 AM – 9 PM</p>
+        <p>Saturday: 8 AM – 7 PM</p>
+        <p>Sunday: 9 AM – 5 PM</p>
+      </div>
+      <div>
+        <h4>Call</h4>
+        <p><a href="tel:+18882047510">888-204-7510</a></p>
+        <p><a href="tel:+18888042643">888-804-2643</a></p>
+      </div>
+    </div>
+    <div class="fsmall"><span>&copy; Victory Home Remodeling</span><span>This is a free preview website made for the business.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var doc=document,root=doc.documentElement;
+  var NAME='Victory Home Remodeling';
+  var pages=[].slice.call(doc.querySelectorAll('[data-page]'));
+  var titles={home:'Home',services:'Services',about:'About',contact:'Contact'};
+  var links=[].slice.call(doc.querySelectorAll('[data-link]'));
+  var burger=doc.getElementById('burger'),panel=doc.getElementById('panel'),hdr=doc.getElementById('hdr');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var first=true;
+
+  /* intro curtain */
+  var curtain=doc.getElementById('curtain');
+  if(root.classList.contains('intro')&&!reduce){
+    setTimeout(function(){curtain.classList.add('out');},1000);
+    setTimeout(function(){root.classList.remove('intro');},1700);
+  }else{root.classList.remove('intro');}
+  try{sessionStorage.setItem('vhr_intro','1');}catch(e){}
+
+  /* reveal observer */
+  var io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  }
+  var revs=[].slice.call(doc.querySelectorAll('.reveal'));
+  function watch(){
+    revs.forEach(function(el){
+      if(el.classList.contains('in'))return;
+      if(io){io.observe(el);}else{el.classList.add('in');}
+    });
+  }
+
+  /* menu */
+  function setMenu(open){
+    panel.classList.toggle('open',open);
+    panel.setAttribute('aria-hidden',open?'false':'true');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    doc.body.style.overflow=open?'hidden':'';
+    if(open){var a=panel.querySelector('a');if(a)a.focus();}
+  }
+  burger.addEventListener('click',function(){setMenu(!panel.classList.contains('open'));});
+  doc.addEventListener('keydown',function(e){
+    if(!panel.classList.contains('open'))return;
+    if(e.key==='Escape'){setMenu(false);burger.focus();return;}
+    if(e.key==='Tab'){
+      var f=[].slice.call(panel.querySelectorAll('a')).concat([burger]);
+      var i=f.indexOf(doc.activeElement);
+      if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus();}
+      else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}
+    }
+  });
+
+  /* router */
+  function route(){
+    var key=(location.hash||'').replace(/^#\/?/,'').split('?')[0].replace(/\/$/,'');
+    if(key===''||!titles[key])key='home';
+    var cur=null;
+    pages.forEach(function(p){
+      var on=p.getAttribute('data-page')===key;
+      p.classList.toggle('is-hidden',!on);
+      p.classList.remove('page-in');
+      if(on)cur=p;
+    });
+    links.forEach(function(a){
+      if(a.getAttribute('data-link')===key){a.setAttribute('aria-current','page');}
+      else{a.removeAttribute('aria-current');}
+    });
+    doc.title=titles[key]+' | '+NAME;
+    setMenu(false);
+    window.scrollTo(0,0);
+    if(cur){
+      void cur.offsetWidth;
+      if(!reduce)cur.classList.add('page-in');
+      var h=cur.querySelector('h1');
+      if(h){try{h.focus({preventScroll:true});}catch(e){h.focus();}}
+    }
+    watch();
+    first=false;
+  }
+  window.addEventListener('hashchange',route);
+
+  /* header scroll */
+  function onScroll(){hdr.classList.toggle('scrolled',window.pageYOffset>10);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  root.classList.add('js');
+  route();
+})();
+</script>
+</body>
+</html>
